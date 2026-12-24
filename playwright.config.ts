@@ -1,6 +1,11 @@
 import { defineConfig } from '@playwright/test';
 
 const port = 8788;
+const servers = {
+  cloudflare: `npx --prefix deploy wrangler dev --config deploy/wrangler.jsonc --port ${port}`,
+  image: `mise run image:serve ${port}`,
+};
+const server = process.env.SITE_SERVER === 'image' ? servers.image : servers.cloudflare;
 const site = 'site.spec.ts';
 
 export default defineConfig({
@@ -19,7 +24,8 @@ export default defineConfig({
     { name: 'lighthouse', testMatch: 'lighthouse.spec.ts' },
   ],
   webServer: {
-    command: `npx --prefix deploy wrangler dev --config deploy/wrangler.jsonc --port ${port}`,
+    command: server,
+    gracefulShutdown: { signal: 'SIGTERM', timeout: 10_000 },
     env: { WRANGLER_SEND_METRICS: 'false' },
     url: `http://localhost:${port}`,
     reuseExistingServer: false,

@@ -10,6 +10,7 @@ pre-commit = "4.7.0"
 "pypi:pre-commit-hooks" = "6.0.0"
 "pypi:yamllint" = "1.38.0"
 shellcheck = "0.12.0"
+trivy = "0.77.0"
 typos = "1.53.0"
 uv = "0.14.0"
 zizmor = "1.33.1"
@@ -50,6 +51,24 @@ run = "npx playwright test --project phone --project desktop"
 [tasks.lighthouse]
 description = "Run Lighthouse on every page of the built site: run build first"
 run = "npx playwright test --project lighthouse --workers 2"
+
+[tasks.image]
+description = "Build the container image from the built site: run build first"
+run = "docker build --tag portfolio --file image/Dockerfile ."
+
+[tasks."image:serve"]
+description = "Serve the container image with no rights: image:serve [port]"
+usage = 'arg "[port]" default="8080"'
+run = "exec docker run --rm --init=false --read-only --cap-drop ALL --security-opt no-new-privileges --publish 127.0.0.1:{{usage.port}}:8080 portfolio"
+
+[tasks."image:test"]
+description = "Test the container image in a browser: run image first"
+env = { SITE_SERVER = "image" }
+run = "npx playwright test --project phone --project desktop"
+
+[tasks."image:scan"]
+description = "Look for known vulnerabilities in the container image: run image first"
+run = "trivy image --exit-code 1 --ignore-unfixed --no-progress --scanners vuln,secret portfolio"
 
 [tasks."release:check"]
 description = "List what is left to write or review, and fail if anything is"

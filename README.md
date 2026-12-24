@@ -36,7 +36,8 @@ Before using portfolio, ensure you have:
 
 * [mise](https://mise.jdx.dev/), which installs every other tool at the version pinned in
   [`.mise/config.toml`](.mise/config.toml) and its lockfile;
-* Git.
+* Git;
+* Docker, only for the container image.
 
 ## Instructions for using portfolio
 
@@ -115,7 +116,14 @@ Get started with portfolio by installing the pinned tools.
     mise run cv:tailor ~/applications/acme.yaml
     ```
 
-5. List what is left to write or review before the site can go live.
+5. Build the container image from the built site, and serve it on <http://localhost:8080>.
+
+    ```sh
+    mise run image
+    mise run image:serve
+    ```
+
+6. List what is left to write or review before the site can go live.
 
     ```sh
     mise run release:check
@@ -134,6 +142,22 @@ A merge to `main` deploys the files that the checks tested, once these steps are
 5. After the first deployment, attach `gsuquet.com` to the `portfolio` Worker in Cloudflare.
 
 Until `CLOUDFLARE_DEPLOY` is `true`, nothing is deployed.
+
+### Host portfolio elsewhere
+
+The container image serves the same files, headers, redirects and not found pages as Cloudflare. It holds one static
+program and the site: no shell, no package manager and no system library. It listens on port 8080 as user 65532 and needs
+no capability, no writable file system and no outgoing network, so a Kubernetes `restricted` namespace accepts it.
+
+```sh
+docker run --read-only --cap-drop ALL --security-opt no-new-privileges --publish 8080:8080 portfolio
+```
+
+Put it behind a proxy or a gateway that handles HTTPS and compression. `/` answers health checks.
+
+To publish the image to `ghcr.io/gsuquet/portfolio` for amd64 and arm64 on each merge to `main`, set the repository
+variable `PUBLISH_IMAGE` to `true`. Like the deployment, publishing also waits until nothing is left to write or review.
+The visibility of the image is in the settings of the package.
 
 ### Troubleshoot portfolio
 
@@ -162,6 +186,7 @@ src/components/ parts shared by pages
 src/pages/      one file per address, for both languages
 src/commands/   what the mise tasks run
 tests/          browser tests and Lighthouse on the built site
+image/          the container image and its web server
 deploy/         Wrangler and its configuration, with their own lockfile
 ```
 
@@ -173,6 +198,9 @@ mise run test
 mise run build
 mise run test:site
 mise run lighthouse
+mise run image
+mise run image:scan
+mise run image:test
 ```
 
 `lighthouse` fails below 100 for accessibility, best practices and search, and below 95 for performance, which varies

@@ -176,6 +176,33 @@ test('unknown addresses show the not found page in the right language', async ({
   }
 });
 
+test('an address without its last slash leads to the page', async ({ request }) => {
+  for (const [address, location] of [
+    ['/work', '/work/'],
+    ['/fr/projects/platform', '/fr/projects/platform/'],
+    ['/work/index.html', '/work/'],
+  ] as const) {
+    const response = await request.get(address, { maxRedirects: 0 });
+    expect(response.status()).toBe(307);
+    expect(response.headers().location).toBe(location);
+  }
+});
+
+test('files have a type and a lifetime, and the headers file stays private', async ({
+  request,
+  page,
+}) => {
+  await page.goto('/');
+  const stylesheet = await page.locator('link[rel="stylesheet"]').first().getAttribute('href');
+  const { 'cache-control': lifetime, 'content-type': type } = (
+    await request.get(stylesheet ?? '')
+  ).headers();
+  expect(lifetime).toBe('public, max-age=31536000, immutable');
+  expect(type).toContain('text/css');
+  expect((await request.get('/_headers')).status()).toBe(404);
+  expect((await request.get('/cv/')).status()).toBe(404);
+});
+
 test('the browser is told to load nothing from elsewhere', async ({ request }) => {
   const headers = (await request.get('/')).headers();
   expect(headers['content-security-policy']).toContain("default-src 'none'");
