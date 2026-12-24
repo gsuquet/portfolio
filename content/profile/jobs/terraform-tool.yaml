@@ -1,0 +1,45 @@
+---
+frenchReviewed: false
+start: 2023-04
+end: 2023-10
+role:
+  en: Cloud & DevOps Intern
+  fr: Stagiaire Cloud & DevOps
+employer:
+  en: Ippon Technologies
+  fr: Ippon Technologies
+title:
+  en: Open-source Terraform tool
+  fr: Outil Terraform open source
+summary:
+  en: Built an open-source tool, in Python, that makes Terraform simpler.
+  fr: Construction d’un outil open source, en Python, qui simplifie Terraform.
+tools: [Python, Terraform, GCP]
+cv:
+  - id: terraform-tool-package
+    tags: [terraform, python, gcp, open-source]
+    text:
+      en: >-
+        Co-developed THipster, an open-source tool that makes Terraform simpler. Built the Python package, published on
+        PyPI, on top of CDK for Terraform for GCP.
+      fr: >-
+        Co-développement de THipster, un outil open source qui simplifie Terraform. Construction du paquet Python, publié
+        sur PyPI, au-dessus de CDK for Terraform pour GCP.
+  - id: terraform-tool-pipeline
+    tags: [ci-cd]
+    text:
+      en: Containerised the CI pipeline with Dagger.
+      fr: Conteneurisation du pipeline de CI avec Dagger.
+linkedin:
+  en: |-
+    Co-developed THipster, an open-source tool that makes Terraform simpler: shorter syntax, built-in error handling and dependency resolution, on top of CDK for Terraform.
+
+    • Built the Python package, published on PyPI, with a DSL over CDK for Terraform for GCP.
+    • Containerised the CI pipeline with Dagger.
+    • Presented the project to Ippon consultants.
+  fr: |-
+    Co-développement de THipster, un outil open source qui simplifie Terraform : syntaxe plus courte, gestion des erreurs intégrée et résolution des dépendances, au-dessus de CDK for Terraform.
+
+    • Construction du paquet Python, publié sur PyPI, avec un DSL au-dessus de CDK for Terraform pour GCP.
+    • Conteneurisation du pipeline de CI avec Dagger.
+    • Présentation du projet aux consultants d’Ippon.

@@ -1,0 +1,44 @@
+---
+frenchReviewed: false
+navigation:
+  label:
+    en: Main navigation
+    fr: Navigation principale
+  work:
+    en: Work
+    fr: Parcours
+  projects:
+    en: Projects
+    fr: Projets
+  about:
+    en: About
+    fr: À propos
+  cv:
+    en: CV
+    fr: CV
+skip:
+  en: Skip to content
+  fr: Aller au contenu
+theme:
+  light:
+    en: Switch to light mode
+    fr: Passer en mode clair
+  dark:
+    en: Switch to dark mode
+    fr: Passer en mode sombre
+footer:
+  title:
+    en: Get in touch
+    fr: Me contacter
+  built:
+    en: How this site is built
+    fr: Comment ce site est construit
+downloadCv:
+  en: Download CV
+  fr: Télécharger le CV
+draft:
+  en: To write
+  fr: À écrire
+tools:
+  en: Tools
+  fr: Outils

@@ -1,0 +1,100 @@
+---
+frenchReviewed: false
+start: 2022-04
+end: 2022-08
+role:
+  en: DevOps Engineer Intern
+  fr: Stagiaire DevOps Engineer
+employer:
+  en: Worldline
+  fr: Worldline
+title:
+  en: End-to-end test automation
+  fr: Automatisation de tests de bout en bout
+summary:
+  en: Automated tests of a full 12-step purchase journey, replacing manual regression testing.
+  fr: >-
+    Tests automatisés d’un parcours d’achat complet en 12 étapes, à la place des tests de régression manuels.
+tools: [Selenium, Java, GitLab CI, Grafana, AWS]
+page:
+  heading:
+    en: End-to-end tests for an e-commerce platform
+    fr: Des tests de bout en bout pour une plateforme e-commerce
+  lead:
+    en: The full 12-step purchase journey is tested automatically, replacing manual regression testing.
+    fr: >-
+      Le parcours d’achat complet, en 12 étapes, est testé automatiquement, à la place des tests de régression manuels.
+  context:
+    en: >-
+      The e-commerce platform ran on AWS, and each regression test of the purchase journey was done by hand.
+    fr: >-
+      La plateforme e-commerce tournait sur AWS, et chaque test de régression du parcours d’achat se faisait à la main.
+  built:
+    - en: Automated the full 12-step purchase journey with Selenium and Java.
+      fr: Automatisation du parcours d’achat complet, en 12 étapes, avec Selenium et Java.
+    - en: Ran the suite in GitLab CI, on a schedule per environment and on demand.
+      fr: Exécution de la suite dans GitLab CI, planifiée pour chaque environnement et à la demande.
+    - en: Published the results to Grafana dashboards.
+      fr: Publication des résultats dans des tableaux de bord Grafana.
+  result:
+    en: >-
+      The team can run the whole journey whenever it needs to, and follow the results on a dashboard.
+    fr: >-
+      L’équipe peut lancer le parcours entier quand elle en a besoin, et suivre les résultats sur un tableau de bord.
+  parts:
+    caption:
+      en: From the dashboard to the platform under test
+      fr: Du tableau de bord à la plateforme testée
+    items:
+      - name:
+          en: Results
+          fr: Résultats
+        detail:
+          en: Grafana
+          fr: Grafana
+      - name:
+          en: Test runs
+          fr: Exécution des tests
+        detail:
+          en: GitLab CI
+          fr: GitLab CI
+      - name:
+          en: Purchase journey
+          fr: Parcours d’achat
+        detail:
+          en: Selenium, Java
+          fr: Selenium, Java
+      - name:
+          en: Platform under test
+          fr: Plateforme testée
+        detail:
+          en: EKS, CloudFront
+          fr: EKS, CloudFront
+cv:
+  - id: test-automation-journey
+    tags: [testing, java]
+    text:
+      en: >-
+        Automated the full 12-step purchase journey of an e-commerce platform with Selenium and Java, replacing manual
+        regression testing.
+      fr: >-
+        Automatisation du parcours d’achat complet, en 12 étapes, d’une plateforme e-commerce avec Selenium et Java, à la
+        place des tests de régression manuels.
+  - id: test-automation-pipeline
+    tags: [testing, ci-cd]
+    text:
+      en: Ran the suite in GitLab CI and published results to Grafana.
+      fr: Exécution de la suite dans GitLab CI et publication des résultats dans Grafana.
+linkedin:
+  en: |-
+    Automated end-to-end tests for an e-commerce platform on AWS (EKS, CloudFront), replacing manual regression testing.
+
+    • Automated the full 12-step purchase journey with Selenium and Java.
+    • Ran the suite in GitLab CI on a schedule per environment and on demand.
+    • Published results to Grafana dashboards.
+  fr: |-
+    Automatisation de tests de bout en bout pour une plateforme e-commerce sur AWS (EKS, CloudFront), à la place des tests de régression manuels.
+
+    • Automatisation du parcours d’achat complet, en 12 étapes, avec Selenium et Java.
+    • Exécution de la suite dans GitLab CI, planifiée pour chaque environnement et à la demande.
+    • Publication des résultats dans des tableaux de bord Grafana.

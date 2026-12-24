@@ -1,0 +1,114 @@
+---
+frenchReviewed: false
+start: 2025-02
+end: 2025-03
+role:
+  en: Cloud Engineer
+  fr: Cloud Engineer
+employer:
+  en: Ippon Technologies
+  fr: Ippon Technologies
+title:
+  en: GCP landing zone
+  fr: Landing zone GCP
+summary:
+  en: >-
+    A secure starting point for Ippon’s own cloud projects. A new project now starts from a single form entry.
+  fr: >-
+    Un point de départ sécurisé pour les projets cloud internes d’Ippon. Un nouveau projet démarre maintenant avec un
+    seul formulaire.
+tools: [GCP, Terraform, Cloud Foundation Toolkit]
+layer:
+  en: Ippon, 2025
+  fr: Ippon, 2025
+page:
+  heading:
+    en: A GCP landing zone for Ippon’s own projects
+    fr: Une landing zone GCP pour les projets internes d’Ippon
+  lead:
+    en: >-
+      New projects now start from a single form entry, with no platform expertise or privileged access needed.
+    fr: >-
+      Un nouveau projet démarre maintenant avec un seul formulaire, sans expertise plateforme ni accès privilégié.
+  context:
+    en: Ippon needed a safe, repeatable way to start its own projects on Google Cloud.
+    fr: Ippon avait besoin d’un moyen sûr et reproductible de démarrer ses propres projets sur Google Cloud.
+  built:
+    - en: Designed and delivered the landing zone with Terraform and Cloud Foundation Toolkit.
+      fr: Conception et livraison de la landing zone avec Terraform et Cloud Foundation Toolkit.
+    - en: Applied security baselines and compliance policies as code to every project.
+      fr: Application à chaque projet de règles de sécurité et de conformité sous forme de code.
+    - en: Built an internal developer platform on top, to simplify cloud use for application teams.
+      fr: Construction, par-dessus, d’une plateforme interne qui simplifie l’usage du cloud pour les équipes applicatives.
+  result:
+    en: >-
+      Anyone can start a project from one form, and each project gets the same security baseline from its first day.
+    fr: >-
+      Chacun peut démarrer un projet avec un formulaire, et chaque projet reçoit les mêmes règles de sécurité dès le
+      premier jour.
+  parts:
+    caption:
+      en: From the request form to the foundations
+      fr: Du formulaire de demande aux fondations
+    items:
+      - name:
+          en: New project
+          fr: Nouveau projet
+        detail:
+          en: One form entry
+          fr: Un formulaire
+      - name:
+          en: Internal developer platform
+          fr: Plateforme interne
+        detail:
+          en: For application teams
+          fr: Pour les équipes applicatives
+      - name:
+          en: Security and compliance
+          fr: Sécurité et conformité
+        detail:
+          en: Policies as code
+          fr: Règles sous forme de code
+      - name:
+          en: Landing zone
+          fr: Landing zone
+        detail:
+          en: Terraform, CFT
+          fr: Terraform, CFT
+cv:
+  - id: landing-zone-delivery
+    tags: [gcp, terraform, self-service]
+    text:
+      en: >-
+        Designed and delivered a GCP landing zone with Terraform and Cloud Foundation Toolkit. New projects now start
+        from a single form entry.
+      fr: >-
+        Conception et livraison d’une landing zone GCP avec Terraform et Cloud Foundation Toolkit. Un nouveau projet
+        démarre avec un seul formulaire.
+  - id: landing-zone-security
+    tags: [gcp, security]
+    text:
+      en: Applied security baselines and compliance policies as code to every project.
+      fr: Règles de sécurité et de conformité appliquées à chaque projet sous forme de code.
+  - id: landing-zone-platform
+    tags: [gcp, platform]
+    text:
+      en: Built an internal developer platform on top, for application teams.
+      fr: Construction, par-dessus, d’une plateforme interne pour les équipes applicatives.
+linkedin:
+  en: |-
+    Built a GCP landing zone for Ippon’s own projects.
+
+    • Designed and delivered the landing zone with Terraform and Cloud Foundation Toolkit. New projects now start from a single form entry, with no platform expertise or privileged access needed.
+    • Applied security baselines and compliance policies as code to every project.
+    • Built an internal developer platform on top of the landing zone to simplify cloud use for application teams.
+
+    Earlier practice work at Ippon: led the Lille Cloud & DevOps community, contributed to the AWS and Datadog competency teams, and co-built reusable Datadog monitoring components used on internal and client projects.
+  fr: |-
+    Construction d’une landing zone GCP pour les projets internes d’Ippon.
+
+    • Conception et livraison de la landing zone avec Terraform et Cloud Foundation Toolkit. Un nouveau projet démarre avec un seul formulaire, sans expertise plateforme ni accès privilégié.
+    • Règles de sécurité et de conformité appliquées à chaque projet sous forme de code.
+    • Construction, par-dessus, d’une plateforme interne qui simplifie l’usage du cloud pour les équipes applicatives.
+
+    Auparavant, chez Ippon : animation de la communauté Cloud & DevOps de Lille, participation aux équipes de compétences AWS et Datadog, et création de composants de supervision Datadog réutilisables pour des projets internes et clients.

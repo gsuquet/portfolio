@@ -1,0 +1,69 @@
+---
+frenchReviewed: false
+description:
+  en: Gabriel Suquet, platform engineer in France. I build internal developer platforms that teams choose to use.
+  fr: >-
+    Gabriel Suquet, platform engineer en France. Je construis des plateformes internes que les équipes choisissent
+    d’utiliser.
+heading:
+  en: I build the platform 100+ developers use every day
+  fr: Je construis la plateforme de plus de 100 développeurs
+introduction:
+  en: >-
+    I’m a platform engineer, in a small team at Norauto. I build internal developer platforms: the infrastructure,
+    delivery pipelines and self-service tools that let product teams ship without waiting on an ops ticket.
+  fr: >-
+    Je suis platform engineer, dans une petite équipe chez Norauto. Je construis des plateformes internes pour les
+    développeurs : l’infrastructure, les pipelines de livraison et les outils en libre-service qui permettent aux équipes
+    produit de livrer sans attendre un ticket ops.
+allWork:
+  en: See all work
+  fr: Voir tout le parcours
+stackLabel:
+  en: Main work, newest on top
+  fr: Réalisations principales, de la plus récente à la plus ancienne
+results:
+  heading:
+    en: What changed for the teams
+    fr: Ce qui a changé pour les équipes
+  items:
+    - title:
+        en: Days to minutes
+        fr: De quelques jours à quelques minutes
+      text:
+        en: S3 access requests at Decathlon, with no manual step for operations.
+        fr: >-
+          Pour les demandes d’accès S3 chez Decathlon, sans action manuelle des équipes d’exploitation.
+    - title:
+        en: 50+ repositories
+        fr: Plus de 50 dépôts
+      text:
+        en: At Norauto, squads share pipeline templates in place of many copies.
+        fr: >-
+          Chez Norauto, les squads partagent des modèles de pipeline au lieu de multiplier les copies.
+    - title:
+        en: One form
+        fr: Un seul formulaire
+      text:
+        en: At Ippon, all it takes to start a new GCP project with security built in.
+        fr: Chez Ippon, il suffit pour créer un projet GCP sécurisé dès le départ.
+belief:
+  heading:
+    en: A platform is only useful if teams choose to use it
+    fr: Une plateforme n’est utile que si les équipes choisissent de l’utiliser
+  paragraphs:
+    - en: >-
+        That is why I care most about developer experience. At Norauto, we are rebuilding the platform as a
+        self-service, GitOps-driven one on Kubernetes and Azure.
+      fr: >-
+        C’est pourquoi l’expérience développeur passe avant tout. Chez Norauto, nous reconstruisons la plateforme en
+        libre-service, pilotée par GitOps, sur Kubernetes et Azure.
+    - en: >-
+        At home I run a homelab, where I test tools before I recommend them and explore how platforms can host and
+        govern AI agents.
+      fr: >-
+        Chez moi, je fais tourner un homelab : j’y teste les outils avant de les recommander et j’explore comment une
+        plateforme peut héberger et encadrer des agents IA.
+  more:
+    en: More about me
+    fr: En savoir plus sur moi

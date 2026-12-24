@@ -1,0 +1,140 @@
+---
+frenchReviewed: false
+planes:
+  - title:
+      en: Content
+      fr: Contenu
+    note:
+      en: What I edit
+      fr: Ce que je modifie
+    boxes:
+      - name:
+          en: Career profile
+          fr: Profil
+        detail:
+          en: One source of truth
+          fr: Une seule source de vérité
+        text:
+          en: >-
+            Each job is one file, in both languages. The site, the CV and the LinkedIn text all read it, and a missing
+            translation stops the build.
+          fr: >-
+            Chaque poste est un fichier, dans les deux langues. Le site, le CV et le texte LinkedIn le lisent tous, et
+            une traduction manquante arrête le build.
+        repository: portfolio
+      - name:
+          en: Design system
+          fr: Design system
+        detail:
+          en: Tokens and components
+          fr: Tokens et composants
+        text:
+          en: The colours, type and components, as plain CSS and Astro components.
+          fr: Les couleurs, la typographie et les composants, en CSS simple et en composants Astro.
+        repository: portfolio
+  - title:
+      en: Integration and delivery
+      fr: Intégration et livraison
+    note:
+      en: GitHub Actions, on every pull request
+      fr: GitHub Actions, à chaque pull request
+    boxes:
+      - name:
+          en: Build
+          fr: Build
+        detail:
+          en: Pages and CV
+          fr: Pages et CV
+        text:
+          en: Builds the static pages with Astro and prints the CV to PDF in each language.
+          fr: Construit les pages statiques avec Astro et imprime le CV en PDF dans chaque langue.
+        repository: portfolio
+      - name:
+          en: Check
+          fr: Vérification
+        detail:
+          en: The built files
+          fr: Les fichiers construits
+        text:
+          en: >-
+            Opens every page in a browser to check links, accessibility and weight, and reads the CV back from the
+            PDF.
+          fr: >-
+            Ouvre chaque page dans un navigateur pour vérifier les liens, l’accessibilité et le poids, et relit le CV
+            à partir du PDF.
+        repository: portfolio
+      - name:
+          en: Deploy
+          fr: Déploiement
+        detail:
+          en: On merge
+          fr: Au merge
+        text:
+          en: Will put the checked files online, unchanged, when a pull request is merged.
+          fr: Mettra en ligne les fichiers vérifiés, sans les modifier, quand une pull request est mergée.
+        repository: portfolio
+        planned:
+          en: Planned, not live yet
+          fr: Prévu, pas encore en ligne
+  - title:
+      en: Hosting
+      fr: Hébergement
+    note:
+      en: Where visitors land
+      fr: Là où arrivent les visiteurs
+    boxes:
+      - name:
+          en: Cloudflare Workers
+          fr: Cloudflare Workers
+        detail:
+          en: Static files
+          fr: Fichiers statiques
+        text:
+          en: Will serve the pages from Cloudflare’s network, with no server code.
+          fr: Servira les pages depuis le réseau de Cloudflare, sans code serveur.
+        repository: portfolio
+        planned:
+          en: Planned, not live yet
+          fr: Prévu, pas encore en ligne
+      - name:
+          en: Security headers
+          fr: En-têtes de sécurité
+        detail:
+          en: Nothing from elsewhere
+          fr: Rien ne vient d’ailleurs
+        text:
+          en: The browser is told to load nothing from another site. There are no trackers and no cookies.
+          fr: Le navigateur a pour consigne de ne rien charger depuis un autre site. Il n’y a ni traceur ni cookie.
+        repository: portfolio
+  - title:
+      en: Upkeep
+      fr: Entretien
+    note:
+      en: What keeps it healthy
+      fr: Ce qui le garde en bonne santé
+    boxes:
+      - name:
+          en: Renovate
+          fr: Renovate
+        detail:
+          en: Fresh dependencies
+          fr: Dépendances à jour
+        text:
+          en: Will update the dependencies here, as it does in my other repositories.
+          fr: Mettra à jour les dépendances ici, comme dans mes autres dépôts.
+        repository: renovate-bot
+        planned:
+          en: Planned, not live yet
+          fr: Prévu, pas encore en ligne
+      - name:
+          en: Live status
+          fr: Statut en direct
+        detail:
+          en: Second phase
+          fr: Seconde phase
+        text:
+          en: Uptime and last deployment, shown on this page.
+          fr: La disponibilité et le dernier déploiement, affichés sur cette page.
+        planned:
+          en: Later
+          fr: Plus tard

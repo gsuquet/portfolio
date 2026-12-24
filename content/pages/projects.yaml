@@ -1,0 +1,14 @@
+---
+frenchReviewed: false
+title:
+  en: Projects
+  fr: Projets
+introduction:
+  en: What I build for myself. My homelab is where I try tools before I recommend them at work.
+  fr: Ce que je construis pour moi. Mon homelab me sert à essayer les outils avant de les recommander au travail.
+exploreMap:
+  en: Explore the map
+  fr: Explorer la carte
+code:
+  en: Code on GitHub
+  fr: Code sur GitHub

@@ -1,0 +1,20 @@
+---
+frenchReviewed: false
+experience:
+  en: Experience
+  fr: Expérience
+projects:
+  en: Personal project
+  fr: Projet personnel
+skills:
+  en: Skills
+  fr: Compétences
+education:
+  en: Education
+  fr: Formation
+certifications:
+  en: Certifications
+  fr: Certifications
+languages:
+  en: Languages
+  fr: Langues

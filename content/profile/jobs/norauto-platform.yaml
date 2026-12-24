@@ -1,0 +1,91 @@
+---
+frenchReviewed: false
+start: 2025-04
+role:
+  en: Platform Engineer
+  fr: Platform Engineer
+client: Norauto
+employer:
+  en: Ippon Technologies
+  fr: Ippon Technologies
+title:
+  en: Developer platform
+  fr: Plateforme développeurs
+summary:
+  en: >-
+    The platform that 100+ developers use every day. In a small team, I run it and we are rebuilding it as a
+    self-service, GitOps-driven one.
+  fr: >-
+    La plateforme que plus de 100 développeurs utilisent chaque jour. Dans une petite équipe, je la fais tourner et
+    nous la reconstruisons en libre-service, pilotée par GitOps.
+tools: [Kubernetes, Azure, GitOps]
+layer:
+  en: Norauto, now
+  fr: Norauto, en cours
+page:
+  heading:
+    en: Norauto’s developer platform
+    fr: La plateforme développeurs de Norauto
+  lead:
+    en: >-
+      More than 100 developers use this platform every day. We are rebuilding it so they can serve themselves.
+    fr: >-
+      Plus de 100 développeurs utilisent cette plateforme chaque jour. Nous la reconstruisons pour qu’ils puissent se
+      servir eux-mêmes.
+  context:
+    en: >-
+      I work in the small team that runs Norauto’s developer platform. We are rebuilding it as a self-service internal
+      developer platform, driven by GitOps, on Kubernetes and Azure.
+    fr: >-
+      Je travaille dans la petite équipe qui gère la plateforme développeurs de Norauto. Nous la reconstruisons en
+      plateforme interne en libre-service, pilotée par GitOps, sur Kubernetes et Azure.
+  built:
+    gap: Which parts of the platform have you built yourself? Three to five points are enough.
+  result:
+    gap: What can developers do now that they couldn’t before? Add a figure if you have one.
+  parts:
+    caption:
+      en: From the developers to the cloud
+      fr: Des développeurs jusqu’au cloud
+    items:
+      - name:
+          en: Developers
+          fr: Développeurs
+        detail:
+          en: 100+ every day
+          fr: Plus de 100 chaque jour
+      - name:
+          en: Self-service platform
+          fr: Plateforme en libre-service
+        detail:
+          en: GitOps
+          fr: GitOps
+      - name:
+          en: Runtime
+          fr: Exécution
+        detail:
+          en: Kubernetes
+          fr: Kubernetes
+      - name:
+          en: Cloud
+          fr: Cloud
+        detail:
+          en: Azure
+          fr: Azure
+cv:
+  - id: norauto-platform-run
+    tags: [platform]
+    text:
+      en: Run the platform that 100+ developers use every day, in a small team.
+      fr: Gestion, dans une petite équipe, de la plateforme que plus de 100 développeurs utilisent chaque jour.
+  - id: norauto-platform-rebuild
+    tags: [platform, kubernetes, azure, gitops]
+    text:
+      en: Rebuilding it as a self-service, GitOps-driven platform on Kubernetes and Azure.
+      fr: Reconstruction en plateforme en libre-service, pilotée par GitOps, sur Kubernetes et Azure.
+  - id: norauto-platform-result
+    tags: [platform]
+    text:
+      gap: What you built, and what changed.
+linkedin:
+  gap: This job has no description on LinkedIn yet. Three to five points on what you built and what changed.

@@ -1,0 +1,44 @@
+---
+frenchReviewed: false
+title:
+  en: About
+  fr: À propos
+description:
+  en: Who Gabriel Suquet is, what he works with, and his education, certifications and languages.
+  fr: Qui est Gabriel Suquet, ses outils, sa formation, ses certifications et ses langues.
+heading:
+  en: I start with the people who use the platform
+  fr: Je pars des personnes qui utilisent la plateforme
+paragraphs:
+  - en: >-
+      I’m Gabriel Suquet, a platform engineer in France. I work for Ippon Technologies, currently on Norauto’s platform
+      team.
+    fr: >-
+      Je m’appelle Gabriel Suquet et je suis platform engineer en France. Je travaille pour Ippon Technologies,
+      actuellement dans l’équipe plateforme de Norauto.
+  - en: >-
+      I trained as an engineer at HEI in Lille, then joined Ippon as an intern in 2023. Since then I’ve built
+      self-service platforms on AWS, GCP and Azure, for clients and for Ippon itself.
+    fr: >-
+      J’ai fait mes études d’ingénieur à HEI, à Lille, puis j’ai rejoint Ippon comme stagiaire en 2023. Depuis, j’ai
+      construit des plateformes en libre-service sur AWS, GCP et Azure, pour des clients et pour Ippon.
+  - en: >-
+      At Ippon I’ve also led the Lille Cloud & DevOps community, contributed to the AWS and Datadog teams, and helped
+      build reusable Datadog monitoring components.
+    fr: >-
+      Chez Ippon, j’ai aussi animé la communauté Cloud & DevOps de Lille, participé aux équipes AWS et Datadog, et
+      contribué à des composants de supervision Datadog réutilisables.
+photo:
+  gap: A portrait photo of you, at least 680 by 850 pixels.
+skills:
+  en: What I work with
+  fr: Mes outils
+education:
+  en: Education
+  fr: Formation
+certifications:
+  en: Certifications
+  fr: Certifications
+languages:
+  en: Languages
+  fr: Langues

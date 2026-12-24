@@ -1,0 +1,12 @@
+---
+frenchReviewed: false
+title:
+  en: How this site is built
+  fr: Comment ce site est construit
+introduction:
+  en: >-
+    This site is a small platform project of its own. I write my career once, and a pipeline turns it into web pages, a
+    CV and LinkedIn text.
+  fr: >-
+    Ce site est un petit projet de plateforme à lui seul. J’écris mon parcours une fois, et un pipeline le transforme en
+    pages web, en CV et en texte pour LinkedIn.

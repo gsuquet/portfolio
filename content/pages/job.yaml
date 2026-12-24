@@ -1,0 +1,40 @@
+---
+frenchReviewed: false
+allWork:
+  en: All work
+  fr: Tout le parcours
+facts:
+  role:
+    en: Role
+    fr: Rôle
+  client:
+    en: Client
+    fr: Client
+  employer:
+    en: Employer
+    fr: Employeur
+  dates:
+    en: Dates
+    fr: Dates
+context:
+  en: Context
+  fr: Contexte
+built:
+  en: What I built
+  fr: Ce que j’ai construit
+result:
+  en: Result
+  fr: Résultat
+parts:
+  en: What it is made of
+  fr: De quoi c’est fait
+pager:
+  label:
+    en: Other jobs
+    fr: Autres postes
+  newer:
+    en: Newer job
+    fr: Poste plus récent
+  older:
+    en: Older job
+    fr: Poste plus ancien

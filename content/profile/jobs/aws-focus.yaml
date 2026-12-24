@@ -1,0 +1,40 @@
+---
+frenchReviewed: false
+start: 2023-10
+end: 2023-12
+role:
+  en: Cloud & DevOps Consultant
+  fr: Consultant Cloud & DevOps
+employer:
+  en: Ippon Technologies
+  fr: Ippon Technologies
+title:
+  en: AWS focus between client missions
+  fr: Spécialisation AWS entre deux missions
+summary:
+  en: >-
+    Hired on a permanent contract after my internship. Earned the AWS Certified SysOps Administrator, Associate
+    certification.
+  fr: >-
+    Embauche en CDI après mon stage. Obtention de la certification AWS Certified SysOps Administrator, Associate.
+tools: [AWS]
+cv:
+  - id: aws-focus-contract
+    tags: []
+    text:
+      en: Hired on a permanent contract after my internship.
+      fr: Embauche en CDI après mon stage.
+  - id: aws-focus-certification
+    tags: [aws]
+    text:
+      en: Earned the AWS Certified SysOps Administrator, Associate certification.
+      fr: Obtention de la certification AWS Certified SysOps Administrator, Associate.
+linkedin:
+  en: |-
+    Hired on a permanent contract after my internship.
+
+    Time between client missions, focused on AWS. Earned the AWS Certified SysOps Administrator, Associate certification.
+  fr: |-
+    Embauche en CDI après mon stage.
+
+    Période entre deux missions, consacrée à AWS. Obtention de la certification AWS Certified SysOps Administrator, Associate.
