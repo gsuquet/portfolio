@@ -71,6 +71,9 @@ Get started with portfolio by installing the pinned tools.
     Each text has an `en` and an `fr` version. Where an answer is missing, write `gap: <question>` in place of the text.
     Set `frenchReviewed: true` in a file once its French is right.
 
+    For the portrait, save `content/images/portrait.jpg`, then replace the gap under `photo` in
+    `content/pages/about.yaml` with an `alt` text in both languages.
+
 2. For a tailored CV, create a file outside any Git repository. Every field but `language` is optional:
 
     ```yaml
@@ -87,7 +90,7 @@ Get started with portfolio by installing the pinned tools.
 
 ### Run portfolio
 
-1. Work on the site, with a reload on each change. The CV links answer only after a build.
+1. Work on the site, with a reload on each change. The CV links only answer in `preview`.
 
     ```sh
     mise run dev
@@ -122,10 +125,13 @@ Get started with portfolio by installing the pinned tools.
 
 A merge to `main` deploys the files that the checks tested, once these steps are done by hand:
 
-1. Create a `production` environment in the repository settings, limited to `main`, with the secret
-   `CLOUDFLARE_API_TOKEN`. The token needs `Workers Scripts: Edit` on the account and nothing else.
-2. Add the repository variables `CLOUDFLARE_ACCOUNT_ID`, and `CLOUDFLARE_DEPLOY` set to `true`.
-3. After the first deployment, attach `gsuquet.com` to the `portfolio` Worker in Cloudflare.
+1. Create an empty Worker named `portfolio` in the Cloudflare dashboard.
+2. Create a `production` environment in the repository settings, limited to `main`, with the secret
+   `CLOUDFLARE_API_TOKEN`. The token needs to edit that Worker and nothing else.
+3. Add the repository variables `CLOUDFLARE_ACCOUNT_ID`, and `CLOUDFLARE_DEPLOY` set to `true`.
+4. In `content/maps/site.yaml`, remove `planned` from the boxes that the deployment puts in place and write them in the
+   present tense. Remove "not online yet" from this file.
+5. After the first deployment, attach `gsuquet.com` to the `portfolio` Worker in Cloudflare.
 
 Until `CLOUDFLARE_DEPLOY` is `true`, nothing is deployed.
 
@@ -134,17 +140,19 @@ Until `CLOUDFLARE_DEPLOY` is `true`, nothing is deployed.
 | Issue | Solution |
 |---|---|
 | The build stops with a file name and a field | That text is missing in one language, has a wrong format, or is not a known field. |
-| `The CV takes 3 pages, and the limit is 2` | Shorten the highlights or, for a tailored CV, `omit` some. |
+| `The CV in en takes 3 pages, and the limit is 2` | Shorten the highlights or, for a tailored CV, `omit` some. |
 | `cv:tailor` refuses to run | The tailoring is inside a Git repository, or the command runs in CI. Move the file elsewhere. |
 | A style works in `dev` but not in `preview` | The security policy blocks inline `style` attributes: use a class. |
 | `release` fails on `main` | `mise run release:check` lists what is left to write or review. |
 
 ## Contributing guidelines
 
+Work on a branch: a hook refuses commits to `main`.
+
 The code is a few modules, each with a small interface and its tests beside it:
 
 ```text
-src/text/       texts in both languages, gaps and open items: the only reader of content/
+src/text/       both languages, gaps and open items: the only reader of the texts in content/
 src/profile/    the career in one language
 src/cv/         the standard and tailored CVs
 src/linkedin/   the LinkedIn text

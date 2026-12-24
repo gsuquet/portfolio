@@ -12,7 +12,7 @@ planes:
           en: Infra repository
           fr: Dépôt infra
         detail:
-          en: Clusters and catalog
+          en: Clusters and catalogue
           fr: Clusters et catalogue
         text:
           en: >-
@@ -103,7 +103,7 @@ planes:
           fr: De cluster en cluster
         text:
           en: One command opens the pull request that moves one component to one cluster.
-          fr: Une commande ouvre la pull request qui fait passer un composant sur un cluster.
+          fr: Une commande ouvre la pull request qui promeut un composant sur un cluster.
         repository: infra
       - name:
           en: Argo CD
@@ -185,7 +185,7 @@ planes:
           en: Cloud cluster
           fr: Cluster dans le cloud
         text:
-          en: A cluster on Google Cloud, built from the same catalog.
+          en: A cluster on Google Cloud, built from the same catalogue.
           fr: Un cluster sur Google Cloud, construit à partir du même catalogue.
         repository: infra
         planned:
@@ -209,7 +209,7 @@ planes:
           fr: Points d’entrée
         text:
           en: The standard way to route traffic to applications, served by Cilium.
-          fr: La façon standard d’acheminer le trafic vers les applications, assurée par Cilium.
+          fr: L’API standard pour acheminer le trafic vers les applications, mise en œuvre par Cilium.
         repository: infra
       - name:
           en: Cloudflare
@@ -230,7 +230,7 @@ planes:
       fr: Plan de sécurité
     note:
       en: Who and what is allowed
-      fr: Qui et quoi est autorisé
+      fr: Ce qui est autorisé, et à qui
     aside: true
     boxes:
       - name:

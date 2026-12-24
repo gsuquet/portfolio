@@ -1,4 +1,4 @@
-import type { Language } from '../text/index.ts';
+import { type Language, languages } from '../text/index.ts';
 
 const folders = {
   home: '',
@@ -11,10 +11,16 @@ const folders = {
 
 export type Destination = keyof typeof folders | { job: string };
 
+const prefixOf = (language: Language) => (language === 'en' ? undefined : language);
+
+export const everyLanguage = () =>
+  languages.map((language) => ({ params: { lang: prefixOf(language) }, props: { language } }));
+
 export const addressOf = (destination: Destination, language: Language) => {
   const folder =
     typeof destination === 'string' ? folders[destination] : `${folders.work}${destination.job}/`;
-  return `/${language === 'en' ? '' : `${language}/`}${folder}`;
+  const prefix = prefixOf(language);
+  return `/${prefix ? `${prefix}/` : ''}${folder}`;
 };
 
 export const cvAddress = (language: Language) => `/cv/gabriel-suquet-cv-${language}.pdf`;

@@ -9,6 +9,9 @@ introduction:
 exploreMap:
   en: Explore the map
   fr: Explorer la carte
+planned:
+  en: Next
+  fr: À venir
 code:
   en: Code on GitHub
   fr: Code sur GitHub

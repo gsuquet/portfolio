@@ -1,16 +1,13 @@
 ---
-import { readInterface } from '../page/interface.ts';
-import type { Language } from '../text/index.ts';
-
 interface Props {
   tools: string[];
-  language: Language;
+  label: string;
 }
 
-const { tools, language } = Astro.props;
+const { tools, label } = Astro.props;
 ---
 
-<ul role="list" aria-label={readInterface(language).tools}>
+<ul role="list" aria-label={label}>
   {tools.map((tool) => <li>{tool}</li>)}
 </ul>
 

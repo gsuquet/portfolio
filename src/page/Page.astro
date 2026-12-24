@@ -50,8 +50,9 @@ const fullTitle = destination === 'home' ? title : `${title} | Gabriel Suquet`;
         <meta property="og:title" content={title}>
         <meta property="og:description" content={description}>
         <meta property="og:url" content={absolute(destination, language)}>
-        <meta property="og:locale" content={language === 'en' ? 'en_US' : 'fr_FR'}>
+        <meta property="og:locale" content={language === 'en' ? 'en_GB' : 'fr_FR'}>
         <meta property="og:image" content={new URL('/social.png', Astro.site).href}>
+        <meta property="og:image:alt" content="Gabriel Suquet, Platform Engineer">
         <meta name="twitter:card" content="summary_large_image">
       </>
     ) : (

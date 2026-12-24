@@ -15,8 +15,22 @@ test.each(languages)('writes the headline, the summary and every job in %s', (la
   );
 });
 
-test('refuses a text that LinkedIn would cut', () => {
+test.each([
+  ['headline', 220],
+  ['about', 2600],
+] as const)('refuses a %s of more than %i characters', (field, limit) => {
   const profile = readProfile('en');
-  const linkedin = { ...profile.linkedin, headline: 'a'.repeat(221) };
-  expect(() => writeSections({ ...profile, linkedin }, 'en')).toThrow(/221 characters.*220/);
+  const write = (length: number) =>
+    writeSections(
+      { ...profile, linkedin: { ...profile.linkedin, [field]: 'a'.repeat(length) } },
+      'en',
+    );
+  expect(() => write(limit)).not.toThrow();
+  expect(() => write(limit + 1)).toThrow(`${limit + 1} characters, and LinkedIn accepts ${limit}`);
+});
+
+test('refuses a job of more than 2000 characters', () => {
+  const profile = readProfile('en');
+  const jobs = profile.jobs.map((job) => ({ ...job, linkedin: 'a'.repeat(2001) }));
+  expect(() => writeSections({ ...profile, jobs }, 'en')).toThrow(/LinkedIn accepts 2000/);
 });

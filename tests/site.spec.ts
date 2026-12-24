@@ -1,8 +1,9 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
+import { readPdf } from '../src/cv/index.ts';
 import { addressOf, cvAddress, listDestinations } from '../src/page/address.ts';
 import { readProfile } from '../src/profile/index.ts';
-import { languages } from '../src/text/index.ts';
+import { type Language, languages } from '../src/text/index.ts';
 
 const destinations = listDestinations(readProfile('en').jobs);
 const pages = languages.flatMap((language) =>
@@ -20,6 +21,8 @@ const recordProblems = (page: Page) => {
   });
   return problems;
 };
+
+const withoutBreaks = (text: string) => text.replace(/\s+/g, ' ');
 
 const themeButton = (page: Page) => page.locator('[data-theme-button]');
 
@@ -80,6 +83,38 @@ test('every internal link and declared address answers', async ({ page, request 
   }
 });
 
+test('each page names its address in every language', async ({ page }) => {
+  for (const destination of destinations) {
+    for (const language of languages) {
+      await page.goto(addressOf(destination, language));
+      const alternates = await page
+        .locator('link[hreflang]')
+        .evaluateAll((links) =>
+          links.map((link) => [link.getAttribute('hreflang'), link.getAttribute('href')]),
+        );
+      const absolute = (to: Language) => `https://gsuquet.com${addressOf(destination, to)}`;
+      expect(alternates).toEqual([
+        ['en', absolute('en')],
+        ['fr', absolute('fr')],
+        ['x-default', absolute('en')],
+      ]);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        'href',
+        absolute(language),
+      );
+    }
+  }
+});
+
+test('the links below a job lead to a newer job, then an older one', async ({ page }) => {
+  const withPage = readProfile('en').jobs.filter((job) => job.page);
+  const [newer, job, older] = withPage;
+  if (!newer || !job || !older) throw new Error('Three jobs with a page are needed');
+  await page.goto(addressOf({ job: job.slug }, 'en'));
+  await expect(page.getByRole('link', { name: `Newer job ${newer.title}` })).toBeVisible();
+  await expect(page.getByRole('link', { name: `Older job ${older.title}` })).toBeVisible();
+});
+
 test('the language link keeps the visitor on the same page', async ({ page }) => {
   await page.goto('/work/s3-self-service/');
   await page.getByRole('link', { name: 'Français' }).click();
@@ -118,13 +153,15 @@ test('the saved theme applies before the page is drawn', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-theme-at-body', 'dark');
 });
 
-test('the CV downloads as a PDF in the language of the page', async ({ page, request }) => {
+test('the CV is a PDF in the language of the page', async ({ page, request }) => {
   for (const language of languages) {
     await page.goto(addressOf('home', language));
     const link = page.getByRole('main').getByRole('link', { name: 'CV' });
     await expect(link).toHaveAttribute('href', cvAddress(language));
     const response = await request.get(cvAddress(language));
     expect(response.headers()['content-type']).toBe('application/pdf');
+    const { text } = await readPdf(await response.body());
+    expect(withoutBreaks(text)).toContain(withoutBreaks(readProfile(language).summary));
   }
 });
 

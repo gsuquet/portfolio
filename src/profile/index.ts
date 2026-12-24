@@ -1,5 +1,5 @@
 import { readdirSync } from 'node:fs';
-import { basename, join } from 'node:path';
+import { basename, extname, join } from 'node:path';
 import { z } from 'zod';
 import { contentFolder, type Language, readText, type Vocabulary } from '../text/index.ts';
 import { formatPeriod } from './period.ts';
@@ -23,6 +23,7 @@ const describeJob = ({ text, orGap }: Vocabulary) =>
     layer: text.optional(),
     page: z
       .strictObject({
+        client: text.optional(),
         heading: text,
         lead: text,
         context: text,
@@ -51,6 +52,7 @@ const describeProjects = ({ text, orGap }: Vocabulary) =>
         planned: z.boolean(),
         parts: z.array(z.strictObject({ name: text, detail: text })).min(1),
         code: z.url().optional(),
+        map: z.literal('platform').optional(),
         layer: text.optional(),
         cv: text.optional(),
       }),
@@ -78,16 +80,25 @@ const at = { en: 'at', fr: 'chez' } as const;
 
 const readJobs = (language: Language, folder: string) => {
   const jobs = readdirSync(join(folder, 'profile/jobs'))
-    .filter((file) => file.endsWith('.yaml'))
+    .filter((file) => !file.startsWith('.'))
     .map((file) => {
+      const slug = basename(file, '.yaml');
+      if (extname(file) !== '.yaml' || !identifier.safeParse(slug).success) {
+        throw new Error(`profile/jobs/${file}\n  file: Expected a name such as s3-access.yaml`);
+      }
       const job = readText(`profile/jobs/${file}`, language, describeJob, folder);
       if (job.end && job.end < job.start) {
         throw new Error(`profile/jobs/${file}\n  end: Expected a month after ${job.start}`);
       }
+      if (job.layer && !job.page) {
+        throw new Error(
+          `profile/jobs/${file}\n  layer: Expected a page, because the layer links to it`,
+        );
+      }
       const place = describePlace(job);
       return {
         ...job,
-        slug: basename(file, '.yaml'),
+        slug,
         place,
         position: `${job.role} ${at[language]} ${place}`,
         period: formatPeriod(job, language),
@@ -107,5 +118,4 @@ export const readProfile = (language: Language, folder: string = contentFolder) 
 
 export type Profile = ReturnType<typeof readProfile>;
 export type Job = Profile['jobs'][number];
-export type Project = Profile['projects'][number];
 export type Highlight = Job['cv'][number];

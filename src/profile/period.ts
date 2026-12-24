@@ -18,6 +18,7 @@ export const formatPeriod = (
         new Date(`${month}-01T00:00:00Z`),
       );
     const withYear = (month: string) => format(month, { month: width, year: 'numeric' });
+    if (start === end) return capitalize(withYear(start));
     const sameYear = end?.slice(0, 4) === start.slice(0, 4);
     const from = sameYear ? format(start, { month: width }) : withYear(start);
     return capitalize(`${from} ${to} ${end ? withYear(end) : now}`);

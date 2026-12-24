@@ -12,7 +12,7 @@ const paths = {
 };
 ---
 
-<a class:list={['button', { outlined }]} {href}>
+<a class:list={['button', { outlined }]} {href} download={icon === 'download'}>
   <slot />
   <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d={paths[icon]}/></svg>
 </a>

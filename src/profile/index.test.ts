@@ -62,3 +62,18 @@ test('refuses two highlights with the same id', () => {
   edit('profile/jobs/s3-self-service.yaml', 'id: s3-access-workflow', 'id: s3-access-platform');
   expect(() => readProfile('en', folder)).toThrow(/s3-access-platform/);
 });
+
+test('writes one month for a job that starts and ends in it', () => {
+  edit('profile/jobs/s3-self-service.yaml', 'end: 2024-06', 'end: 2024-01');
+  expect(s3('en')?.period).toEqual({ short: 'Jan 2024', long: 'January 2024' });
+});
+
+test('refuses a layer that leads to a job without a page', () => {
+  edit('profile/jobs/aws-focus.yaml', 'title:\n', 'layer: { en: AWS, fr: AWS }\ntitle:\n');
+  expect(() => readProfile('en', folder)).toThrow(/aws-focus\.yaml\n {2}layer/);
+});
+
+test.each(['Été 2020.yaml', 'new-job.yml'])('refuses a job file named %s', (name) => {
+  writeFileSync(join(folder, 'profile/jobs', name), '');
+  expect(() => readProfile('en', folder)).toThrow(name);
+});

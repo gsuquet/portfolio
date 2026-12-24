@@ -53,7 +53,7 @@ const side = planes.filter(({ aside }) => aside);
     height: 18px;
     border: 2px solid var(--link);
     border-radius: var(--space-1);
-    background: var(--ink);
+    background: var(--link);
     content: "";
   }
 
@@ -87,7 +87,7 @@ const side = planes.filter(({ aside }) => aside);
     --on-tone: #ffffff;
   }
 
-  .column:nth-child(1) > :global(:nth-child(4)),
+  .column:nth-child(1) > :global(:nth-child(n + 4)),
   .column:nth-child(2) > :global(*) {
     --tone: var(--navy);
     --edge: var(--edge-navy);

@@ -13,13 +13,13 @@ introduction:
 flow:
   heading:
     en: How a change reaches a cluster
-    fr: Comment un changement arrive sur un cluster
+    fr: Comment un changement arrive jusqu’à un cluster
   steps:
     - name:
         en: Change
-        fr: Changer
+        fr: Modifier
       text:
-        en: Edit the catalog in the infra repository and merge it. No cluster changes yet.
+        en: Edit the catalogue in the infra repository and merge it. No cluster changes yet.
         fr: Modifier le catalogue dans le dépôt infra et le merger. Aucun cluster ne change encore.
     - name:
         en: Promote

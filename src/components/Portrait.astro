@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  alt: string;
+}
+
+const { alt } = Astro.props;
+const [portrait] = Object.values(
+  import.meta.glob<{ default: ImageMetadata }>('/content/images/portrait.{jpg,jpeg,png,webp}', {
+    eager: true,
+  }),
+);
+if (!portrait) throw new Error('content/images/portrait.jpg is missing');
+---
+
+<Image src={portrait.default} {alt} width={680} height={850} fit="cover" loading="eager" />
+
+<style>
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-layer);
+  }
+</style>

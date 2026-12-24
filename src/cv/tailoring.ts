@@ -1,7 +1,7 @@
 import { parseDocument } from 'yaml';
 import { z } from 'zod';
 import type { Highlight, Profile } from '../profile/index.ts';
-import { isGap, languages } from '../text/index.ts';
+import { isGap, languages, typeset } from '../text/index.ts';
 
 const tailoringSchema = z.strictObject({
   language: z.enum(languages),
@@ -27,7 +27,9 @@ export const parseTailoring = (source: string): Tailoring => {
     );
     throw new Error(['The tailoring is not valid', ...fields].join('\n  '));
   }
-  return result.data;
+  const { summary, title, ...rest } = result.data;
+  const write = typeset[rest.language];
+  return { ...rest, title: title && write(title), summary: summary && write(summary) };
 };
 
 const rejectUnknown = (field: string, values: string[], known: Set<string>) => {

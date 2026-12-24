@@ -3,9 +3,8 @@ import { z } from 'zod';
 import Button from '../../../components/Button.astro';
 import PageHead from '../../../components/PageHead.astro';
 import ToolList from '../../../components/ToolList.astro';
-import { addressOf, cvAddress } from '../../../page/address.ts';
+import { addressOf, cvAddress, everyLanguage } from '../../../page/address.ts';
 import { readInterface } from '../../../page/interface.ts';
-import { everyLanguage } from '../../../page/languages.ts';
 import Page from '../../../page/Page.astro';
 import { readProfile } from '../../../profile/index.ts';
 import { readText } from '../../../text/index.ts';
@@ -14,7 +13,7 @@ export const getStaticPaths = everyLanguage;
 
 const { language } = Astro.props;
 const { jobs } = readProfile(language);
-const { downloadCv } = readInterface(language);
+const { downloadCv, tools: toolsLabel } = readInterface(language);
 const work = readText('pages/work.yaml', language, ({ text }) =>
   z.strictObject({ title: text, introduction: text }),
 );
@@ -33,7 +32,7 @@ const work = readText('pages/work.yaml', language, ({ text }) =>
             <h2>{page ? <a href={addressOf({ job: slug }, language)}>{title}</a> : title}</h2>
             <p class="position">{position}</p>
             <p class="soft">{summary}</p>
-            {tools.length > 0 && <ToolList {tools} {language} />}
+            {tools.length > 0 && <ToolList {tools} label={toolsLabel} />}
           </div>
         </li>
       ))}

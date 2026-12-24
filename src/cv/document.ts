@@ -72,9 +72,9 @@ ${profile.skills.map(({ cvOnlyTools = [], name, tools }) => row(name, [...tools,
 <section><h2>${headings.education}</h2><dl>
 ${profile.education.filter(({ cv }) => cv).map(({ school, title, years }) => row(years, `${title}, ${school}`))}</dl></section>
 <section><h2>${headings.certifications}</h2>
-<p>${profile.certifications.map(({ detail, name }) => `${name} (${detail})`).join(', ')}</p></section>
-<section><h2>${headings.languages}</h2>
-<p>${profile.languages.map(({ level, name }) => `${name} (${level})`).join(', ')}</p></section>
+${profile.certifications.map(({ detail, name }) => html`<p>${name}, ${detail}</p>`)}</section>
+<section><h2>${headings.languages}</h2><dl>
+${profile.languages.map(({ level, name }) => row(name, level))}</dl></section>
 </body>
 </html>`.source;
 };

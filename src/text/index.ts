@@ -23,7 +23,7 @@ export const isGap = (value: unknown): value is Gap =>
 
 const nonBreakingSpace = '\u00a0';
 
-const typeset: Record<Language, (text: string) => string> = {
+export const typeset: Record<Language, (text: string) => string> = {
   en: (text) => text,
   fr: (text) =>
     text.replace(/ (?=[:;?!»])/g, nonBreakingSpace).replace(/(?<=«) /g, nonBreakingSpace),
@@ -53,6 +53,14 @@ export type Vocabulary = ReturnType<typeof createVocabulary>;
 const describeIssues = (error: z.ZodError): string[] =>
   error.issues.map(({ message, path }) => `${path.join('.') || 'file'}: ${message}`);
 
+const readYaml = (folder: string, file: string) => {
+  try {
+    return parse(readFileSync(join(folder, file), 'utf8'));
+  } catch (error) {
+    throw new Error(`${file}\n  ${error instanceof Error ? error.message : 'Not readable'}`);
+  }
+};
+
 export const readText = <Schema extends z.ZodObject>(
   file: string,
   language: Language,
@@ -60,7 +68,7 @@ export const readText = <Schema extends z.ZodObject>(
   folder: string = contentFolder,
 ): Omit<z.output<Schema>, 'frenchReviewed'> => {
   const schema = describe(createVocabulary(language)).extend({ frenchReviewed: z.boolean() });
-  const result = schema.safeParse(parse(readFileSync(join(folder, file), 'utf8')));
+  const result = schema.safeParse(readYaml(folder, file));
   if (!result.success) {
     throw new Error([file, ...describeIssues(result.error)].join('\n  '));
   }
@@ -80,7 +88,7 @@ export const listOpenItems = (folder: string = contentFolder): OpenItem[] =>
     .map((entry) => relative(folder, join(entry.parentPath, entry.name)))
     .sort()
     .flatMap((file) => {
-      const content = parse(readFileSync(join(folder, file), 'utf8'));
+      const content = readYaml(folder, file);
       const review = content.frenchReviewed
         ? []
         : [{ field: 'frenchReviewed', question: 'Is the French text right?' }];

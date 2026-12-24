@@ -1,4 +1,13 @@
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  lstatSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
@@ -6,6 +15,7 @@ import { readProfile } from '../profile/index.ts';
 import { languages } from '../text/index.ts';
 import { printStandardCv, printTailoredCv, readPdf } from './index.ts';
 import { tailorCv } from './tailor.ts';
+import { parseTailoring } from './tailoring.ts';
 
 const phone = '+33 6 00 00 00 00';
 const words = (text: string) => text.replace(/\s+/g, ' ');
@@ -33,6 +43,13 @@ describe.each(languages)('the standard CV in %s', (language) => {
 
 describe('a tailored CV', () => {
   test('adds private details, puts favoured highlights first and omits others', async () => {
+    const written = (id: string) => {
+      const highlight = readProfile('en')
+        .jobs.flatMap(({ cv }) => cv)
+        .find((one) => one.id === id);
+      if (typeof highlight?.text !== 'string') throw new Error(`${id} is not written`);
+      return words(highlight.text);
+    };
     const { text } = await read(
       await printTailoredCv(
         `language: en\ntitle: Cloud Engineer\nphone: "${phone}"\nfavour: [security]\nomit: [ci-cd-scope]`,
@@ -40,10 +57,21 @@ describe('a tailored CV', () => {
     );
     expect(text).toContain(phone);
     expect(text).toContain('Gabriel Suquet Cloud Engineer');
-    expect(text.indexOf('Applied security baselines')).toBeLessThan(
-      text.indexOf('Designed and delivered a GCP landing zone'),
+    expect(text).toContain(written('landing-zone-security'));
+    expect(text.indexOf(written('landing-zone-security'))).toBeLessThan(
+      text.indexOf(written('landing-zone-delivery')),
     );
-    expect(text).not.toContain('Modernised the delivery platform');
+    expect(text).not.toContain(written('ci-cd-scope'));
+  });
+
+  test('prints markup as text', async () => {
+    const summary = 'I build <b>platforms</b> & "tools"';
+    const { text } = await read(await printTailoredCv(`language: en\nsummary: '${summary}'`));
+    expect(text).toContain(summary);
+  });
+
+  test('keeps French punctuation on the line of its word', () => {
+    expect(parseTailoring('language: fr\nsummary: Pourquoi ?').summary).toBe('Pourquoi\u00a0?');
   });
 
   test('stops when it takes more than two pages', async () => {
@@ -95,9 +123,33 @@ describe('the tailoring file', () => {
     expect(readdirSync(folder)).toEqual(['acme.yaml']);
   });
 
-  test('is refused in CI and inside a Git repository', async () => {
+  test('replaces an older PDF, even a shared or linked one, with a private one', async () => {
+    const elsewhere = join(folder, 'elsewhere.pdf');
+    writeFileSync(elsewhere, 'older', { mode: 0o644 });
+    symlinkSync(elsewhere, join(folder, 'acme.pdf'));
+    const output = await tailorCv(save('language: en'), { inCi: false });
+    expect(lstatSync(output).mode & 0o777).toBe(0o600);
+    expect(readFileSync(elsewhere, 'utf8')).toBe('older');
+  });
+
+  test('is refused when it is linked from a Git repository', async () => {
+    const repository = join(folder, 'repository');
+    mkdirSync(join(repository, '.git'), { recursive: true });
+    mkdirSync(join(repository, 'applications'));
+    writeFileSync(join(repository, 'applications/acme.yaml'), 'language: en');
+    symlinkSync(join(repository, 'applications'), join(folder, 'link'));
+    const linked = join(folder, 'link/acme.yaml');
+    await expect(tailorCv(linked, { inCi: false })).rejects.toThrow(/outside any Git/);
+  });
+
+  test('is refused in CI', async () => {
+    await expect(tailorCv(save('language: en'), { inCi: true })).rejects.toThrow(/not in CI/);
+  });
+
+  test.each(['folder', 'file'])('is refused below a .git %s', async (kind) => {
     const file = save('language: en');
-    await expect(tailorCv(file, { inCi: true })).rejects.toThrow(/not in CI/);
-    await expect(tailorCv('content/pages/cv.yaml', { inCi: false })).rejects.toThrow(/outside/);
+    if (kind === 'folder') mkdirSync(join(folder, '.git'));
+    else writeFileSync(join(folder, '.git'), 'gitdir: elsewhere');
+    await expect(tailorCv(file, { inCi: false })).rejects.toThrow(/outside any Git/);
   });
 });

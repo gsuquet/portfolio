@@ -88,6 +88,12 @@ repos:
         language: unsupported
         types: [file, yaml]
 
+      - id: private-details
+        name: no phone number, tailoring or PDF
+        entry: npx vitest run src/cv/private.test.ts
+        language: unsupported
+        pass_filenames: false
+
       - id: check
         name: biome and astro check
         entry: mise run check

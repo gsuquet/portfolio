@@ -61,7 +61,7 @@ const sections = {
   }
 
   .name {
-    flex: 1;
+    margin-right: auto;
     color: var(--heading);
     font-size: var(--size-intro);
     font-weight: 600;
@@ -122,6 +122,16 @@ const sections = {
 
   .moon {
     stroke: light-dark(currentColor, transparent);
+  }
+
+  @media (forced-colors: active) {
+    nav a {
+      border-color: Canvas;
+    }
+
+    nav a[aria-current] {
+      border-bottom-color: LinkText;
+    }
   }
 
   @media (min-width: 768px) {

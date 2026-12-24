@@ -40,7 +40,7 @@ page:
       Chaque dépôt avait sa propre copie des pipelines, et les squads partageaient un seul environnement de
       développement : elles se bloquaient les unes les autres.
   built:
-    - en: Removed redundant pipeline runs and fixed cache and artifact use across all repositories.
+    - en: Removed redundant pipeline runs and fixed cache and artefact use across all repositories.
       fr: Suppression des exécutions de pipeline redondantes et correction de l’usage du cache et des artefacts.
     - en: Introduced shared pipeline templates, so squads maintain one definition.
       fr: Mise en place de modèles de pipeline partagés, pour que les squads maintiennent une seule définition.
@@ -118,7 +118,7 @@ linkedin:
   en: |-
     Modernised the delivery platform for 3 product squads and 50+ repositories.
 
-    • Removed redundant pipeline runs and fixed cache and artifact use across all repositories, which cut build times and CI compute.
+    • Removed redundant pipeline runs and fixed cache and artefact use across all repositories, which cut build times and CI compute.
     • Introduced shared pipeline templates, so squads maintain one definition instead of many copies.
     • Rolled out Renovate on every repository. Dependency updates are now automatic.
     • Replaced a shared development environment with on-demand environments per feature, so teams no longer block each other.

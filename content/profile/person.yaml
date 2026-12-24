@@ -27,7 +27,7 @@ skills:
     tools: [Kubernetes, Argo CD, GitOps, Docker]
   - name:
       en: Clouds
-      fr: Clouds
+      fr: Cloud
     tools: [AWS, Azure, GCP]
   - name:
       en: Infrastructure as code

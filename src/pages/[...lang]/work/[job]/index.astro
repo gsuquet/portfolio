@@ -1,8 +1,7 @@
 ---
 import { z } from 'zod';
 import Draft from '../../../../components/Draft.astro';
-import { addressOf } from '../../../../page/address.ts';
-import { everyLanguage } from '../../../../page/languages.ts';
+import { addressOf, everyLanguage } from '../../../../page/address.ts';
 import Page from '../../../../page/Page.astro';
 import { readProfile } from '../../../../profile/index.ts';
 import { isGap, readText } from '../../../../text/index.ts';
@@ -19,7 +18,7 @@ export const getStaticPaths = () =>
   });
 
 const { job, language, newer, older } = Astro.props;
-const { built, context, heading, lead, parts, result } = job.page;
+const { built, client = job.client, context, heading, lead, parts, result } = job.page;
 const labels = readText('pages/job.yaml', language, ({ text }) =>
   z.strictObject({
     allWork: text,
@@ -33,7 +32,7 @@ const labels = readText('pages/job.yaml', language, ({ text }) =>
 );
 const facts = [
   { label: labels.facts.role, fact: job.role },
-  { label: labels.facts.client, fact: job.client },
+  { label: labels.facts.client, fact: client },
   { label: labels.facts.employer, fact: job.employer },
   { label: labels.facts.dates, fact: job.period.long },
 ].filter(({ fact }) => fact);

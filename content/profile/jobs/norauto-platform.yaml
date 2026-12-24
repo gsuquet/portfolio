@@ -82,7 +82,7 @@ cv:
     tags: [platform, kubernetes, azure, gitops]
     text:
       en: Rebuilding it as a self-service, GitOps-driven platform on Kubernetes and Azure.
-      fr: Reconstruction en plateforme en libre-service, pilotée par GitOps, sur Kubernetes et Azure.
+      fr: Reconstruction de cette plateforme en libre-service, pilotée par GitOps, sur Kubernetes et Azure.
   - id: norauto-platform-result
     tags: [platform]
     text:

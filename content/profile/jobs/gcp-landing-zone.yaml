@@ -22,6 +22,9 @@ layer:
   en: Ippon, 2025
   fr: Ippon, 2025
 page:
+  client:
+    en: Ippon, internal
+    fr: Ippon, projet interne
   heading:
     en: A GCP landing zone for Ippon’s own projects
     fr: Une landing zone GCP pour les projets internes d’Ippon
@@ -37,9 +40,9 @@ page:
     - en: Designed and delivered the landing zone with Terraform and Cloud Foundation Toolkit.
       fr: Conception et livraison de la landing zone avec Terraform et Cloud Foundation Toolkit.
     - en: Applied security baselines and compliance policies as code to every project.
-      fr: Application à chaque projet de règles de sécurité et de conformité sous forme de code.
+      fr: Règles de sécurité et de conformité appliquées à chaque projet sous forme de code.
     - en: Built an internal developer platform on top, to simplify cloud use for application teams.
-      fr: Construction, par-dessus, d’une plateforme interne qui simplifie l’usage du cloud pour les équipes applicatives.
+      fr: Construction, sur cette base, d’une plateforme interne qui simplifie l’usage du cloud pour les équipes applicatives.
   result:
     en: >-
       Anyone can start a project from one form, and each project gets the same security baseline from its first day.
@@ -94,7 +97,7 @@ cv:
     tags: [gcp, platform]
     text:
       en: Built an internal developer platform on top, for application teams.
-      fr: Construction, par-dessus, d’une plateforme interne pour les équipes applicatives.
+      fr: Construction, sur cette base, d’une plateforme interne pour les équipes applicatives.
 linkedin:
   en: |-
     Built a GCP landing zone for Ippon’s own projects.
@@ -109,6 +112,6 @@ linkedin:
 
     • Conception et livraison de la landing zone avec Terraform et Cloud Foundation Toolkit. Un nouveau projet démarre avec un seul formulaire, sans expertise plateforme ni accès privilégié.
     • Règles de sécurité et de conformité appliquées à chaque projet sous forme de code.
-    • Construction, par-dessus, d’une plateforme interne qui simplifie l’usage du cloud pour les équipes applicatives.
+    • Construction, sur cette base, d’une plateforme interne qui simplifie l’usage du cloud pour les équipes applicatives.
 
     Auparavant, chez Ippon : animation de la communauté Cloud & DevOps de Lille, participation aux équipes de compétences AWS et Datadog, et création de composants de supervision Datadog réutilisables pour des projets internes et clients.

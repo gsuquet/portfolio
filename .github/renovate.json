@@ -31,8 +31,20 @@
       "groupName": "dev tools",
       "groupSlug": "dev-tools",
       "matchManagers": ["mise", "github-actions"],
+      "matchPackageNames": [
+        "!node",
+        "!actions/checkout",
+        "!actions/download-artifact",
+        "!actions/upload-artifact",
+        "!jdx/mise-action"
+      ],
       "matchUpdateTypes": ["patch", "minor"],
       "semanticCommitScope": "tools"
+    },
+    {
+      "description": "The engines are a minimum, not a pin",
+      "enabled": false,
+      "matchDepTypes": ["engines"]
     }
   ],
   "rangeStrategy": "pin",

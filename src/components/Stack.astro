@@ -2,15 +2,17 @@
 interface Props {
   layers: { name: string; detail: string; href?: string }[];
   label?: string;
+  caption?: string | undefined;
   pyramid?: boolean;
   planned?: boolean;
 }
 
-const { layers, label, pyramid = false, planned = false } = Astro.props;
+const { layers, label, caption, pyramid = false, planned = false } = Astro.props;
 const Container = label ? 'nav' : 'div';
 ---
 
 <Container class:list={['stack', { pyramid, planned }]} aria-label={label}>
+  {caption && <p>{caption}</p>}
   <ul role="list">
     {layers.map(({ name, detail, href }) => {
       const Layer = href ? 'a' : 'div';
@@ -27,6 +29,13 @@ const Container = label ? 'nav' : 'div';
 </Container>
 
 <style>
+  p {
+    margin-bottom: var(--space-2);
+    color: var(--link);
+    font-size: var(--size-small);
+    font-weight: 600;
+  }
+
   ul {
     display: flex;
     flex-direction: column;
@@ -79,7 +88,7 @@ const Container = label ? 'nav' : 'div';
     --on-tone: #ffffff;
   }
 
-  li:nth-child(5) {
+  li:nth-child(n + 5) {
     --tone: var(--navy);
     --edge: var(--edge-navy);
     --on-tone: #ffffff;
@@ -138,5 +147,11 @@ const Container = label ? 'nav' : 'div';
 
   a.layer:hover {
     transform: translateX(-4px);
+  }
+
+  @media (forced-colors: active) {
+    .layer {
+      border: 1px solid;
+    }
   }
 </style>

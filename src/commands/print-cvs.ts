@@ -3,13 +3,15 @@ import { dirname, join } from 'node:path';
 import { printStandardCv } from '../cv/index.ts';
 import { cvAddress } from '../page/address.ts';
 import { languages } from '../text/index.ts';
+import { run } from './run.ts';
 
-await Promise.all(
-  languages.map(async (language) => {
-    const file = join('dist', cvAddress(language));
-    const pdf = await printStandardCv(language);
+const printInto = async (folder: string) => {
+  for (const language of languages) {
+    const file = join(folder, cvAddress(language));
     await mkdir(dirname(file), { recursive: true });
-    await writeFile(file, pdf);
+    await writeFile(file, await printStandardCv(language));
     console.log(file);
-  }),
-);
+  }
+};
+
+await run(() => printInto('dist'));

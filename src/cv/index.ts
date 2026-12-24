@@ -33,7 +33,7 @@ const printWithinLimit = async (
   const pdf = await print(writeDocument(profile, language, tailoring));
   const { pages } = await readPdf(pdf);
   if (pages > pageLimit) {
-    throw new Error(`The CV takes ${pages} pages, and the limit is ${pageLimit}`);
+    throw new Error(`The CV in ${language} takes ${pages} pages, and the limit is ${pageLimit}`);
   }
   return pdf;
 };

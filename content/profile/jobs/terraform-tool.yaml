@@ -23,8 +23,8 @@ cv:
         Co-developed THipster, an open-source tool that makes Terraform simpler. Built the Python package, published on
         PyPI, on top of CDK for Terraform for GCP.
       fr: >-
-        Co-développement de THipster, un outil open source qui simplifie Terraform. Construction du paquet Python, publié
-        sur PyPI, au-dessus de CDK for Terraform pour GCP.
+        Codéveloppement de THipster, un outil open source qui simplifie Terraform. Construction du paquet Python, publié
+        sur PyPI et basé sur CDK for Terraform, pour GCP.
   - id: terraform-tool-pipeline
     tags: [ci-cd]
     text:
@@ -38,8 +38,8 @@ linkedin:
     • Containerised the CI pipeline with Dagger.
     • Presented the project to Ippon consultants.
   fr: |-
-    Co-développement de THipster, un outil open source qui simplifie Terraform : syntaxe plus courte, gestion des erreurs intégrée et résolution des dépendances, au-dessus de CDK for Terraform.
+    Codéveloppement de THipster, un outil open source qui simplifie Terraform : syntaxe plus courte, gestion des erreurs intégrée et résolution des dépendances, basé sur CDK for Terraform.
 
-    • Construction du paquet Python, publié sur PyPI, avec un DSL au-dessus de CDK for Terraform pour GCP.
+    • Construction du paquet Python, publié sur PyPI, avec un DSL basé sur CDK for Terraform, pour GCP.
     • Conteneurisation du pipeline de CI avec Dagger.
     • Présentation du projet aux consultants d’Ippon.

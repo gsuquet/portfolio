@@ -42,7 +42,7 @@ page:
     en: >-
       Decathlon’s data teams need access to data stored in AWS S3. Someone in operations had to act on each request.
     fr: >-
-      Les équipes data de Decathlon ont besoin d’accéder à des données stockées dans AWS S3. Quelqu’un à l’exploitation
+      Les équipes data de Decathlon ont besoin d’accéder à des données stockées dans AWS S3. Une personne de l’exploitation
       devait traiter chaque demande.
   built:
     - en: Built the foundation of a serverless platform that grants access on request.

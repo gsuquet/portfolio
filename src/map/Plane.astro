@@ -20,6 +20,7 @@ const { title, note, boxes, inPlace, group } = Astro.props;
         <summary>
           <strong>{name}</strong>
           <span>{detail}</span>
+          {planned && <span class="unseen">{planned}</span>}
         </summary>
         <div class="more">
           <span class="status">{planned ?? inPlace}</span>
@@ -103,6 +104,11 @@ const { title, note, boxes, inPlace, group } = Astro.props;
   summary:focus-visible {
     outline-color: var(--on-tone);
     outline-offset: 2px;
+  }
+
+  details[open] > summary:focus-visible {
+    outline-color: var(--ink);
+    outline-offset: -5px;
   }
 
   summary strong {

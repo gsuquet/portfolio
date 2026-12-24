@@ -4,8 +4,7 @@ import Button from '../../../components/Button.astro';
 import Draft from '../../../components/Draft.astro';
 import PageHead from '../../../components/PageHead.astro';
 import Stack from '../../../components/Stack.astro';
-import { addressOf } from '../../../page/address.ts';
-import { everyLanguage } from '../../../page/languages.ts';
+import { addressOf, everyLanguage } from '../../../page/address.ts';
 import Page from '../../../page/Page.astro';
 import { readProfile } from '../../../profile/index.ts';
 import { isGap, readText } from '../../../text/index.ts';
@@ -15,27 +14,27 @@ export const getStaticPaths = everyLanguage;
 const { language } = Astro.props;
 const { projects } = readProfile(language);
 const copy = readText('pages/projects.yaml', language, ({ text }) =>
-  z.strictObject({ title: text, introduction: text, exploreMap: text, code: text }),
+  z.strictObject({ title: text, introduction: text, exploreMap: text, planned: text, code: text }),
 );
 ---
 
 <Page destination="projects" {language} title={copy.title} description={copy.introduction}>
   <PageHead heading={copy.title} introduction={copy.introduction} />
-  {projects.map(({ code, description, parts, planned, slug, status, title }) => (
+  {projects.map(({ code, description, map, parts, planned, slug, status, title }) => (
     <section class="band project" id={slug}>
       <div>
         <div class="text">
           <h2>{title}</h2>
           <p class="soft">{description}</p>
           {isGap(status) ? <Draft gap={status} {language} /> : status && <p class="soft">{status}</p>}
-          {code && (
+          {(map || code) && (
             <div class="links">
-              <Button href={addressOf('platform', language)} icon="arrow">{copy.exploreMap}</Button>
-              <a class="tap" href={code}>{copy.code}</a>
+              {map && <Button href={addressOf(map, language)} icon="arrow">{copy.exploreMap}</Button>}
+              {code && <a class="tap" href={code}>{copy.code}</a>}
             </div>
           )}
         </div>
-        <Stack layers={parts} {planned} />
+        <Stack layers={parts} caption={planned ? copy.planned : undefined} {planned} />
       </div>
     </section>
   ))}

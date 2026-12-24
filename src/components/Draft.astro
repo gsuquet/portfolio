@@ -11,7 +11,7 @@ const { gap, language } = Astro.props;
 const { draft } = readInterface(language);
 ---
 
-<div class="draft" data-gap>
+<div class="draft">
   <strong>{draft}</strong>
   <span lang="en">{gap.gap}</span>
 </div>

@@ -4,7 +4,7 @@ start: 2022-04
 end: 2022-08
 role:
   en: DevOps Engineer Intern
-  fr: Stagiaire DevOps Engineer
+  fr: Ingénieur DevOps stagiaire
 employer:
   en: Worldline
   fr: Worldline
@@ -14,7 +14,7 @@ title:
 summary:
   en: Automated tests of a full 12-step purchase journey, replacing manual regression testing.
   fr: >-
-    Tests automatisés d’un parcours d’achat complet en 12 étapes, à la place des tests de régression manuels.
+    Tests automatisés d’un parcours d’achat complet en 12 étapes, en remplacement des tests de régression manuels.
 tools: [Selenium, Java, GitLab CI, Grafana, AWS]
 page:
   heading:
@@ -23,7 +23,7 @@ page:
   lead:
     en: The full 12-step purchase journey is tested automatically, replacing manual regression testing.
     fr: >-
-      Le parcours d’achat complet, en 12 étapes, est testé automatiquement, à la place des tests de régression manuels.
+      Le parcours d’achat complet, en 12 étapes, est testé automatiquement, en remplacement des tests de régression manuels.
   context:
     en: >-
       The e-commerce platform ran on AWS, and each regression test of the purchase journey was done by hand.
@@ -78,8 +78,7 @@ cv:
         Automated the full 12-step purchase journey of an e-commerce platform with Selenium and Java, replacing manual
         regression testing.
       fr: >-
-        Automatisation du parcours d’achat complet, en 12 étapes, d’une plateforme e-commerce avec Selenium et Java, à la
-        place des tests de régression manuels.
+        Automatisation du parcours d’achat complet, en 12 étapes, d’une plateforme e-commerce avec Selenium et Java, en remplacement des tests de régression manuels.
   - id: test-automation-pipeline
     tags: [testing, ci-cd]
     text:
@@ -93,7 +92,7 @@ linkedin:
     • Ran the suite in GitLab CI on a schedule per environment and on demand.
     • Published results to Grafana dashboards.
   fr: |-
-    Automatisation de tests de bout en bout pour une plateforme e-commerce sur AWS (EKS, CloudFront), à la place des tests de régression manuels.
+    Automatisation de tests de bout en bout pour une plateforme e-commerce sur AWS (EKS, CloudFront), en remplacement des tests de régression manuels.
 
     • Automatisation du parcours d’achat complet, en 12 étapes, avec Selenium et Java.
     • Exécution de la suite dans GitLab CI, planifiée pour chaque environnement et à la demande.

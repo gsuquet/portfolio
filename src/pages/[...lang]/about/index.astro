@@ -1,23 +1,24 @@
 ---
 import { z } from 'zod';
 import Draft from '../../../components/Draft.astro';
+import Portrait from '../../../components/Portrait.astro';
 import ToolList from '../../../components/ToolList.astro';
-import { everyLanguage } from '../../../page/languages.ts';
+import { everyLanguage } from '../../../page/address.ts';
 import Page from '../../../page/Page.astro';
 import { readProfile } from '../../../profile/index.ts';
-import { readText } from '../../../text/index.ts';
+import { isGap, readText } from '../../../text/index.ts';
 
 export const getStaticPaths = everyLanguage;
 
 const { language } = Astro.props;
 const { certifications, education, languages, skills } = readProfile(language);
-const about = readText('pages/about.yaml', language, ({ text }) =>
+const about = readText('pages/about.yaml', language, ({ text, orGap }) =>
   z.strictObject({
     title: text,
     description: text,
     heading: text,
     paragraphs: z.array(text),
-    photo: z.strictObject({ gap: z.string() }),
+    photo: orGap(z.strictObject({ alt: text })),
     skills: text,
     education: text,
     certifications: text,
@@ -47,14 +48,14 @@ const background = [
         <h1>{about.heading}</h1>
         {about.paragraphs.map((paragraph) => <p class="soft">{paragraph}</p>)}
       </div>
-      <Draft gap={about.photo} {language} />
+      {isGap(about.photo) ? <Draft gap={about.photo} {language} /> : <Portrait alt={about.photo.alt} />}
     </div>
   </section>
   <section class="band raised">
     <div class="skills">
       <h2>{about.skills}</h2>
       <ul role="list">
-        {skills.map(({ name, tools }) => <li><h3>{name}</h3><ToolList {tools} {language} /></li>)}
+        {skills.map(({ name, tools }) => <li><h3>{name}</h3><ToolList {tools} label={name} /></li>)}
       </ul>
     </div>
   </section>

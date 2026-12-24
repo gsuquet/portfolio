@@ -14,6 +14,7 @@ projects:
         déploie tout depuis Git, et un changement passe d’un cluster au suivant par des pull requests.
     planned: false
     code: https://github.com/gsuquet/infra
+    map: platform
     layer:
       en: Personal project
       fr: Projet personnel
