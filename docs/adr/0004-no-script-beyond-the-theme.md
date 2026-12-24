@@ -1,0 +1,7 @@
+# No script beyond the theme
+
+The site ships one script, `public/theme.js`, which applies the saved light or dark mode before the page is drawn. The
+infrastructure map uses `<details name>`, so the browser provides the selection and the keyboard. Nothing is inline, so
+one strict policy in `public/_headers` covers scripts, styles and framing, and Astro's own policy, which cannot forbid
+framing, stays off. An inline `style` attribute will look right in `mise run dev` and be blocked on the built site: use
+a class.

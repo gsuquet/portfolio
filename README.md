@@ -1,1 +1,183 @@
 # portfolio
+
+<https://gsuquet.com> (not online yet), owned by [Gabriel Suquet](https://github.com/gsuquet).
+
+## Project description
+
+With portfolio you can write a career once, in English and French, and turn it into a website, a CV in PDF and text to
+paste into LinkedIn.
+
+Unlike a site and a CV kept by hand, portfolio reads both from the same files, so they cannot disagree on a date, a role
+or a client. A missing translation stops the build.
+
+```mermaid
+flowchart LR
+    content["content/: career, pages, maps"]
+    tailoring["Tailoring: private, outside the repository"]
+    site["Website"]
+    cv["Standard CV, English and French"]
+    linkedin["LinkedIn text"]
+    tailored["Tailored CV"]
+    content --> site
+    content --> cv
+    content --> linkedin
+    content --> tailored
+    tailoring --> tailored
+```
+
+## Who this project is for
+
+This project is intended for Gabriel, who wants to keep his career up to date in one place, and for platform engineers
+who want to see how the site is built.
+
+## Project dependencies
+
+Before using portfolio, ensure you have:
+
+* [mise](https://mise.jdx.dev/), which installs every other tool at the version pinned in
+  [`.mise/config.toml`](.mise/config.toml) and its lockfile;
+* Git.
+
+## Instructions for using portfolio
+
+Get started with portfolio by installing the pinned tools.
+
+### Install portfolio
+
+1. Clone the repository and install the tools, packages, test browser and Git hooks.
+
+    ```sh
+    git clone https://github.com/gsuquet/portfolio
+    cd portfolio
+    mise trust
+    mise install
+    mise run setup
+    ```
+
+    `mise tasks` lists every task with what it does.
+
+### Configure portfolio
+
+1. Edit the files in `content/`:
+
+    ```text
+    content/profile/person.yaml       name, contact, skills, education, languages, LinkedIn summary
+    content/profile/projects.yaml     projects
+    content/profile/jobs/<job>.yaml   one job: facts, then its page, CV and LinkedIn text; the file name is its address
+    content/pages/<page>.yaml         texts of one page
+    content/maps/<map>.yaml           planes and boxes of one infrastructure map
+    ```
+
+    Each text has an `en` and an `fr` version. Where an answer is missing, write `gap: <question>` in place of the text.
+    Set `frenchReviewed: true` in a file once its French is right.
+
+2. For a tailored CV, create a file outside any Git repository. Every field but `language` is optional:
+
+    ```yaml
+    language: en
+    title: Senior Platform Engineer
+    summary: Two or three sentences for this application.
+    phone: "+33 6 00 00 00 00"
+    favour: [kubernetes, gitops]
+    omit: [pre-sales-lead]
+    ```
+
+    `favour` puts the highlights with these tags first in each job, and `omit` leaves out highlights by id. The tags and
+    ids are in the `cv` part of each job.
+
+### Run portfolio
+
+1. Work on the site, with a reload on each change. The CV links answer only after a build.
+
+    ```sh
+    mise run dev
+    ```
+
+2. Build the site and the standard CVs into `dist/`, then look at the result the way Cloudflare serves it.
+
+    ```sh
+    mise run build
+    mise run preview
+    ```
+
+3. Print the LinkedIn text, with its length against LinkedIn's limits.
+
+    ```sh
+    mise run linkedin en
+    ```
+
+4. Print a tailored CV. The PDF is written beside the tailoring.
+
+    ```sh
+    mise run cv:tailor ~/applications/acme.yaml
+    ```
+
+5. List what is left to write or review before the site can go live.
+
+    ```sh
+    mise run release:check
+    ```
+
+### Deploy portfolio
+
+A merge to `main` deploys the files that the checks tested, once these steps are done by hand:
+
+1. Create a `production` environment in the repository settings, limited to `main`, with the secret
+   `CLOUDFLARE_API_TOKEN`. The token needs `Workers Scripts: Edit` on the account and nothing else.
+2. Add the repository variables `CLOUDFLARE_ACCOUNT_ID`, and `CLOUDFLARE_DEPLOY` set to `true`.
+3. After the first deployment, attach `gsuquet.com` to the `portfolio` Worker in Cloudflare.
+
+Until `CLOUDFLARE_DEPLOY` is `true`, nothing is deployed.
+
+### Troubleshoot portfolio
+
+| Issue | Solution |
+|---|---|
+| The build stops with a file name and a field | That text is missing in one language, has a wrong format, or is not a known field. |
+| `The CV takes 3 pages, and the limit is 2` | Shorten the highlights or, for a tailored CV, `omit` some. |
+| `cv:tailor` refuses to run | The tailoring is inside a Git repository, or the command runs in CI. Move the file elsewhere. |
+| A style works in `dev` but not in `preview` | The security policy blocks inline `style` attributes: use a class. |
+| `release` fails on `main` | `mise run release:check` lists what is left to write or review. |
+
+## Contributing guidelines
+
+The code is a few modules, each with a small interface and its tests beside it:
+
+```text
+src/text/       texts in both languages, gaps and open items: the only reader of content/
+src/profile/    the career in one language
+src/cv/         the standard and tailored CVs
+src/linkedin/   the LinkedIn text
+src/map/        the infrastructure maps
+src/page/       the frame of a page: addresses, header, footer, search engine tags, colours and type
+src/components/ parts shared by pages
+src/pages/      one file per address, for both languages
+src/commands/   what the mise tasks run
+tests/          browser tests of the built site
+deploy/         Wrangler and its configuration, with their own lockfile
+```
+
+Run the checks that [`ci.yml`](.github/workflows/ci.yml) runs:
+
+```sh
+pre-commit run --all-files
+mise run test
+mise run build
+mise run test:site
+```
+
+Use conventional commits and squash pull requests.
+
+## Additional documentation
+
+* [Glossary](GLOSSARY.md): the words used in the code.
+* [Decisions](docs/adr/): choices that would surprise a later reader.
+
+## How to get help
+
+* [portfolio issues](https://github.com/gsuquet/portfolio/issues)
+
+## Terms of use
+
+The code is licensed under the [MIT license](LICENSE). The texts in `content/`, the CVs made from them and any photo are
+not: [all rights are reserved](content/LICENSE.md).
