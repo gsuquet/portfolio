@@ -1,6 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
 const port = 8788;
+const site = 'site.spec.ts';
 
 export default defineConfig({
   testDir: 'tests',
@@ -9,8 +10,13 @@ export default defineConfig({
   reporter: 'list',
   use: { baseURL: `http://localhost:${port}` },
   projects: [
-    { name: 'phone', use: { viewport: { width: 360, height: 780 }, hasTouch: true } },
-    { name: 'desktop', use: { viewport: { width: 1280, height: 800 } } },
+    {
+      name: 'phone',
+      testMatch: site,
+      use: { viewport: { width: 360, height: 780 }, hasTouch: true },
+    },
+    { name: 'desktop', testMatch: site, use: { viewport: { width: 1280, height: 800 } } },
+    { name: 'lighthouse', testMatch: 'lighthouse.spec.ts' },
   ],
   webServer: {
     command: `npx --prefix deploy wrangler dev --config deploy/wrangler.jsonc --port ${port}`,

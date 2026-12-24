@@ -161,7 +161,7 @@ src/page/       the frame of a page: addresses, header, footer, search engine ta
 src/components/ parts shared by pages
 src/pages/      one file per address, for both languages
 src/commands/   what the mise tasks run
-tests/          browser tests of the built site
+tests/          browser tests and Lighthouse on the built site
 deploy/         Wrangler and its configuration, with their own lockfile
 ```
 
@@ -172,7 +172,11 @@ pre-commit run --all-files
 mise run test
 mise run build
 mise run test:site
+mise run lighthouse
 ```
+
+`lighthouse` fails below 100 for accessibility, best practices and search, and below 95 for performance, which varies
+between runs. It writes a report for each page to `lighthouse-report/`, and CI keeps them as the `lighthouse` artifact.
 
 Use conventional commits and squash pull requests.
 

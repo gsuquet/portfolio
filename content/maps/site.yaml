@@ -57,11 +57,11 @@ planes:
           fr: Les fichiers construits
         text:
           en: >-
-            Opens every page in a browser to check links and accessibility, weighs the home page, and reads the CV back from the
-            PDF.
+            Opens every page in a browser to check links and accessibility, scores it with Lighthouse, and reads the CV back
+            from the PDF.
           fr: >-
-            Ouvre chaque page dans un navigateur pour vérifier les liens et l’accessibilité, pèse la page d’accueil, et relit le CV
-            à partir du PDF.
+            Ouvre chaque page dans un navigateur pour vérifier les liens et l’accessibilité, l’évalue avec Lighthouse, et
+            relit le CV à partir du PDF.
         repository: portfolio
       - name:
           en: Deploy

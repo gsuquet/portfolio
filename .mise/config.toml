@@ -45,7 +45,11 @@ run = "npx vitest run"
 
 [tasks."test:site"]
 description = "Test the built site in a browser: run build first"
-run = "npx playwright test"
+run = "npx playwright test --project phone --project desktop"
+
+[tasks.lighthouse]
+description = "Run Lighthouse on every page of the built site: run build first"
+run = "npx playwright test --project lighthouse --workers 2"
 
 [tasks."release:check"]
 description = "List what is left to write or review, and fail if anything is"
