@@ -1,0 +1,76 @@
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 400;
+  font-display: optional;
+  src: url("@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 500;
+  font-display: optional;
+  src: url("@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 600;
+  font-display: optional;
+  src: url("@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light dark;
+
+  --ink: #0e1a33;
+  --coral: #ff9a76;
+  --coral-hover: #ffb79c;
+  --sky: #a9c7f7;
+  --azure: #6c96de;
+  --cobalt: #3a62ad;
+  --navy: #233f78;
+
+  --ground: light-dark(#f4f7fc, #0e1a33);
+  --raised: light-dark(#e6ecf7, #162647);
+  --line: light-dark(#a9b8d3, #45608f);
+  --control: light-dark(#6b7fa3, #5573a6);
+  --heading: light-dark(#0e1a33, #ffffff);
+  --text: light-dark(#1b2a49, #e9eef8);
+  --soft: light-dark(#465571, #b8c6e0);
+  --link: light-dark(#2a4f96, #a9c7f7);
+  --button: light-dark(#c4512a, #ff9a76);
+
+  --edge-coral: light-dark(#ad6950, #ffc9b4);
+  --edge-sky: light-dark(#7387a8, #d3e2fb);
+  --edge-azure: light-dark(#496697, #9dbaec);
+  --edge-cobalt: light-dark(#274376, #6f93d6);
+  --edge-navy: light-dark(#182b52, #5b7cc0);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 44px;
+  --space-6: 64px;
+  --space-7: 88px;
+
+  --size-small: 14px;
+  --size-body: 16px;
+  --size-intro: 18px;
+  --size-subheading: 20px;
+  --size-heading: 28px;
+  --size-lead: clamp(20px, 2vw, 26px);
+  --size-title: clamp(34px, 4.4vw, 56px);
+  --size-display: clamp(38px, 4.8vw, 62px);
+
+  --radius-layer: 8px;
+  --radius-box: 6px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

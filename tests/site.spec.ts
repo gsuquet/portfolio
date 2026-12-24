@@ -1,0 +1,187 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, type Page, test } from '@playwright/test';
+import { addressOf, cvAddress, listDestinations } from '../src/page/address.ts';
+import { readProfile } from '../src/profile/index.ts';
+import { languages } from '../src/text/index.ts';
+
+const destinations = listDestinations(readProfile('en').jobs);
+const pages = languages.flatMap((language) =>
+  destinations.map((destination) => ({ language, address: addressOf(destination, language) })),
+);
+
+const recordProblems = (page: Page) => {
+  const problems: string[] = [];
+  page.on('pageerror', (error) => problems.push(error.message));
+  page.on('console', (message) => {
+    if (message.type() === 'error') problems.push(message.text());
+  });
+  page.on('request', (request) => {
+    if (!request.url().startsWith('http://localhost')) problems.push(`Request to ${request.url()}`);
+  });
+  return problems;
+};
+
+const themeButton = (page: Page) => page.locator('[data-theme-button]');
+
+for (const { address, language } of pages) {
+  test.describe(address, () => {
+    test('renders without errors, and fits the screen', async ({ page }) => {
+      const problems = recordProblems(page);
+      const response = await page.goto(address);
+      expect(response?.status()).toBe(200);
+      expect(new URL(page.url()).pathname).toBe(address);
+      await expect(page.locator('html')).toHaveAttribute('lang', language);
+      await expect(page.locator('h1')).toHaveCount(1);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow).toBe(0);
+      expect(problems).toEqual([]);
+    });
+
+    for (const colorScheme of ['light', 'dark'] as const) {
+      test(`is accessible in ${colorScheme} mode`, async ({ page }) => {
+        await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+        await page.goto(address);
+        await page.locator('details').evaluateAll((boxes) => {
+          for (const box of boxes.slice(0, 1)) box.setAttribute('open', '');
+        });
+        const { violations } = await new AxeBuilder({ page })
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'])
+          .analyze();
+        expect(violations.map(({ id, nodes }) => [id, nodes.map(({ target }) => target)])).toEqual(
+          [],
+        );
+      });
+    }
+  });
+}
+
+test('every internal link and declared address answers', async ({ page, request }) => {
+  const links = new Set<string>();
+  for (const { address } of pages) {
+    await page.goto(address);
+    const found = await page
+      .locator('a[href], link[href]')
+      .evaluateAll((elements) => elements.map((element) => element.getAttribute('href') ?? ''));
+    for (const link of found) {
+      const url = new URL(link.replace('https://gsuquet.com', ''), page.url());
+      if (url.hostname === 'localhost') links.add(url.pathname);
+    }
+  }
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const listed = [...sitemap.matchAll(/<loc>https:\/\/gsuquet\.com([^<]+)<\/loc>/g)].map(
+    ([, address]) => address,
+  );
+  expect(listed.sort()).toEqual(pages.map(({ address }) => address).sort());
+  for (const link of links) {
+    const response = await request.get(link, { maxRedirects: 0 });
+    expect(response.status(), link).toBe(200);
+  }
+});
+
+test('the language link keeps the visitor on the same page', async ({ page }) => {
+  await page.goto('/work/s3-self-service/');
+  await page.getByRole('link', { name: 'Français' }).click();
+  await expect(page).toHaveURL('/fr/work/s3-self-service/');
+  await page.getByRole('link', { name: 'English' }).click();
+  await expect(page).toHaveURL('/work/s3-self-service/');
+});
+
+test('the theme follows the device, then the visitor’s choice', async ({ page }) => {
+  const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  const light = await background();
+  await page.emulateMedia({ colorScheme: 'dark' });
+  const dark = await background();
+  expect(dark).not.toBe(light);
+  await expect(themeButton(page)).toHaveAccessibleName('Switch to light mode');
+  await themeButton(page).click();
+  expect(await background()).toBe(light);
+  await expect(themeButton(page)).toHaveAccessibleName('Switch to dark mode');
+  await page.goto('/about/');
+  expect(await background()).toBe(light);
+});
+
+test('the saved theme applies before the page is drawn', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.addInitScript(() => localStorage.setItem('theme', 'dark'));
+  await page.addInitScript(() => {
+    new MutationObserver((_records, observer) => {
+      if (!document.body) return;
+      observer.disconnect();
+      document.documentElement.dataset.themeAtBody = document.documentElement.dataset.theme;
+    }).observe(document, { childList: true, subtree: true });
+  });
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme-at-body', 'dark');
+});
+
+test('the CV downloads as a PDF in the language of the page', async ({ page, request }) => {
+  for (const language of languages) {
+    await page.goto(addressOf('home', language));
+    const link = page.getByRole('main').getByRole('link', { name: 'CV' });
+    await expect(link).toHaveAttribute('href', cvAddress(language));
+    const response = await request.get(cvAddress(language));
+    expect(response.headers()['content-type']).toBe('application/pdf');
+  }
+});
+
+test('unknown addresses show the not found page in the right language', async ({ page }) => {
+  for (const [address, heading] of [
+    ['/nowhere/', 'Page not found'],
+    ['/fr/nulle-part/', 'Page introuvable'],
+  ] as const) {
+    const response = await page.goto(address);
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
+  }
+});
+
+test('the browser is told to load nothing from elsewhere', async ({ request }) => {
+  const headers = (await request.get('/')).headers();
+  expect(headers['content-security-policy']).toContain("default-src 'none'");
+  expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");
+  expect(headers['x-content-type-options']).toBe('nosniff');
+});
+
+test('a page stays light, and does not move while it loads', async ({ page }) => {
+  let weight = 0;
+  page.on('response', async (response) => {
+    weight += (await response.body().catch(() => Buffer.alloc(0))).length;
+  });
+  await page.addInitScript(() => {
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) {
+        const { value } = entry as PerformanceEntry & { value: number };
+        const root = document.documentElement;
+        root.dataset.shift = String(Number(root.dataset.shift ?? 0) + value);
+      }
+    }).observe({ type: 'layout-shift', buffered: true });
+  });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  expect(weight).toBeLessThan(150_000);
+  const shift = await page.evaluate(() => Number(document.documentElement.dataset.shift ?? 0));
+  expect(shift).toBeLessThan(0.01);
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('the map opens one box at a time from the keyboard', async ({ page }) => {
+    await page.goto('/projects/platform/');
+    const box = (name: string) => page.locator('details').filter({ hasText: name });
+    await box('Kargo').locator('summary').focus();
+    await page.keyboard.press('Enter');
+    await expect(box('Kargo').getByText('Will promote components')).toBeVisible();
+    await box('GKE').locator('summary').click();
+    await expect(box('GKE').getByText('A cluster on Google Cloud')).toBeVisible();
+    await expect(box('Kargo').getByText('Will promote components')).toBeHidden();
+  });
+
+  test('the theme button stays out of the way', async ({ page }) => {
+    await page.goto('/');
+    await expect(themeButton(page)).toBeHidden();
+  });
+});

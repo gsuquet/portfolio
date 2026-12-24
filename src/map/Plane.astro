@@ -1,0 +1,157 @@
+---
+import type { Plane } from './read.ts';
+
+interface Props extends Plane {
+  inPlace: string;
+  group: string;
+}
+
+const { title, note, boxes, inPlace, group } = Astro.props;
+---
+
+<section>
+  <div>
+    <h2>{title}</h2>
+    <p>{note}</p>
+  </div>
+  <div class:list={['boxes', { quartet: boxes.length === 4, pair: boxes.length === 2 }]}>
+    {boxes.map(({ name, detail, text, repository, planned }) => (
+      <details class:list={{ planned }} name={group}>
+        <summary>
+          <strong>{name}</strong>
+          <span>{detail}</span>
+        </summary>
+        <div class="more">
+          <span class="status">{planned ?? inPlace}</span>
+          <p>{text}</p>
+          {repository && (
+            <a class="tap" href={`https://github.com/gsuquet/${repository}`}>gsuquet/{repository}</a>
+          )}
+        </div>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  section {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: 8px;
+    padding: var(--space-4);
+    border-radius: var(--radius-layer);
+    background: var(--tone);
+    box-shadow: 0 8px 0 var(--edge);
+    color: var(--on-tone);
+  }
+
+  h2 {
+    color: inherit;
+    font-size: var(--size-intro);
+    line-height: 1.35;
+  }
+
+  section > div > p {
+    font-size: var(--size-small);
+    line-height: 1.5;
+  }
+
+  .boxes {
+    display: grid;
+    grid-auto-flow: dense;
+    gap: var(--space-2);
+  }
+
+  details {
+    border: 2px solid var(--on-tone);
+    border-radius: var(--radius-box);
+    background: var(--ink);
+    color: #ffffff;
+  }
+
+  .planned {
+    border-style: dashed;
+    background: transparent;
+    color: var(--on-tone);
+  }
+
+  details[open] {
+    grid-column: 1 / -1;
+    border-color: var(--ink);
+    background: #ffffff;
+    color: var(--ink);
+  }
+
+  summary {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 72px;
+    padding: var(--space-2) var(--space-3);
+    border-radius: inherit;
+    cursor: pointer;
+    line-height: 1.35;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:focus-visible {
+    outline-color: var(--on-tone);
+    outline-offset: 2px;
+  }
+
+  summary strong {
+    font-weight: 600;
+  }
+
+  summary span,
+  .status {
+    font-size: var(--size-small);
+    line-height: 1.4;
+  }
+
+  .more {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+    max-width: 66ch;
+    padding: 0 var(--space-3) var(--space-3);
+  }
+
+  .status {
+    font-weight: 600;
+  }
+
+  .more a {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .more a:focus-visible {
+    outline-color: var(--ink);
+  }
+
+  @container (min-width: 440px) {
+    .boxes {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @container (min-width: 640px) {
+    .boxes:not(.quartet, .pair) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @container (min-width: 720px) {
+    .boxes.quartet {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

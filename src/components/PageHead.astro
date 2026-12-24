@@ -1,0 +1,36 @@
+---
+interface Props {
+  heading: string;
+  introduction: string;
+}
+
+const { heading, introduction } = Astro.props;
+---
+
+<section class="band">
+  <div>
+    <div class="text">
+      <h1>{heading}</h1>
+      <p class="intro">{introduction}</p>
+    </div>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .band > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-6);
+  }
+
+  .text {
+    display: flex;
+    flex: 1 1 520px;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+</style>

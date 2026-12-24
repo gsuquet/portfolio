@@ -1,0 +1,233 @@
+---
+import { z } from 'zod';
+import Draft from '../../../../components/Draft.astro';
+import { addressOf } from '../../../../page/address.ts';
+import { everyLanguage } from '../../../../page/languages.ts';
+import Page from '../../../../page/Page.astro';
+import { readProfile } from '../../../../profile/index.ts';
+import { isGap, readText } from '../../../../text/index.ts';
+
+export const getStaticPaths = () =>
+  everyLanguage().flatMap(({ params, props }) => {
+    const jobs = readProfile(props.language).jobs.flatMap((job) =>
+      job.page ? [{ ...job, page: job.page }] : [],
+    );
+    return jobs.map((job, index) => ({
+      params: { ...params, job: job.slug },
+      props: { ...props, job, newer: jobs[index - 1], older: jobs[index + 1] },
+    }));
+  });
+
+const { job, language, newer, older } = Astro.props;
+const { built, context, heading, lead, parts, result } = job.page;
+const labels = readText('pages/job.yaml', language, ({ text }) =>
+  z.strictObject({
+    allWork: text,
+    facts: z.strictObject({ role: text, client: text, employer: text, dates: text }),
+    context: text,
+    built: text,
+    result: text,
+    parts: text,
+    pager: z.strictObject({ label: text, newer: text, older: text }),
+  }),
+);
+const facts = [
+  { label: labels.facts.role, fact: job.role },
+  { label: labels.facts.client, fact: job.client },
+  { label: labels.facts.employer, fact: job.employer },
+  { label: labels.facts.dates, fact: job.period.long },
+].filter(({ fact }) => fact);
+const neighbours = [
+  { label: labels.pager.newer, neighbour: newer },
+  { label: labels.pager.older, neighbour: older },
+];
+---
+
+<Page destination={{ job: job.slug }} {language} title={job.title} description={job.summary}>
+  <article>
+    <header class="band">
+      <div>
+        <a class="tap" href={addressOf('work', language)}>{labels.allWork}</a>
+        <h1>{heading}</h1>
+        <p class="lead">{lead}</p>
+        <dl class="facts">
+          {facts.map(({ label, fact }) => <div><dt>{label}</dt><dd>{fact}</dd></div>)}
+        </dl>
+      </div>
+    </header>
+    <div class="band story">
+      <div>
+        <div class="sections">
+          <section><h2>{labels.context}</h2><p class="soft">{context}</p></section>
+          <section>
+            <h2>{labels.built}</h2>
+            {isGap(built)
+              ? <Draft gap={built} {language} />
+              : <ul class="soft">{built.map((point) => <li>{point}</li>)}</ul>}
+          </section>
+          <section>
+            <h2>{labels.result}</h2>
+            {isGap(result) ? <Draft gap={result} {language} /> : <p class="soft">{result}</p>}
+          </section>
+        </div>
+        <section class="parts">
+          <h2>{labels.parts}</h2>
+          <p class="soft">{parts.caption}</p>
+          <dl>{parts.items.map(({ name, detail }) => <div><dt>{name}</dt><dd>{detail}</dd></div>)}</dl>
+        </section>
+      </div>
+    </div>
+  </article>
+  <div class="band pager">
+    <nav aria-label={labels.pager.label}>
+      {neighbours.map(({ label, neighbour }) => neighbour && (
+        <a href={addressOf({ job: neighbour.slug }, language)}><span>{label}</span><strong>{neighbour.title}</strong></a>
+      ))}
+    </nav>
+  </div>
+</Page>
+
+<style>
+  header.band {
+    padding-block: var(--space-4) 0;
+  }
+
+  header > div,
+  .sections,
+  .sections section,
+  .parts {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+  }
+
+  header > div {
+    gap: var(--space-4);
+  }
+
+  header .tap {
+    align-self: flex-start;
+  }
+
+  h1 {
+    max-width: 26ch;
+  }
+
+  .lead {
+    max-width: 56ch;
+    color: var(--link);
+    font-size: var(--size-lead);
+    line-height: 1.45;
+  }
+
+  dt {
+    color: var(--heading);
+    font-weight: 600;
+  }
+
+  dd {
+    color: var(--soft);
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: var(--space-3) var(--space-5);
+    padding-block: var(--space-4);
+    border-block: 1px solid var(--line);
+  }
+
+  .facts dt {
+    color: var(--soft);
+    font-size: var(--size-small);
+    font-weight: 400;
+  }
+
+  .facts dd {
+    color: var(--heading);
+    font-weight: 600;
+  }
+
+  .story > div {
+    display: grid;
+    gap: var(--space-5) var(--space-7);
+  }
+
+  .sections {
+    gap: var(--space-5);
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-left: 20px;
+  }
+
+  .parts h2 {
+    font-size: var(--size-subheading);
+  }
+
+  .parts dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--space-3);
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--line);
+  }
+
+  .pager {
+    padding-top: 0;
+  }
+
+  nav {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  nav a {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-1);
+    min-height: 88px;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--control);
+    border-radius: var(--radius-layer);
+    color: var(--heading);
+    line-height: 1.35;
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    background: var(--raised);
+  }
+
+  nav span {
+    color: var(--soft);
+    font-size: var(--size-small);
+  }
+
+  nav strong {
+    font-size: var(--size-intro);
+    font-weight: 600;
+  }
+
+  @media (min-width: 768px) {
+    nav {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    nav a + a {
+      text-align: right;
+    }
+  }
+
+  @media (min-width: 1120px) {
+    .story > div {
+      grid-template-columns: 1.4fr 1fr;
+    }
+  }
+</style>

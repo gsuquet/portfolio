@@ -1,0 +1,122 @@
+---
+import { z } from 'zod';
+import Draft from '../../../components/Draft.astro';
+import ToolList from '../../../components/ToolList.astro';
+import { everyLanguage } from '../../../page/languages.ts';
+import Page from '../../../page/Page.astro';
+import { readProfile } from '../../../profile/index.ts';
+import { readText } from '../../../text/index.ts';
+
+export const getStaticPaths = everyLanguage;
+
+const { language } = Astro.props;
+const { certifications, education, languages, skills } = readProfile(language);
+const about = readText('pages/about.yaml', language, ({ text }) =>
+  z.strictObject({
+    title: text,
+    description: text,
+    heading: text,
+    paragraphs: z.array(text),
+    photo: z.strictObject({ gap: z.string() }),
+    skills: text,
+    education: text,
+    certifications: text,
+    languages: text,
+  }),
+);
+const background = [
+  {
+    heading: about.education,
+    items: education.map(({ school, title, years }) => ({
+      name: title,
+      detail: `${school}, ${years}`,
+    })),
+  },
+  { heading: about.certifications, items: certifications },
+  {
+    heading: about.languages,
+    items: languages.map(({ level, name }) => ({ name, detail: level })),
+  },
+];
+---
+
+<Page destination="about" {language} title={about.title} description={about.description}>
+  <section class="band">
+    <div class="person">
+      <div class="text">
+        <h1>{about.heading}</h1>
+        {about.paragraphs.map((paragraph) => <p class="soft">{paragraph}</p>)}
+      </div>
+      <Draft gap={about.photo} {language} />
+    </div>
+  </section>
+  <section class="band raised">
+    <div class="skills">
+      <h2>{about.skills}</h2>
+      <ul role="list">
+        {skills.map(({ name, tools }) => <li><h3>{name}</h3><ToolList {tools} {language} /></li>)}
+      </ul>
+    </div>
+  </section>
+  <div class="band sky">
+    <div class="background">
+      {background.map(({ heading, items }) => (
+        <section>
+          <h2>{heading}</h2>
+          <ul role="list">
+            {items.map(({ detail, name }) => <li><strong>{name}</strong><span>{detail}</span></li>)}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</Page>
+
+<style>
+  .person,
+  .skills > ul,
+  .background {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .person {
+    align-items: center;
+  }
+
+  .text,
+  .skills,
+  .skills li,
+  .background section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .skills {
+    gap: var(--space-4);
+  }
+
+  .background li {
+    display: flex;
+    flex-direction: column;
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--line);
+    line-height: 1.5;
+  }
+
+  strong {
+    font-weight: 600;
+  }
+
+  @media (min-width: 768px) {
+    .skills > ul,
+    .background {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .person {
+      grid-template-columns: 1fr minmax(220px, 340px);
+    }
+  }
+</style>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gsuquet.com/sitemap.xml

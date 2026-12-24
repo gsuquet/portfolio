@@ -1,0 +1,32 @@
+---
+import { readInterface } from '../page/interface.ts';
+import type { Language } from '../text/index.ts';
+
+interface Props {
+  tools: string[];
+  language: Language;
+}
+
+const { tools, language } = Astro.props;
+---
+
+<ul role="list" aria-label={readInterface(language).tools}>
+  {tools.map((tool) => <li>{tool}</li>)}
+</ul>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    font-size: var(--size-small);
+    line-height: 1.4;
+  }
+
+  li {
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-box);
+    background: var(--raised);
+  }
+</style>

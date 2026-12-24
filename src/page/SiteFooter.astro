@@ -1,0 +1,76 @@
+---
+import Button from '../components/Button.astro';
+import { readProfile } from '../profile/index.ts';
+import type { Language } from '../text/index.ts';
+import { addressOf, cvAddress } from './address.ts';
+import { readInterface } from './interface.ts';
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const { downloadCv, footer } = readInterface(language);
+const { contact } = readProfile(language);
+---
+
+<footer class="band">
+  <div>
+    <div class="contact">
+      <h2>{footer.title}</h2>
+      <a class="email tap" href={`mailto:${contact.email}`}>{contact.email}</a>
+    </div>
+    <div class="links">
+      <a class="tap" href={contact.linkedin}>LinkedIn</a>
+      <a class="tap" href={contact.github}>GitHub</a>
+      <a class="tap" href={addressOf('site', language)}>{footer.built}</a>
+      <Button href={cvAddress(language)} icon="download">{downloadCv}</Button>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .band {
+    background: var(--navy);
+
+    --heading: #ffffff;
+    --link: var(--sky);
+    --button: var(--coral);
+  }
+
+  .band > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-5) var(--space-6);
+  }
+
+  .contact {
+    display: flex;
+    flex: 1 1 320px;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .email {
+    font-size: clamp(18px, 2vw, 24px);
+    overflow-wrap: anywhere;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .links > .tap {
+    color: #ffffff;
+  }
+
+  .links > .tap:hover {
+    color: var(--sky);
+  }
+</style>

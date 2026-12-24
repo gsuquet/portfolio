@@ -1,0 +1,26 @@
+---
+import { z } from 'zod';
+import PageHead from '../../../components/PageHead.astro';
+import InfrastructureMap from '../../../map/InfrastructureMap.astro';
+import { everyLanguage } from '../../../page/languages.ts';
+import Page from '../../../page/Page.astro';
+import { readText } from '../../../text/index.ts';
+
+export const getStaticPaths = everyLanguage;
+
+const { language } = Astro.props;
+const { introduction, title } = readText('pages/site.yaml', language, ({ text }) =>
+  z.strictObject({ title: text, introduction: text }),
+);
+---
+
+<Page destination="site" {language} {title} description={introduction}>
+  <PageHead heading={title} {introduction} />
+  <div class="band map"><InfrastructureMap map="site" {language} /></div>
+</Page>
+
+<style>
+  .map {
+    padding-top: 0;
+  }
+</style>

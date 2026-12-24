@@ -1,0 +1,142 @@
+---
+interface Props {
+  layers: { name: string; detail: string; href?: string }[];
+  label?: string;
+  pyramid?: boolean;
+  planned?: boolean;
+}
+
+const { layers, label, pyramid = false, planned = false } = Astro.props;
+const Container = label ? 'nav' : 'div';
+---
+
+<Container class:list={['stack', { pyramid, planned }]} aria-label={label}>
+  <ul role="list">
+    {layers.map(({ name, detail, href }) => {
+      const Layer = href ? 'a' : 'div';
+      return (
+        <li>
+          <Layer class="layer" href={href}>
+            <span class="name">{name}</span>
+            <span class="detail">{detail}</span>
+          </Layer>
+        </li>
+      );
+    })}
+  </ul>
+</Container>
+
+<style>
+  ul {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(8px + var(--space-1));
+    padding-bottom: 8px;
+  }
+
+  li {
+    width: 100%;
+  }
+
+  .layer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 var(--space-3);
+    min-height: 68px;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-layer);
+    background: var(--tone);
+    box-shadow: 0 8px 0 var(--edge);
+    color: var(--on-tone);
+    line-height: 1.3;
+    text-decoration: none;
+  }
+
+  li:nth-child(1) {
+    --tone: var(--coral);
+    --edge: var(--edge-coral);
+    --on-tone: var(--ink);
+  }
+
+  li:nth-child(2) {
+    --tone: var(--sky);
+    --edge: var(--edge-sky);
+    --on-tone: var(--ink);
+  }
+
+  li:nth-child(3) {
+    --tone: var(--azure);
+    --edge: var(--edge-azure);
+    --on-tone: var(--ink);
+  }
+
+  li:nth-child(4) {
+    --tone: var(--cobalt);
+    --edge: var(--edge-cobalt);
+    --on-tone: #ffffff;
+  }
+
+  li:nth-child(5) {
+    --tone: var(--navy);
+    --edge: var(--edge-navy);
+    --on-tone: #ffffff;
+  }
+
+  .name {
+    font-size: var(--size-intro);
+    font-weight: 600;
+  }
+
+  .detail {
+    font-size: var(--size-small);
+  }
+
+  .pyramid .layer {
+    min-height: 84px;
+  }
+
+  .pyramid .name {
+    font-size: 22px;
+  }
+
+  .pyramid li:nth-child(1) {
+    width: 68%;
+  }
+
+  .pyramid li:nth-child(2) {
+    width: 76%;
+  }
+
+  .pyramid li:nth-child(3) {
+    width: 84%;
+  }
+
+  .pyramid li:nth-child(4) {
+    width: 92%;
+  }
+
+  .planned .layer {
+    border: 2px dashed var(--link);
+    background: transparent;
+    box-shadow: none;
+    color: var(--text);
+  }
+
+  a.layer:focus-visible {
+    outline-color: var(--on-tone);
+    outline-offset: -6px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    a.layer {
+      transition: transform 0.18s ease-out;
+    }
+  }
+
+  a.layer:hover {
+    transform: translateX(-4px);
+  }
+</style>

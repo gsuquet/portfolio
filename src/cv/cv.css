@@ -1,0 +1,108 @@
+@page {
+  size: A4;
+  margin: 13mm 16mm;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: #111111;
+  font:
+    400 13px / 1.45 "IBM Plex Sans",
+    sans-serif;
+}
+
+header,
+.line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+header {
+  align-items: flex-end;
+}
+
+h1 {
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+header p {
+  font-size: 18px;
+}
+
+address {
+  display: flex;
+  flex-direction: column;
+  font-style: normal;
+  text-align: right;
+}
+
+a {
+  color: inherit;
+}
+
+.summary {
+  font-size: 14px;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+h2 {
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid #111111;
+  break-after: avoid;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+article {
+  break-inside: avoid;
+}
+
+h3 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.line span {
+  white-space: nowrap;
+}
+
+.place {
+  margin-bottom: 3px;
+  color: #444444;
+}
+
+ul {
+  padding-left: 18px;
+}
+
+dl > div {
+  display: flex;
+  gap: 20px;
+}
+
+dt {
+  flex: 0 0 170px;
+  font-weight: 600;
+}
+
+strong {
+  font-weight: 600;
+}

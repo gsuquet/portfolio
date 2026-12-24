@@ -1,0 +1,133 @@
+---
+import type { Language } from '../text/index.ts';
+import { addressOf, cvAddress, type Destination } from './address.ts';
+import { readInterface } from './interface.ts';
+
+interface Props {
+  destination: Destination | undefined;
+  language: Language;
+}
+
+const { destination, language } = Astro.props;
+const { navigation, theme } = readInterface(language);
+const other = language === 'en' ? 'fr' : 'en';
+const sections = {
+  work: destination === 'work' || typeof destination === 'object',
+  projects: destination === 'projects' || destination === 'platform',
+  about: destination === 'about',
+};
+---
+
+<header class="band">
+  <div>
+    <a class="name tap" href={addressOf('home', language)}>Gabriel Suquet</a>
+    <nav aria-label={navigation.label}>
+      {(['work', 'projects', 'about'] as const).map((section) => (
+        <a
+          class="tap"
+          href={addressOf(section, language)}
+          aria-current={destination === section ? 'page' : sections[section] ? 'true' : undefined}
+        >{navigation[section]}</a>
+      ))}
+      <a class="tap" href={cvAddress(language)}>{navigation.cv}</a>
+      <a class="tap" href={addressOf(destination ?? 'home', other)} hreflang={other} lang={other}>
+        {other === 'fr' ? 'Français' : 'English'}
+      </a>
+    </nav>
+    <button type="button" data-theme-button data-to-light={theme.light} data-to-dark={theme.dark} hidden>
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20">
+        <path class="sun" d="M10 6.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7M10 1.8v1.4M10 16.8v1.4M1.8 10h1.4M16.8 10h1.4M4.2 4.2l1 1M14.8 14.8l1 1M4.2 15.8l1-1M14.8 5.2l1-1"/>
+        <path class="moon" d="M16.8 11.8A7.2 7.2 0 0 1 8.2 3.2a7.2 7.2 0 1 0 8.6 8.6z"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<style>
+  .band {
+    padding-block: var(--space-3);
+  }
+
+  .band > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-4);
+  }
+
+  a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .name {
+    flex: 1;
+    color: var(--heading);
+    font-size: var(--size-intro);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  nav {
+    display: flex;
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    order: 3;
+    gap: 0 clamp(var(--space-2), 3.4vw, var(--space-4));
+  }
+
+  nav a {
+    border-block: 3px solid transparent;
+  }
+
+  nav a:hover,
+  nav a[aria-current] {
+    border-bottom-color: var(--link);
+  }
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--control);
+    border-radius: var(--radius-layer);
+    background: transparent;
+    color: var(--heading);
+    cursor: pointer;
+  }
+
+  button[hidden] {
+    display: inline-flex;
+    visibility: hidden;
+  }
+
+  button:hover {
+    background: var(--raised);
+  }
+
+  path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.67;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sun {
+    stroke: light-dark(transparent, currentColor);
+  }
+
+  .moon {
+    stroke: light-dark(currentColor, transparent);
+  }
+
+  @media (min-width: 768px) {
+    nav {
+      flex: 0 1 auto;
+      order: 0;
+    }
+  }
+</style>

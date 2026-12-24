@@ -1,0 +1,108 @@
+---
+import { z } from 'zod';
+import PageHead from '../../../../components/PageHead.astro';
+import InfrastructureMap from '../../../../map/InfrastructureMap.astro';
+import { everyLanguage } from '../../../../page/languages.ts';
+import Page from '../../../../page/Page.astro';
+import { readText } from '../../../../text/index.ts';
+
+export const getStaticPaths = everyLanguage;
+
+const { language } = Astro.props;
+const { flow, introduction, title } = readText('pages/platform.yaml', language, ({ text }) =>
+  z.strictObject({
+    title: text,
+    introduction: text,
+    flow: z.strictObject({
+      heading: text,
+      steps: z.array(z.strictObject({ name: text, text })),
+    }),
+  }),
+);
+---
+
+<Page destination="platform" {language} {title} description={introduction}>
+  <PageHead heading={title} {introduction} />
+  <div class="band map"><InfrastructureMap map="platform" {language} /></div>
+  <section class="band sky">
+    <div class="flow">
+      <h2>{flow.heading}</h2>
+      <ol role="list">
+        {flow.steps.map(({ name, text }) => <li><h3>{name}</h3><p>{text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+</Page>
+
+<style>
+  .map {
+    padding-top: 0;
+  }
+
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  ol {
+    display: grid;
+    counter-reset: step;
+  }
+
+  li {
+    position: relative;
+    padding: 0 0 var(--space-4) calc(44px + var(--space-3));
+    counter-increment: step;
+  }
+
+  li::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #ffffff;
+    content: counter(step);
+    font-size: var(--size-intro);
+    font-weight: 600;
+    place-items: center;
+  }
+
+  li:not(:last-child)::after {
+    position: absolute;
+    top: 44px;
+    bottom: 0;
+    left: 21px;
+    width: 2px;
+    background: var(--ink);
+    content: "";
+  }
+
+  h3 {
+    padding-block: var(--space-2);
+    font-size: 22px;
+  }
+
+  @media (min-width: 1000px) {
+    ol {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    li {
+      padding: calc(44px + var(--space-2)) var(--space-4) 0 0;
+    }
+
+    li:not(:last-child)::after {
+      top: 21px;
+      right: 0;
+      bottom: auto;
+      left: 44px;
+      width: auto;
+      height: 2px;
+    }
+  }
+</style>
