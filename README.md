@@ -145,12 +145,24 @@ Until `CLOUDFLARE_DEPLOY` is `true`, nothing is deployed.
 
 ### Host portfolio elsewhere
 
-The container image serves the same files, headers, redirects and not found pages as Cloudflare. It holds one static
+The container image serves the same pages, security headers and not found pages as Cloudflare. It holds one static
 program and the site: no shell, no package manager and no system library. It listens on port 8080 as user 65532 and needs
-no capability, no writable file system and no outgoing network, so a Kubernetes `restricted` namespace accepts it.
+no capability, no writable file system and no outgoing network.
 
 ```sh
 docker run --read-only --cap-drop ALL --security-opt no-new-privileges --publish 8080:8080 portfolio
+```
+
+On Kubernetes, this `securityContext` for the container meets the `restricted` standard:
+
+```yaml
+runAsNonRoot: true
+readOnlyRootFilesystem: true
+allowPrivilegeEscalation: false
+capabilities:
+  drop: [ALL]
+seccompProfile:
+  type: RuntimeDefault
 ```
 
 Put it behind a proxy or a gateway that handles HTTPS and compression. `/` answers health checks.

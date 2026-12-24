@@ -13,6 +13,10 @@ const headers = `/*
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
+/work/
+  X-Frame-Options: SAMEORIGIN
+  X-Only: work
+
 https://:worker.:account.workers.dev/*
   X-Robots-Tag: noindex
 `
@@ -109,9 +113,21 @@ func TestKnownPageIsNotSentAgain(t *testing.T) {
 	}
 }
 
+func TestCombinesTheRulesOfAnAddress(t *testing.T) {
+	work := request(t, http.MethodGet, "/work/", nil).Header()
+	if work.Get("X-Only") != "work" || len(work.Values("X-Frame-Options")) != 2 {
+		t.Errorf("unexpected headers %v", work)
+	}
+	if home := request(t, http.MethodGet, "/", nil).Header(); home.Get("X-Only") != "" {
+		t.Error("the header of one address is sent for another")
+	}
+}
+
 func TestOnlyReads(t *testing.T) {
 	if response := request(t, http.MethodPost, "/", nil); response.Code != http.StatusMethodNotAllowed {
 		t.Errorf("status %d for POST", response.Code)
+	} else if allowed := response.Header().Get("Allow"); allowed != "GET, HEAD" {
+		t.Errorf("POST is told that %q is allowed", allowed)
 	}
 	if response := request(t, http.MethodHead, "/", nil); response.Code != 200 || response.Body.Len() != 0 {
 		t.Errorf("status %d and %d bytes for HEAD", response.Code, response.Body.Len())

@@ -94,12 +94,8 @@ func (s *site) ServeHTTP(response http.ResponseWriter, request *http.Request) {
 	address := request.URL.Path
 	headers := response.Header()
 	headers.Set("Cache-Control", revalidate)
-	for _, rule := range s.rules {
-		if rule.matches(address) {
-			for name, values := range rule.values {
-				headers[name] = values
-			}
-		}
+	for name, values := range headersFor(s.rules, address) {
+		headers[name] = values
 	}
 	if request.Method != http.MethodGet && request.Method != http.MethodHead {
 		headers.Set("Allow", "GET, HEAD")
@@ -113,6 +109,9 @@ func (s *site) ServeHTTP(response http.ResponseWriter, request *http.Request) {
 		return
 	}
 	if target, exists := s.redirects[address]; exists {
+		if request.URL.RawQuery != "" {
+			target += "?" + request.URL.RawQuery
+		}
 		headers.Set("Location", target)
 		response.WriteHeader(http.StatusTemporaryRedirect)
 		return

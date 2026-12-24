@@ -19,6 +19,18 @@ func (rule headerRule) matches(path string) bool {
 	return path == rule.path
 }
 
+func headersFor(rules []headerRule, path string) http.Header {
+	headers := http.Header{}
+	for _, rule := range rules {
+		if rule.matches(path) {
+			for name, values := range rule.values {
+				headers[name] = append(headers[name], values...)
+			}
+		}
+	}
+	return headers
+}
+
 func parseHeaders(source string) ([]headerRule, error) {
 	var rules []headerRule
 	for number, line := range strings.Split(source, "\n") {

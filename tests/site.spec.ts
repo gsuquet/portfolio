@@ -179,6 +179,7 @@ test('unknown addresses show the not found page in the right language', async ({
 test('an address without its last slash leads to the page', async ({ request }) => {
   for (const [address, location] of [
     ['/work', '/work/'],
+    ['/work?from=cv', '/work/?from=cv'],
     ['/fr/projects/platform', '/fr/projects/platform/'],
     ['/work/index.html', '/work/'],
   ] as const) {

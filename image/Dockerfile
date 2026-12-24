@@ -3,7 +3,8 @@ WORKDIR /server
 COPY image/server ./
 RUN test -z "$(gofmt -l .)" && go vet ./... && go test ./...
 ARG TARGETOS TARGETARCH
-RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -tags nethttpomithttp2 -ldflags="-s -w" -o /serve .
+RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -tags nethttpomithttp2 -gcflags=all=-l -ldflags="-s -w" -o /serve . \
+    && touch -d @0 /serve
 
 FROM scratch
 LABEL org.opencontainers.image.source=https://github.com/gsuquet/portfolio
