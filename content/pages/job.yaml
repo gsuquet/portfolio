@@ -25,6 +25,9 @@ built:
 result:
   en: Result
   fr: Résultat
+ongoing:
+  en: In progress
+  fr: En cours
 parts:
   en: What it is made of
   fr: Composants

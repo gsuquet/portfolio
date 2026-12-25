@@ -128,7 +128,7 @@ linkedin:
     en: |-
       I build internal developer platforms: the infrastructure, delivery pipelines and self-service tools that let product teams ship without waiting on an ops ticket. I care most about developer experience. A platform is only useful if teams choose to use it.
 
-      Today I am a platform engineer on Norauto’s platform team, through Ippon Technologies. In a small team, I run the platform that 100+ developers use every day, and we are rebuilding it as a self-service, GitOps-driven internal developer platform on Kubernetes and Azure.
+      Today I am a platform engineer on Norauto’s platform team, through Ippon Technologies. In a small team, I run the platform that 100+ developers use every day, on Kubernetes and Azure. I moved its GitLab runners to Kubernetes and its deployments to GitOps, and we are now replacing tickets with self-service.
 
       Before that:
       • I modernised CI/CD for 3 product squads and 50+ repositories: shared pipeline templates, automated dependency updates, and on-demand environments per feature.
@@ -142,7 +142,7 @@ linkedin:
     fr: |-
       Je construis des plateformes internes pour les développeurs : l’infrastructure, les pipelines de livraison et les outils en libre-service qui permettent aux équipes produit de livrer sans attendre un ticket ops. L’expérience développeur passe avant tout. Une plateforme n’est utile que si les équipes choisissent de l’utiliser.
 
-      Aujourd’hui, je suis platform engineer dans l’équipe plateforme de Norauto, via Ippon Technologies. Dans une petite équipe, je fais tourner la plateforme que plus de 100 développeurs utilisent chaque jour, et nous la reconstruisons en plateforme interne en libre-service, pilotée par GitOps, sur Kubernetes et Azure.
+      Aujourd’hui, je suis platform engineer dans l’équipe plateforme de Norauto, via Ippon Technologies. Dans une petite équipe, je fais tourner la plateforme que plus de 100 développeurs utilisent chaque jour, sur Kubernetes et Azure. J’ai migré ses runners GitLab vers Kubernetes et ses déploiements vers GitOps, et nous remplaçons maintenant les tickets par du libre-service.
 
       Avant cela :
       • J’ai modernisé la CI/CD de 3 squads produit et de plus de 50 dépôts : modèles de pipeline partagés, mises à jour automatiques des dépendances et environnements à la demande pour chaque fonctionnalité.

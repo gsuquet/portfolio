@@ -53,11 +53,11 @@ belief:
     fr: Une plateforme n’est utile que si les équipes choisissent de l’utiliser
   paragraphs:
     - en: >-
-        That is why I care most about developer experience. At Norauto, we are rebuilding the platform as a
-        self-service, GitOps-driven one on Kubernetes and Azure.
+        That is why I care most about developer experience. At Norauto, the platform now deploys through
+        GitOps, and we are replacing tickets with self-service.
       fr: >-
-        C’est pourquoi l’expérience développeur passe avant tout. Chez Norauto, nous reconstruisons la plateforme en
-        libre-service, pilotée par GitOps, sur Kubernetes et Azure.
+        C’est pourquoi l’expérience développeur passe avant tout. Chez Norauto, la plateforme déploie désormais
+        via GitOps, et nous remplaçons les tickets par du libre-service.
     - en: >-
         At home I run a homelab, where I test tools before I recommend them and explore how platforms can host and
         govern AI agents.

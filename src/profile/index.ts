@@ -31,6 +31,7 @@ const describeJob = ({ text, orGap }: Vocabulary) =>
         context: text,
         built: orGap(z.array(text).min(1)),
         result: orGap(text),
+        ongoing: z.array(text).min(1).optional(),
         parts: z.strictObject({
           caption: text,
           items: z.array(z.strictObject({ name: text, detail: text })).min(1),

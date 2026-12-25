@@ -92,7 +92,7 @@ Get started with portfolio by installing the pinned tools.
     summary: Two or three sentences for this application.
     phone: "+33 6 00 00 00 00"
     favour: [kubernetes, gitops]
-    omit: [pre-sales-lead]
+    omit: [ci-cd-scope]
     ```
 
     `favour` puts the highlights with these tags first in each job, so they are the ones it shows. `omit` leaves out

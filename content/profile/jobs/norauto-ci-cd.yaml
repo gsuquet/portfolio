@@ -88,7 +88,7 @@ page:
           en: Shared templates
           fr: Modèles partagés
 logo: norauto
-cvLines: 3
+cvLines: 2
 cv:
   - id: ci-cd-scope
     tags: [ci-cd]

@@ -18,7 +18,7 @@ export const getStaticPaths = () =>
   });
 
 const { job, language, newer, older } = Astro.props;
-const { built, client = job.client, context, heading, lead, parts, result } = job.page;
+const { built, client = job.client, context, heading, lead, ongoing, parts, result } = job.page;
 const labels = readText('pages/job.yaml', language, ({ text }) =>
   z.strictObject({
     allWork: text,
@@ -26,6 +26,7 @@ const labels = readText('pages/job.yaml', language, ({ text }) =>
     context: text,
     built: text,
     result: text,
+    ongoing: text,
     parts: text,
     pager: z.strictObject({ label: text, newer: text, older: text }),
   }),
@@ -68,6 +69,12 @@ const neighbours = [
             <h2>{labels.result}</h2>
             {isGap(result) ? <Draft gap={result} {language} /> : <p class="soft">{result}</p>}
           </section>
+          {ongoing && (
+            <section>
+              <h2>{labels.ongoing}</h2>
+              <ul class="soft">{ongoing.map((point) => <li>{point}</li>)}</ul>
+            </section>
+          )}
         </div>
         <section class="parts">
           <h2>{labels.parts}</h2>
