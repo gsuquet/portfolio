@@ -95,8 +95,9 @@ Get started with portfolio by installing the pinned tools.
     omit: [pre-sales-lead]
     ```
 
-    `favour` puts the highlights with these tags first in each job, so they are the ones that fit, and `omit` leaves out
-    highlights by id. The tags and ids are in the `cv` part of each job.
+    `favour` puts the highlights with these tags first in each job, so they are the ones it shows. `omit` leaves out
+    highlights by id, and the next one in the job takes the place. The tags and ids are in the `cv` part of each job. A
+    job with `cvLines: 0` shows no highlight.
 
 ### Run portfolio
 
@@ -185,7 +186,7 @@ The visibility of the image is in the settings of the package.
 | Issue | Solution |
 |---|---|
 | The build stops with a file name and a field | That text is missing in one language, has a wrong format, or is not a known field. |
-| `The CV in en takes 2 pages, and the limit is 1` | Shorten the highlights or, for a tailored CV, `omit` some. |
+| `The CV in en takes 2 pages, and the limit is 1` | Shorten the summary, the title or the longest highlights, or lower `cvLines` in a job. |
 | `cv:tailor` refuses to run | The tailoring is inside a Git repository, or the command runs in CI. Move the file elsewhere. |
 | A style works in `dev` but not in `preview` | The security policy blocks inline `style` attributes: use a class. |
 | `release` fails on `main` | `mise run release:check` lists what is left to write or review. |

@@ -21,7 +21,3 @@ test('prefers the longest tool, and leaves words that only start like one', () =
 test('escapes what it marks', () => {
   expect(print('*<b>*')).toBe('<mark>&lt;b&gt;</mark>');
 });
-
-test('refuses a star without its pair', () => {
-  expect(() => mark('from *days to minutes')).toThrow(/from \*days/);
-});

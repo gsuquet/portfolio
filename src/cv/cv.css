@@ -27,7 +27,7 @@
 body {
   color: var(--ink);
   font:
-    400 11.6px / 1.38 "IBM Plex Sans",
+    400 11.6px / 1.36 "IBM Plex Sans",
     sans-serif;
 }
 
@@ -97,6 +97,7 @@ h1 {
 
 address {
   display: flex;
+  flex: none;
   flex-direction: column;
   gap: 3px;
   padding-top: 8px;

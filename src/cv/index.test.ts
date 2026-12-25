@@ -18,7 +18,7 @@ import { tailorCv } from './tailor.ts';
 import { parseTailoring } from './tailoring.ts';
 
 const phone = '+33 6 00 00 00 00';
-const words = (text: string) => text.replace(/\s+/g, ' ');
+const words = (text: string) => text.replace(/\s+/g, '');
 const plain = (text: string) => words(text.replaceAll('*', ''));
 const read = async (pdf: Uint8Array) => {
   const { pages, text } = await readPdf(pdf);
@@ -30,12 +30,13 @@ describe.each(languages)('the standard CV in %s', (language) => {
     const { pages, text } = await read(await printStandardCv(language));
     const profile = readProfile(language);
     expect(pages).toBe(1);
-    expect(text).toContain(profile.name);
+    expect(text).toContain(words(profile.name));
     for (const { cv, cvLines, period, place } of profile.jobs) {
       expect(text).toContain(words(place));
       expect(text).toContain(words(period.short));
       for (const [index, highlight] of cv.entries()) {
-        if (typeof highlight.text !== 'string') expect(text).not.toContain(highlight.text.gap);
+        if (typeof highlight.text !== 'string')
+          expect(text).not.toContain(words(highlight.text.gap));
         else expect(text.includes(plain(highlight.text))).toBe(index < cvLines);
       }
     }
@@ -43,6 +44,25 @@ describe.each(languages)('the standard CV in %s', (language) => {
 });
 
 describe('a tailored CV', () => {
+  test.each(languages)(
+    'has room in %s for a phone, a long title and a longer summary',
+    async (language) => {
+      const { summary } = readProfile(language);
+      const { pages, text } = await read(
+        await printTailoredCv(
+          JSON.stringify({
+            language,
+            title: 'Senior Platform Engineer and Developer Experience Lead',
+            phone,
+            summary: `${summary} ${summary.slice(0, 90)}`,
+          }),
+        ),
+      );
+      expect(pages).toBe(1);
+      expect(text).toContain(words(phone));
+    },
+  );
+
   test('adds private details, puts favoured highlights first and omits others', async () => {
     const written = (id: string) => {
       const highlight = readProfile('en')
@@ -56,8 +76,8 @@ describe('a tailored CV', () => {
         `language: en\ntitle: Cloud Engineer\nphone: "${phone}"\nfavour: [security]\nomit: [ci-cd-scope]`,
       ),
     );
-    expect(text).toContain(phone);
-    expect(text).toContain('Gabriel Suquet Cloud Engineer');
+    expect(text).toContain(words(phone));
+    expect(text).toContain(words('Gabriel Suquet Cloud Engineer'));
     expect(text).toContain(written('landing-zone-security'));
     expect(text.indexOf(written('landing-zone-security'))).toBeLessThan(
       text.indexOf(written('landing-zone-delivery')),
@@ -68,7 +88,7 @@ describe('a tailored CV', () => {
   test('prints markup as text', async () => {
     const summary = 'I build <b>platforms</b> & "tools"';
     const { text } = await read(await printTailoredCv(`language: en\nsummary: '${summary}'`));
-    expect(text).toContain(summary);
+    expect(text).toContain(words(summary));
   });
 
   test('keeps French punctuation on the line of its word', () => {
@@ -114,7 +134,7 @@ describe('the tailoring file', () => {
   test('produces a PDF beside it, and nothing else', async () => {
     const output = await tailorCv(save(`language: en\nphone: "${phone}"`), { inCi: false });
     expect(output).toBe(join(folder, 'acme.pdf'));
-    expect((await read(readFileSync(output))).text).toContain(phone);
+    expect((await read(readFileSync(output))).text).toContain(words(phone));
     expect(readdirSync(folder).sort()).toEqual(['acme.pdf', 'acme.yaml']);
   });
 

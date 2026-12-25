@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { basename, extname, join } from 'node:path';
 import { z } from 'zod';
 import { contentFolder, type Language, readText, type Vocabulary } from '../text/index.ts';
@@ -9,6 +9,8 @@ const identifier = z
   .string()
   .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'Expected a slug such as s3-access');
 const names = z.array(z.string().min(1));
+
+const hasPairedStars = (value: string) => value.split('*').length % 2 === 1;
 
 const describeJob = ({ text, orGap }: Vocabulary) =>
   z.strictObject({
@@ -38,7 +40,13 @@ const describeJob = ({ text, orGap }: Vocabulary) =>
     logo: identifier.optional(),
     cvLines: z.int().min(0),
     cv: z
-      .array(z.strictObject({ id: identifier, tags: z.array(identifier), text: orGap(text) }))
+      .array(
+        z.strictObject({
+          id: identifier,
+          tags: z.array(identifier),
+          text: orGap(text.refine(hasPairedStars, 'Expected a second * to close the result')),
+        }),
+      )
       .min(1),
     linkedin: orGap(text),
   });
@@ -96,6 +104,10 @@ const readJobs = (language: Language, folder: string) => {
         throw new Error(
           `profile/jobs/${file}\n  layer: Expected a page, because the layer links to it`,
         );
+      }
+      const logo = `logos/employers/${job.logo}.svg`;
+      if (job.logo && !existsSync(join(folder, logo))) {
+        throw new Error(`profile/jobs/${file}\n  logo: Expected the file ${logo}`);
       }
       const { company, via } = describePlace(job);
       const place = [company, via].filter(Boolean).join(', ');

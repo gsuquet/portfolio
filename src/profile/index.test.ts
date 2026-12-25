@@ -77,3 +77,13 @@ test.each(['Été 2020.yaml', 'new-job.yml'])('refuses a job file named %s', (na
   writeFileSync(join(folder, 'profile/jobs', name), '');
   expect(() => readProfile('en', folder)).toThrow(name);
 });
+
+test('names the job whose logo is missing', () => {
+  edit('profile/jobs/s3-self-service.yaml', 'logo: decathlon', 'logo: missing');
+  expect(() => s3('en')).toThrow(/s3-self-service\.yaml\n {2}logo: .*missing\.svg/);
+});
+
+test('names the highlight with a star that has no pair', () => {
+  edit('profile/jobs/terraform-tool.yaml', 'the CI pipeline', 'the *CI pipeline');
+  expect(() => readProfile('en', folder)).toThrow(/terraform-tool\.yaml\n {2}cv\.2\.text/);
+});

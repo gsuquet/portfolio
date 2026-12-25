@@ -28,8 +28,8 @@ cv:
   - id: terraform-tool-library
     tags: [terraform, python, gcp]
     text:
-      en: Built the Python package, published on PyPI, on top of CDK for Terraform for GCP.
-      fr: Construction du paquet Python, publié sur PyPI et basé sur CDK for Terraform, pour GCP.
+      en: Built THipster’s Python package, published on PyPI, on top of CDK for Terraform for GCP.
+      fr: Construction du paquet Python de THipster, publié sur PyPI et basé sur CDK for Terraform, pour GCP.
   - id: terraform-tool-pipeline
     tags: [ci-cd]
     text:
