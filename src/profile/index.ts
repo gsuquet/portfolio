@@ -22,6 +22,7 @@ const describeJob = ({ text, orGap }: Vocabulary) =>
     title: text,
     summary: text,
     tools: names,
+    icon: identifier.optional(),
     layer: text.optional(),
     page: z
       .strictObject({
@@ -39,6 +40,7 @@ const describeJob = ({ text, orGap }: Vocabulary) =>
       })
       .optional(),
     logo: identifier.optional(),
+    logoFilled: z.boolean().default(false),
     cvLines: z.int().min(0),
     cv: z
       .array(
@@ -61,9 +63,10 @@ const describeProjects = ({ text, orGap }: Vocabulary) =>
         description: text,
         status: orGap(text).optional(),
         planned: z.boolean(),
-        parts: z.array(z.strictObject({ name: text, detail: text })).min(1),
+        parts: z.array(z.strictObject({ icon: identifier, name: text, detail: text })).min(1),
         code: z.url().optional(),
         map: z.literal('platform').optional(),
+        icon: identifier.optional(),
         layer: text.optional(),
         cv: text.optional(),
       }),
@@ -77,15 +80,24 @@ const describePerson = ({ text }: Vocabulary) =>
     country: text,
     contact: z.strictObject({ email: z.email(), linkedin: z.url(), github: z.url() }),
     summary: text,
-    skills: z.array(z.strictObject({ name: text, tools: names, cvOnlyTools: names.optional() })),
+    skills: z.array(
+      z.strictObject({
+        icon: identifier,
+        name: text,
+        tools: names,
+        cvOnlyTools: names.optional(),
+      }),
+    ),
     education: z.array(z.strictObject({ title: text, school: text, years: text, cv: z.boolean() })),
-    certifications: z.array(z.strictObject({ name: text, detail: text })),
+    certifications: z.array(z.strictObject({ tool: z.string().min(1), name: text, detail: text })),
     languages: z.array(z.strictObject({ name: text, level: text })),
     linkedin: z.strictObject({ headline: text, about: text }),
   });
 
 const describePlace = ({ client, employer }: { client?: string | undefined; employer: string }) =>
   client ? { company: client, via: `via ${employer}` } : { company: employer, via: undefined };
+
+export const logoName = (tool: string) => tool.toLowerCase().replaceAll(' ', '-');
 
 const at = { en: 'at', fr: 'chez' } as const;
 

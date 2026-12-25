@@ -1,5 +1,6 @@
 ---
 import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
 import { readProfile } from '../profile/index.ts';
 import type { Language } from '../text/index.ts';
 import { addressOf, cvAddress } from './address.ts';
@@ -18,12 +19,12 @@ const { contact } = readProfile(language);
   <div>
     <div class="contact">
       <h2>{footer.title}</h2>
-      <a class="email tap" href={`mailto:${contact.email}`}>{contact.email}</a>
+      <a class="email tap" href={`mailto:${contact.email}`}><Icon name="mail" size={24} />{contact.email}</a>
     </div>
     <div class="links">
-      <a class="tap" href={contact.linkedin}>LinkedIn</a>
-      <a class="tap" href={contact.github}>GitHub</a>
-      <a class="tap" href={addressOf('site', language)}>{footer.built}</a>
+      <a class="tap" href={contact.linkedin}><Icon name="linkedin" />LinkedIn</a>
+      <a class="tap" href={contact.github}><Icon name="github" />GitHub</a>
+      <a class="tap" href={addressOf('site', language)}><Icon name="hammer" />{footer.built}</a>
       <Button href={cvAddress(language)} icon="download">{downloadCv}</Button>
     </div>
   </div>

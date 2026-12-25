@@ -1,6 +1,8 @@
 ---
 import { z } from 'zod';
 import Draft from '../../../../components/Draft.astro';
+import EmployerLogo from '../../../../components/EmployerLogo.astro';
+import Icon from '../../../../components/Icon.astro';
 import { addressOf, everyLanguage } from '../../../../page/address.ts';
 import Page from '../../../../page/Page.astro';
 import { readProfile } from '../../../../profile/index.ts';
@@ -32,14 +34,14 @@ const labels = readText('pages/job.yaml', language, ({ text }) =>
   }),
 );
 const facts = [
-  { label: labels.facts.role, fact: job.role },
-  { label: labels.facts.client, fact: client },
-  { label: labels.facts.employer, fact: job.employer },
-  { label: labels.facts.dates, fact: job.period.long },
+  { icon: 'user', label: labels.facts.role, fact: job.role },
+  { icon: 'building-2', label: labels.facts.client, fact: client },
+  { icon: 'briefcase', label: labels.facts.employer, fact: job.employer },
+  { icon: 'calendar', label: labels.facts.dates, fact: job.period.long },
 ].filter(({ fact }) => fact);
 const neighbours = [
-  { label: labels.pager.newer, neighbour: newer },
-  { label: labels.pager.older, neighbour: older },
+  { icon: 'arrow-left', label: labels.pager.newer, neighbour: newer },
+  { icon: 'arrow-right', label: labels.pager.older, neighbour: older },
 ];
 ---
 
@@ -47,31 +49,32 @@ const neighbours = [
   <article>
     <header class="band">
       <div>
-        <a class="tap" href={addressOf('work', language)}>{labels.allWork}</a>
+        <a class="tap" href={addressOf('work', language)}><Icon name="arrow-left" />{labels.allWork}</a>
+        <EmployerLogo {job} />
         <h1>{heading}</h1>
         <p class="lead">{lead}</p>
         <dl class="facts">
-          {facts.map(({ label, fact }) => <div><dt>{label}</dt><dd>{fact}</dd></div>)}
+          {facts.map(({ icon, label, fact }) => <div><dt><Icon name={icon} />{label}</dt><dd>{fact}</dd></div>)}
         </dl>
       </div>
     </header>
     <div class="band story">
       <div>
         <div class="sections">
-          <section><h2>{labels.context}</h2><p class="soft">{context}</p></section>
+          <section><h2><Icon name="compass" size={26} />{labels.context}</h2><p class="soft">{context}</p></section>
           <section>
-            <h2>{labels.built}</h2>
+            <h2><Icon name="hammer" size={26} />{labels.built}</h2>
             {isGap(built)
               ? <Draft gap={built} {language} />
               : <ul class="soft">{built.map((point) => <li>{point}</li>)}</ul>}
           </section>
           <section>
-            <h2>{labels.result}</h2>
+            <h2><Icon name="trending-up" size={26} />{labels.result}</h2>
             {isGap(result) ? <Draft gap={result} {language} /> : <p class="soft">{result}</p>}
           </section>
           {ongoing && (
             <section>
-              <h2>{labels.ongoing}</h2>
+              <h2><Icon name="activity" size={26} />{labels.ongoing}</h2>
               <ul class="soft">{ongoing.map((point) => <li>{point}</li>)}</ul>
             </section>
           )}
@@ -86,8 +89,8 @@ const neighbours = [
   </article>
   <div class="band pager">
     <nav aria-label={labels.pager.label}>
-      {neighbours.map(({ label, neighbour }) => neighbour && (
-        <a href={addressOf({ job: neighbour.slug }, language)}><span>{label}</span><strong>{neighbour.title}</strong></a>
+      {neighbours.map(({ icon, label, neighbour }) => neighbour && (
+        <a href={addressOf({ job: neighbour.slug }, language)}><span>{icon === 'arrow-left' && <Icon name={icon} />}{label}{icon === 'arrow-right' && <Icon name={icon} />}</span><strong>{neighbour.title}</strong></a>
       ))}
     </nav>
   </div>
@@ -145,6 +148,9 @@ const neighbours = [
   }
 
   .facts dt {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
     color: var(--soft);
     font-size: var(--size-small);
     font-weight: 400;
@@ -162,6 +168,16 @@ const neighbours = [
 
   .sections {
     gap: var(--space-5);
+  }
+
+  .sections h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .sections h2 :global(svg) {
+    color: var(--link);
   }
 
   ul {
@@ -212,6 +228,9 @@ const neighbours = [
   }
 
   nav span {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
     color: var(--soft);
     font-size: var(--size-small);
   }
@@ -228,6 +247,10 @@ const neighbours = [
 
     nav a + a {
       text-align: right;
+    }
+
+    nav a + a span {
+      justify-content: flex-end;
     }
   }
 

@@ -104,7 +104,7 @@ ${projects.map(
 <section><h2>${words.education}</h2>
 ${education.filter(({ cv }) => cv).map(({ school, title, years }) => html`<p><strong>${title}</strong><br>${school}, ${years}</p>`)}</section>
 <section><h2>${words.certifications}</h2>
-${certifications.map(({ detail, name }) => html`<div class="certification">${toolIcon(skillTools.find((tool) => name.includes(tool)) ?? '')}<p><strong>${name}</strong><br>${detail}</p></div>`)}</section>
+${certifications.map(({ detail, name, tool }) => html`<div class="certification">${toolIcon(tool)}<p><strong>${name}</strong><br>${detail}</p></div>`)}</section>
 <section><h2>${words.languages}</h2>
 ${languages.map(({ level, name }) => html`<p><strong>${introduce(name)}</strong> ${level}</p>`)}</section>
 </div>

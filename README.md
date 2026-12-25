@@ -79,10 +79,14 @@ Get started with portfolio by installing the pinned tools.
 
     * `cvLines` is how many of its `cv` highlights the CV shows, from the top of the list;
     * stars mark a result in a highlight, such as `for *50+ repositories*`. Tools are marked by themselves;
-    * `logo` names a file in `content/logos/employers/`. To change a logo, replace the SVG file. Without a logo, the CV
-      shows the name.
+    * `logo` names a file in `content/logos/employers/`, for the site and the CV. To change a logo, replace the SVG file.
+      Without a logo, the CV shows the name. Set `logoFilled: true` for a logo that brings its own background.
 
-    The icon of a tool is in `content/logos/tools/`, under the name of the tool: `argo-cd.svg` for Argo CD.
+    The logo of a tool is in `content/logos/tools/`, under the name of the tool: `argo-cd.svg` for Argo CD. A logo in
+    `content/logos/services/` shows on the site but not on the CV, which has no room for each cloud service. A tool
+    without a logo shows its name alone.
+
+    `icon` names a file in `src/components/icons/`, from [Lucide](https://lucide.dev/icons/).
 
 2. For a tailored CV, create a file outside any Git repository. Every field but `language` is optional:
 
@@ -246,4 +250,5 @@ Use conventional commits and squash pull requests.
 ## Terms of use
 
 The code is licensed under the [MIT license](LICENSE). The texts in `content/`, the CVs made from them and any photo are
-not: [all rights are reserved](content/LICENSE.md).
+not: [all rights are reserved](content/LICENSE.md). The icons in `src/components/icons/` are from Lucide, under the
+[ISC license](src/components/icons/LICENSE), and logos belong to their owners.

@@ -1,0 +1,28 @@
+---
+import { toolLogo } from './logos.ts';
+
+interface Props {
+  tool: string;
+  large?: boolean;
+}
+
+const { tool, large = false } = Astro.props;
+const src = toolLogo(tool);
+const size = large ? 44 : 24;
+---
+
+{src && <img class:list={{ large }} {src} alt="" width={size} height={size}>}
+
+<style>
+  img {
+    flex: none;
+    padding: 3px;
+    border-radius: 4px;
+    background: #ffffff;
+    object-fit: contain;
+  }
+
+  .large {
+    padding: 5px;
+  }
+</style>

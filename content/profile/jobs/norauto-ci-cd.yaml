@@ -20,6 +20,7 @@ summary:
     Une plateforme de livraison modernisée pour 3 squads produit : modèles de pipeline partagés, mises à jour
     automatiques des dépendances et un environnement par fonctionnalité.
 tools: [Renovate, Docker, Kubernetes]
+icon: workflow
 layer:
   en: Norauto, 2024
   fr: Norauto, 2024
@@ -89,6 +90,7 @@ page:
           en: Shared templates
           fr: Modèles partagés
 logo: norauto
+logoFilled: true
 cvLines: 2
 cv:
   - id: ci-cd-scope

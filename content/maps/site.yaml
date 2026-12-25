@@ -8,7 +8,8 @@ planes:
       en: What I edit
       fr: Ce que je modifie
     boxes:
-      - name:
+      - icon: file-user
+        name:
           en: Career profile
           fr: Profil
         detail:
@@ -22,7 +23,8 @@ planes:
             Chaque poste est un fichier, dans les deux langues. Le site, le CV et le texte LinkedIn le lisent tous, et
             une traduction manquante arrête le build.
         repository: portfolio
-      - name:
+      - icon: palette
+        name:
           en: Design system
           fr: Design system
         detail:
@@ -39,7 +41,8 @@ planes:
       en: GitHub Actions, on every pull request
       fr: GitHub Actions, à chaque pull request
     boxes:
-      - name:
+      - icon: hammer
+        name:
           en: Build
           fr: Build
         detail:
@@ -49,7 +52,8 @@ planes:
           en: Builds the static pages with Astro and prints the CV to PDF in each language.
           fr: Construit les pages statiques avec Astro et imprime le CV en PDF dans chaque langue.
         repository: portfolio
-      - name:
+      - icon: list-checks
+        name:
           en: Check
           fr: Vérification
         detail:
@@ -63,7 +67,8 @@ planes:
             Ouvre chaque page dans un navigateur pour vérifier les liens et l’accessibilité, l’évalue avec Lighthouse, et
             relit le CV à partir du PDF.
         repository: portfolio
-      - name:
+      - icon: rocket
+        name:
           en: Deploy
           fr: Déploiement
         detail:
@@ -96,7 +101,8 @@ planes:
         planned:
           en: Planned, not live yet
           fr: Prévu, pas encore en ligne
-      - name:
+      - icon: shield-check
+        name:
           en: Security headers
           fr: En-têtes de sécurité
         detail:
@@ -126,7 +132,8 @@ planes:
         planned:
           en: Planned, not live yet
           fr: Prévu, pas encore en ligne
-      - name:
+      - icon: radio
+        name:
           en: Live status
           fr: Statut en direct
         detail:

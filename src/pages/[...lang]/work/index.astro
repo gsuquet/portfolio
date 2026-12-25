@@ -1,6 +1,7 @@
 ---
 import { z } from 'zod';
 import Button from '../../../components/Button.astro';
+import EmployerLogo from '../../../components/EmployerLogo.astro';
 import PageHead from '../../../components/PageHead.astro';
 import ToolList from '../../../components/ToolList.astro';
 import { addressOf, cvAddress, everyLanguage } from '../../../page/address.ts';
@@ -25,14 +26,14 @@ const work = readText('pages/work.yaml', language, ({ text }) =>
   </PageHead>
   <section class="band jobs">
     <ul role="list">
-      {jobs.map(({ page, period, position, slug, summary, title, tools }) => (
+      {jobs.map((job) => (
         <li>
-          <p class="period">{period.short}</p>
-          <div>
-            <h2>{page ? <a href={addressOf({ job: slug }, language)}>{title}</a> : title}</h2>
-            <p class="position">{position}</p>
-            <p class="soft">{summary}</p>
-            {tools.length > 0 && <ToolList {tools} label={toolsLabel} />}
+          <div class="when"><p class="period">{job.period.short}</p><EmployerLogo {job} /></div>
+          <div class="what">
+            <h2>{job.page ? <a href={addressOf({ job: job.slug }, language)}>{job.title}</a> : job.title}</h2>
+            <p class="position">{job.position}</p>
+            <p class="soft">{job.summary}</p>
+            {job.tools.length > 0 && <ToolList tools={job.tools} label={toolsLabel} />}
           </div>
         </li>
       ))}
@@ -52,7 +53,16 @@ const work = readText('pages/work.yaml', language, ({ text }) =>
     border-top: 1px solid var(--line);
   }
 
-  li > div {
+  .when {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .what {
     display: flex;
     flex-direction: column;
     gap: var(--space-2);

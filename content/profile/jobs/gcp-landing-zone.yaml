@@ -18,6 +18,7 @@ summary:
     Un point de départ sécurisé pour les projets cloud internes d’Ippon. Un nouveau projet démarre maintenant avec un
     seul formulaire.
 tools: [GCP, Terraform, Cloud Foundation Toolkit]
+icon: plane-landing
 layer:
   en: Ippon, 2025
   fr: Ippon, 2025

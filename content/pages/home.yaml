@@ -27,21 +27,24 @@ results:
     en: What changed for the teams
     fr: Ce qui a changé pour les équipes
   items:
-    - title:
+    - icon: timer
+      title:
         en: Days to minutes
         fr: De quelques jours à quelques minutes
       text:
         en: S3 access requests at Decathlon, with no manual step for operations.
         fr: >-
           Pour les demandes d’accès S3 chez Decathlon, sans action manuelle des équipes d’exploitation.
-    - title:
+    - icon: git-branch
+      title:
         en: 50+ repositories
         fr: Plus de 50 dépôts
       text:
         en: At Norauto, squads share pipeline templates in place of many copies.
         fr: >-
           Chez Norauto, les squads partagent des modèles de pipeline au lieu de multiplier les copies.
-    - title:
+    - icon: clipboard-list
+      title:
         en: One form
         fr: Un seul formulaire
       text:

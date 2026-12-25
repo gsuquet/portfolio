@@ -21,29 +21,35 @@ summary:
     outils en libre-service qui permettent aux équipes produit de livrer sans attendre un ticket ops. L’expérience
     développeur passe avant tout, car une plateforme n’est utile que si les équipes choisissent de l’utiliser.
 skills:
-  - name:
+  - icon: layers
+    name:
       en: Platforms
       fr: Plateformes
     tools: [Kubernetes, Argo CD, GitOps, Docker]
-  - name:
+  - icon: cloud
+    name:
       en: Clouds
       fr: Cloud
     tools: [AWS, Azure, GCP]
-  - name:
+  - icon: file-code
+    name:
       en: Infrastructure as code
       fr: Infrastructure as code
     tools: [Terraform, Cloud Foundation Toolkit]
     cvOnlyTools: [CDK for Terraform]
-  - name:
+  - icon: rocket
+    name:
       en: Delivery
       fr: Livraison
     tools: [GitLab CI, GitHub Actions, Renovate]
     cvOnlyTools: [Dagger]
-  - name:
+  - icon: activity
+    name:
       en: Observability
       fr: Observabilité
     tools: [Datadog, Grafana]
-  - name:
+  - icon: code
+    name:
       en: Code
       fr: Code
     tools: [Python, Java]
@@ -89,13 +95,15 @@ education:
       fr: "2017"
     cv: false
 certifications:
-  - name:
+  - tool: AWS
+    name:
       en: AWS Certified SysOps Administrator
       fr: AWS Certified SysOps Administrator
     detail:
       en: Associate level
       fr: Niveau Associate
-  - name:
+  - tool: Datadog
+    name:
       en: Datadog demo certification
       fr: Certification démo Datadog
     detail:

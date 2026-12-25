@@ -19,6 +19,7 @@ summary:
     La plateforme que plus de 100 développeurs utilisent chaque jour. Dans une petite équipe, je la fais tourner, je
     l’ai fait passer à GitOps, et nous la rendons maintenant accessible en libre-service.
 tools: [Kubernetes, Azure, GitOps, GitLab CI]
+icon: layers
 layer:
   en: Norauto, now
   fr: Norauto, en cours
@@ -91,6 +92,7 @@ page:
           en: Azure
           fr: Azure
 logo: norauto
+logoFilled: true
 cvLines: 4
 cv:
   - id: norauto-platform-run

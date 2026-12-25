@@ -15,6 +15,7 @@ export const readMap = (map: MapName, language: Language) => ({
             boxes: z
               .array(
                 z.strictObject({
+                  icon: z.string().min(1).optional(),
                   name: text,
                   detail: text,
                   text,

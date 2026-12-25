@@ -8,7 +8,8 @@ planes:
       en: Where a change starts
       fr: Là où commence un changement
     boxes:
-      - name:
+      - icon: folder-git-2
+        name:
           en: Infra repository
           fr: Dépôt infra
         detail:
@@ -22,7 +23,8 @@ planes:
             Un fichier par cluster liste les composants qu’il exécute. Le même dépôt contient le Terraform qui crée le
             cluster et les charts Helm qu’il peut utiliser.
         repository: infra
-      - name:
+      - icon: users
+        name:
           en: Tenant repository
           fr: Dépôt des tenants
         detail:
@@ -34,7 +36,8 @@ planes:
             Chaque équipe applicative, ou tenant, déploie depuis son propre dossier, sans accès à l’ensemble du
             cluster.
         repository: gitops-tenants
-      - name:
+      - icon: git-pull-request
+        name:
           en: Pull requests
           fr: Pull requests
         detail:
@@ -48,7 +51,8 @@ planes:
             Chaque changement passe par une pull request. Le merge sur main vaut déploiement, et rien n’est modifié à
             la main dans un cluster.
         repository: gitops-platform
-      - name:
+      - icon: terminal
+        name:
           en: mise tasks
           fr: Tâches mise
         detail:
@@ -83,7 +87,8 @@ planes:
             Vérifie chaque changement, puis transforme les charts Helm en manifestes simples et les ajoute à la pull
             request.
         repository: gitops-platform
-      - name:
+      - icon: files
+        name:
           en: Rendered manifests
           fr: Manifestes générés
         detail:
@@ -95,7 +100,8 @@ planes:
             Les fichiers exacts que chaque cluster applique. La CI prouve qu’ils correspondent au commit dont ils sont
             issus.
         repository: gitops-platform
-      - name:
+      - icon: arrow-up-from-line
+        name:
           en: Promotion
           fr: Promotion
         detail:
@@ -125,7 +131,8 @@ planes:
           en: A self-hosted Renovate opens dependency updates across the repositories.
           fr: Un Renovate auto-hébergé propose les mises à jour de dépendances dans tous les dépôts.
         repository: renovate-bot
-      - name:
+      - icon: package
+        name:
           en: Kargo
           fr: Kargo
         detail:
@@ -149,7 +156,8 @@ planes:
       en: What everything runs on
       fr: Ce sur quoi tout repose
     boxes:
-      - name:
+      - icon: container
+        name:
           en: kind
           fr: kind
         detail:
@@ -201,7 +209,8 @@ planes:
           en: Connects the pods, replaces kube-proxy and encrypts traffic between nodes with WireGuard.
           fr: Relie les pods, remplace kube-proxy et chiffre le trafic entre les nœuds avec WireGuard.
         repository: infra
-      - name:
+      - icon: door-open
+        name:
           en: Gateway API
           fr: Gateway API
         detail:
@@ -233,7 +242,8 @@ planes:
       fr: Ce qui est autorisé, et à qui
     aside: true
     boxes:
-      - name:
+      - icon: shield-check
+        name:
           en: Pod Security
           fr: Pod Security
         detail:
@@ -245,7 +255,8 @@ planes:
             Les namespaces de la plateforme et des tenants imposent le niveau restricted. Celui de Cilium est la seule
             exception.
         repository: infra
-      - name:
+      - icon: badge-check
+        name:
           en: cert-manager
           fr: cert-manager
         detail:
@@ -255,7 +266,8 @@ planes:
           en: Issues certificates inside each cluster.
           fr: Émet les certificats dans chaque cluster.
         repository: infra
-      - name:
+      - icon: lock
+        name:
           en: Signed commits
           fr: Commits signés
         detail:
@@ -267,7 +279,8 @@ planes:
             Le dépôt de déploiement n’accepte que des commits signés, et la CI cherche des secrets dans chaque
             changement.
         repository: gitops-platform
-      - name:
+      - icon: key-round
+        name:
           en: External Secrets
           fr: External Secrets
         detail:
@@ -288,7 +301,8 @@ planes:
       fr: Comment je sais que tout fonctionne
     aside: true
     boxes:
-      - name:
+      - icon: circle-check
+        name:
           en: Deployed statuses
           fr: Statuts de déploiement
         detail:
@@ -298,7 +312,8 @@ planes:
           en: Argo CD reports on each commit whether the cluster runs it and is healthy.
           fr: Argo CD indique sur chaque commit si le cluster l’exécute et s’il est en bonne santé.
         repository: infra
-      - name:
+      - icon: waypoints
+        name:
           en: Hubble
           fr: Hubble
         detail:
@@ -308,7 +323,8 @@ planes:
           en: Shows which services talk to each other inside a cluster.
           fr: Montre quels services communiquent entre eux dans un cluster.
         repository: infra
-      - name:
+      - icon: chart-line
+        name:
           en: Metrics and logs
           fr: Métriques et logs
         detail:

@@ -1,10 +1,13 @@
 ---
 import Button from '../components/Button.astro';
 import Draft from '../components/Draft.astro';
+import EmployerLogo from '../components/EmployerLogo.astro';
+import Icon from '../components/Icon.astro';
 import PageHead from '../components/PageHead.astro';
 import Portrait from '../components/Portrait.astro';
 import Stack from '../components/Stack.astro';
 import ToolList from '../components/ToolList.astro';
+import ToolLogo from '../components/ToolLogo.astro';
 import InfrastructureMap from '../map/InfrastructureMap.astro';
 import { everyLanguage } from '../page/address.ts';
 import { readInterface } from '../page/interface.ts';
@@ -17,10 +20,19 @@ export const getStaticPaths = everyLanguage;
 const { language } = Astro.props;
 const { jobs, projects, skills, summary, title } = readProfile(language);
 const { downloadCv, tools } = readInterface(language);
-const layers = jobs.slice(0, 5).map((job) => ({ name: job.title, detail: job.place }));
+const layers = jobs
+  .slice(0, 5)
+  .map((job) => ({ name: job.title, detail: job.place, icon: job.icon }));
 const links = layers.map((layer) => ({ ...layer, href: '#Stack' }));
 const planned = projects.find((project) => project.planned)?.parts ?? [];
 const portraits = import.meta.glob('/content/images/portrait.{jpg,jpeg,png,webp}');
+const icons = Object.keys(import.meta.glob('../components/icons/*.svg')).map((file) =>
+  file.replace(/.*\/|\.svg$/g, ''),
+);
+const toolNames = [...new Set(jobs.flatMap((job) => job.tools))];
+const employers = jobs.filter(
+  ({ logo }, index) => logo && jobs.findIndex((job) => job.logo === logo) === index,
+);
 const colours = {
   layers: ['coral', 'sky', 'azure', 'cobalt', 'navy'],
   surfaces: ['ground', 'raised', 'line', 'control'],
@@ -28,7 +40,7 @@ const colours = {
 };
 const names = [
   ...['Colours', 'Text', 'Bands', 'Button', 'Draft', 'PageHead', 'Portrait', 'Stack', 'ToolList'],
-  ...['InfrastructureMap', 'NotFound'],
+  ...['Icon', 'ToolLogo', 'EmployerLogo', 'InfrastructureMap', 'NotFound'],
 ];
 ---
 
@@ -111,6 +123,25 @@ const names = [
     <ToolList tools={skills.flatMap((skill) => skill.tools)} label={tools} />
   </Example>
 
+  <Example name="Icon" file="src/components/Icon.astro">
+    <ul class="row" role="list">
+      {icons.map((name) => <li class="named"><Icon {name} size={24} />{name}</li>)}
+    </ul>
+  </Example>
+
+  <Example name="ToolLogo" file="src/components/ToolLogo.astro">
+    <ul class="row" role="list">
+      {toolNames.map((tool) => <li class="named"><ToolLogo {tool} />{tool}</li>)}
+    </ul>
+    <ul class="row" role="list">
+      {toolNames.map((tool) => <li class="named"><ToolLogo {tool} large />{tool}</li>)}
+    </ul>
+  </Example>
+
+  <Example name="EmployerLogo" file="src/components/EmployerLogo.astro">
+    <div class="row">{employers.map((job) => <EmployerLogo {job} />)}</div>
+  </Example>
+
   <Example name="InfrastructureMap" file="src/map/InfrastructureMap.astro">
     <InfrastructureMap map="platform" {language} />
   </Example>
@@ -137,6 +168,12 @@ const names = [
     display: grid;
     gap: var(--space-1);
     font-size: var(--size-small);
+  }
+
+  .named {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
   }
 
   .swatch {

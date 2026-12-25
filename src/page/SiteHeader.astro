@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import type { Language } from '../text/index.ts';
 import { addressOf, cvAddress, type Destination } from './address.ts';
 import { readInterface } from './interface.ts';
@@ -31,7 +32,7 @@ const sections = {
       ))}
       <a class="tap" href={cvAddress(language)}>{navigation.cv}</a>
       <a class="tap" href={addressOf(destination ?? 'home', other)} hreflang={other} lang={other}>
-        {other === 'fr' ? 'Français' : 'English'}
+        <Icon name="languages" />{other === 'fr' ? 'Français' : 'English'}
       </a>
     </nav>
     <button type="button" data-theme-button data-to-light={theme.light} data-to-dark={theme.dark} hidden>
@@ -78,6 +79,12 @@ const sections = {
 
   nav a {
     border-block: 3px solid transparent;
+  }
+
+  @media (max-width: 400px) {
+    nav :global(svg) {
+      display: none;
+    }
   }
 
   nav a:hover,

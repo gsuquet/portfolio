@@ -1,8 +1,10 @@
 ---
 import { z } from 'zod';
 import Draft from '../../../components/Draft.astro';
+import Icon from '../../../components/Icon.astro';
 import Portrait from '../../../components/Portrait.astro';
 import ToolList from '../../../components/ToolList.astro';
+import ToolLogo from '../../../components/ToolLogo.astro';
 import { everyLanguage } from '../../../page/address.ts';
 import Page from '../../../page/Page.astro';
 import { readProfile } from '../../../profile/index.ts';
@@ -25,16 +27,22 @@ const about = readText('pages/about.yaml', language, ({ text, orGap }) =>
     languages: text,
   }),
 );
-const background = [
+const background: {
+  icon: string;
+  heading: string;
+  items: { name: string; detail: string; tool?: string }[];
+}[] = [
   {
+    icon: 'graduation-cap',
     heading: about.education,
     items: education.map(({ school, title, years }) => ({
       name: title,
       detail: `${school}, ${years}`,
     })),
   },
-  { heading: about.certifications, items: certifications },
+  { icon: 'award', heading: about.certifications, items: certifications },
   {
+    icon: 'languages',
     heading: about.languages,
     items: languages.map(({ level, name }) => ({ name, detail: level })),
   },
@@ -55,17 +63,22 @@ const background = [
     <div class="skills">
       <h2>{about.skills}</h2>
       <ul role="list">
-        {skills.map(({ name, tools }) => <li><h3>{name}</h3><ToolList {tools} label={name} /></li>)}
+        {skills.map(({ icon, name, tools }) => <li><h3><Icon name={icon} size={22} />{name}</h3><ToolList {tools} label={name} /></li>)}
       </ul>
     </div>
   </section>
   <div class="band sky">
     <div class="background">
-      {background.map(({ heading, items }) => (
+      {background.map(({ heading, icon, items }) => (
         <section>
-          <h2>{heading}</h2>
+          <h2><Icon name={icon} size={26} />{heading}</h2>
           <ul role="list">
-            {items.map(({ detail, name }) => <li><strong>{name}</strong><span>{detail}</span></li>)}
+            {items.map((item) => (
+              <li>
+                {item.tool && <ToolLogo tool={item.tool} large />}
+                <div><strong>{item.name}</strong><span>{item.detail}</span></div>
+              </li>
+            ))}
           </ul>
         </section>
       ))}
@@ -98,12 +111,29 @@ const background = [
     gap: var(--space-4);
   }
 
+  h3,
+  .background h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
   .background li {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
     padding-block: var(--space-3);
     border-top: 1px solid var(--line);
     line-height: 1.5;
+  }
+
+  .background li > div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  h3 :global(svg) {
+    color: var(--link);
   }
 
   strong {

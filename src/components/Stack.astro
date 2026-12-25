@@ -1,6 +1,8 @@
 ---
+import Icon from './Icon.astro';
+
 interface Props {
-  layers: { name: string; detail: string; href?: string }[];
+  layers: { name: string; detail: string; href?: string; icon?: string | undefined }[];
   label?: string;
   caption?: string | undefined;
   pyramid?: boolean;
@@ -14,12 +16,12 @@ const Container = label ? 'nav' : 'div';
 <Container class:list={['stack', { pyramid, planned }]} aria-label={label}>
   {caption && <p>{caption}</p>}
   <ul role="list">
-    {layers.map(({ name, detail, href }) => {
+    {layers.map(({ name, detail, href, icon }) => {
       const Layer = href ? 'a' : 'div';
       return (
         <li>
           <Layer class="layer" href={href}>
-            <span class="name">{name}</span>
+            <span class="name">{icon && <Icon name={icon} size={22} />}{name}</span>
             <span class="detail">{detail}</span>
           </Layer>
         </li>
@@ -95,6 +97,9 @@ const Container = label ? 'nav' : 'div';
   }
 
   .name {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
     font-size: var(--size-intro);
     font-weight: 600;
   }

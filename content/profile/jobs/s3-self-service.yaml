@@ -27,6 +27,7 @@ tools:
   - DynamoDB
   - Aurora Serverless
   - GitHub Actions
+icon: database
 layer:
   en: Decathlon, 2024
   fr: Decathlon, 2024

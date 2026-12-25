@@ -1,6 +1,7 @@
 ---
 import { z } from 'zod';
 import Button from '../../components/Button.astro';
+import Icon from '../../components/Icon.astro';
 import Stack from '../../components/Stack.astro';
 import { addressOf, cvAddress, everyLanguage } from '../../page/address.ts';
 import { readInterface } from '../../page/interface.ts';
@@ -22,7 +23,7 @@ const home = readText('pages/home.yaml', language, ({ text }) =>
     stackLabel: text,
     results: z.strictObject({
       heading: text,
-      items: z.array(z.strictObject({ title: text, text })),
+      items: z.array(z.strictObject({ icon: z.string(), title: text, text })),
     }),
     belief: z.strictObject({ heading: text, paragraphs: z.array(text), more: text }),
   }),
@@ -30,7 +31,9 @@ const home = readText('pages/home.yaml', language, ({ text }) =>
 const layers = [
   ...projects.map((project) => ({ ...project, href: addressOf('projects', language) })),
   ...jobs.map((job) => ({ ...job, href: addressOf({ job: job.slug }, language) })),
-].flatMap(({ title, layer, href }) => (layer ? [{ name: title, detail: layer, href }] : []));
+].flatMap(({ title, icon, layer, href }) =>
+  layer ? [{ name: title, detail: layer, href, icon }] : [],
+);
 ---
 
 <Page destination="home" {language} title={`${name}, ${title}`} description={home.description}>
@@ -51,7 +54,7 @@ const layers = [
     <div class="results">
       <h2>{home.results.heading}</h2>
       <ul role="list">
-        {home.results.items.map(({ title, text }) => <li><h3>{title}</h3><p>{text}</p></li>)}
+        {home.results.items.map(({ icon, title, text }) => <li><Icon name={icon} size={28} /><h3>{title}</h3><p>{text}</p></li>)}
       </ul>
     </div>
   </section>
@@ -60,7 +63,7 @@ const layers = [
       <h2>{home.belief.heading}</h2>
       <div>
         {home.belief.paragraphs.map((paragraph) => <p class="soft">{paragraph}</p>)}
-        <a class="tap" href={addressOf('about', language)}>{home.belief.more}</a>
+        <a class="tap" href={addressOf('about', language)}>{home.belief.more}<Icon name="arrow-right" /></a>
       </div>
     </div>
   </section>

@@ -165,6 +165,21 @@ test('the CV is a PDF in the language of the page', async ({ page, request }) =>
   }
 });
 
+test('employer logos have a name, tool logos are silent, and all of them load', async ({
+  page,
+}) => {
+  await page.goto('/work/');
+  const logos = page.getByRole('main').locator('img');
+  const states = await logos.evaluateAll((images) =>
+    (images as HTMLImageElement[]).map((image) => image.complete && image.naturalWidth > 0),
+  );
+  expect(states.length).toBeGreaterThan(0);
+  expect(states).not.toContain(false);
+  await expect(page.getByRole('img', { name: 'Decathlon' })).toHaveCount(1);
+  const terraform = page.getByRole('listitem').filter({ hasText: /^Terraform$/ });
+  await expect(terraform.first().locator('img')).toHaveAttribute('alt', '');
+});
+
 test('the development page is not in the built site', async ({ request }) => {
   for (const address of ['/dev/', '/fr/dev/']) {
     expect((await request.get(address)).status()).toBe(404);

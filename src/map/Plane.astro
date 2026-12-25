@@ -1,4 +1,6 @@
 ---
+import Icon from '../components/Icon.astro';
+import ToolLogo from '../components/ToolLogo.astro';
 import type { Plane } from './read.ts';
 
 interface Props extends Plane {
@@ -15,10 +17,10 @@ const { title, note, boxes, inPlace, group } = Astro.props;
     <p>{note}</p>
   </div>
   <div class:list={['boxes', { quartet: boxes.length === 4, pair: boxes.length === 2 }]}>
-    {boxes.map(({ name, detail, text, repository, planned }) => (
+    {boxes.map(({ icon, name, detail, text, repository, planned }) => (
       <details class:list={{ planned }} name={group}>
         <summary>
-          <strong>{name}</strong>
+          <strong>{icon ? <Icon name={icon} size={20} /> : <ToolLogo tool={name} />}{name}</strong>
           <span>{detail}</span>
           {planned && <span class="unseen">{planned}</span>}
         </summary>
@@ -26,7 +28,7 @@ const { title, note, boxes, inPlace, group } = Astro.props;
           <span class="status">{planned ?? inPlace}</span>
           <p>{text}</p>
           {repository && (
-            <a class="tap" href={`https://github.com/gsuquet/${repository}`}>gsuquet/{repository}</a>
+            <a class="tap" href={`https://github.com/gsuquet/${repository}`}><Icon name="github" />gsuquet/{repository}</a>
           )}
         </div>
       </details>
@@ -112,6 +114,9 @@ const { title, note, boxes, inPlace, group } = Astro.props;
   }
 
   summary strong {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
     font-weight: 600;
   }
 
