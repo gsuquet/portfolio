@@ -22,6 +22,7 @@ const describeJob = ({ icon, text, orGap }: Vocabulary) =>
     title: text,
     summary: text,
     tools: names,
+    code: z.url().optional(),
     icon: icon.optional(),
     layer: text.optional(),
     page: z

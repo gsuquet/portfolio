@@ -89,6 +89,8 @@ Get started with portfolio by installing the pinned tools.
 
     `icon` names a file in `src/components/icons/`, from [Lucide](https://lucide.dev/icons/).
 
+    `code` is the address of a repository. A job or a project that has one links to it.
+
 2. For a tailored CV, create a file outside any Git repository. Every field but `language` is optional:
 
     ```yaml

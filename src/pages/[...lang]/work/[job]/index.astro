@@ -125,7 +125,7 @@ const neighbours = [
 
   .lead {
     max-width: 56ch;
-    color: var(--link);
+    color: var(--text);
     font-size: var(--size-lead);
     line-height: 1.45;
   }
@@ -133,6 +133,11 @@ const neighbours = [
   dt {
     color: var(--heading);
     font-weight: 600;
+  }
+
+  dt,
+  dd {
+    overflow-wrap: anywhere;
   }
 
   dd {
@@ -237,11 +242,12 @@ const neighbours = [
   }
 
   nav strong {
+    overflow-wrap: anywhere;
     font-size: var(--size-intro);
     font-weight: 600;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 48rem) {
     nav {
       grid-template-columns: 1fr 1fr;
     }
@@ -255,7 +261,7 @@ const neighbours = [
     }
   }
 
-  @media (min-width: 1120px) {
+  @media (min-width: 70rem) {
     .story > div {
       grid-template-columns: 1.4fr 1fr;
     }

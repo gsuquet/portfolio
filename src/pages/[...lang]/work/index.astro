@@ -2,6 +2,7 @@
 import { z } from 'zod';
 import Button from '../../../components/Button.astro';
 import EmployerLogo from '../../../components/EmployerLogo.astro';
+import Icon from '../../../components/Icon.astro';
 import PageHead from '../../../components/PageHead.astro';
 import ToolList from '../../../components/ToolList.astro';
 import { addressOf, cvAddress, everyLanguage } from '../../../page/address.ts';
@@ -16,7 +17,7 @@ const { language } = Astro.props;
 const { jobs } = readProfile(language);
 const { downloadCv, tools: toolsLabel } = readInterface(language);
 const work = readText('pages/work.yaml', language, ({ text }) =>
-  z.strictObject({ title: text, introduction: text }),
+  z.strictObject({ title: text, introduction: text, code: text }),
 );
 ---
 
@@ -33,6 +34,7 @@ const work = readText('pages/work.yaml', language, ({ text }) =>
             <h2>{job.page ? <a href={addressOf({ job: job.slug }, language)}>{job.title}</a> : job.title}</h2>
             <p class="position">{job.position}</p>
             <p class="soft">{job.summary}</p>
+            {job.code && <a class="code tap" href={job.code}><Icon name="github" />{work.code}</a>}
             {job.tools.length > 0 && <ToolList tools={job.tools} label={toolsLabel} />}
           </div>
         </li>
@@ -74,7 +76,7 @@ const work = readText('pages/work.yaml', language, ({ text }) =>
   }
 
   h2 {
-    font-size: 22px;
+    font-size: 1.375rem;
     line-height: 1.35;
   }
 
@@ -85,11 +87,15 @@ const work = readText('pages/work.yaml', language, ({ text }) =>
     text-underline-offset: 6px;
   }
 
-  .position {
-    color: var(--link);
+  .code {
+    align-self: flex-start;
   }
 
-  @media (min-width: 768px) {
+  .position {
+    color: var(--text);
+  }
+
+  @media (min-width: 48rem) {
     li {
       grid-template-columns: 200px 1fr;
       padding-block: calc(var(--space-3) * 2);

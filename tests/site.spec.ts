@@ -42,6 +42,18 @@ for (const { address, language } of pages) {
       expect(problems).toEqual([]);
     });
 
+    test('grows with the text size of the browser, and still fits', async ({ page }) => {
+      await page.goto(address);
+      const sizes = await page.evaluate(() => {
+        const root = document.documentElement;
+        const size = () => Number.parseFloat(getComputedStyle(document.body).fontSize);
+        const before = size();
+        root.style.fontSize = '200%';
+        return { growth: size() / before, overflow: root.scrollWidth - root.clientWidth };
+      });
+      expect(sizes).toEqual({ growth: 2, overflow: 0 });
+    });
+
     for (const colorScheme of ['light', 'dark'] as const) {
       test(`is accessible in ${colorScheme} mode`, async ({ page }) => {
         await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
@@ -186,6 +198,53 @@ test('the development page is not in the built site', async ({ request }) => {
   }
 });
 
+for (const address of ['/projects/platform/', '/how-this-site-is-built/']) {
+  test(`no box of ${address} moves when it opens`, async ({ page }) => {
+    await page.goto(address);
+    const boxes = await page.locator('summary').all();
+    expect(boxes.length).toBeGreaterThan(0);
+    for (const box of boxes) {
+      await box.scrollIntoViewIfNeeded();
+      const before = await box.evaluate((element) => element.getBoundingClientRect().toJSON());
+      await box.click();
+      await expect(box.locator('..')).toHaveAttribute('open');
+      expect(await box.evaluate((element) => element.getBoundingClientRect().toJSON())).toEqual(
+        before,
+      );
+    }
+  });
+}
+
+test('the keyboard follows the order on the screen in the header', async ({ page }) => {
+  await page.goto('/');
+  await expect(themeButton(page)).toBeVisible();
+  const places = await page.locator('header :is(a, button)').evaluateAll((controls) =>
+    controls.map((control) => {
+      const { bottom, left, top } = control.getBoundingClientRect();
+      return { left, middle: (bottom + top) / 2 };
+    }),
+  );
+  const read = places.toSorted((a, b) =>
+    Math.abs(a.middle - b.middle) > 20 ? a.middle - b.middle : a.left - b.left,
+  );
+  expect(places).toEqual(read);
+});
+
+test('the browser bar takes the colour of the chosen theme', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  const bars = () =>
+    page
+      .locator('meta[name="theme-color"]')
+      .evaluateAll((metas) => metas.map((meta) => meta.getAttribute('content')));
+  const [, dark] = await bars();
+  await themeButton(page).click();
+  expect(await bars()).toEqual([dark, dark]);
+  await page.goto('/about/');
+  await expect(themeButton(page)).toBeVisible();
+  expect(await bars()).toEqual([dark, dark]);
+});
+
 test('unknown addresses show the not found page in the right language', async ({ page }) => {
   for (const [address, heading] of [
     ['/nowhere/', 'Page not found'],
@@ -257,15 +316,14 @@ for (const { address } of pages) {
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('the map opens one box at a time from the keyboard', async ({ page }) => {
+  test('a map box opens from the keyboard, and closes again', async ({ page }) => {
     await page.goto('/projects/platform/');
-    const box = (name: string) => page.locator('details').filter({ hasText: name });
-    await box('Kargo').locator('summary').focus();
+    const box = page.locator('details').filter({ hasText: 'Kargo' });
+    await box.locator('summary').focus();
     await page.keyboard.press('Enter');
-    await expect(box('Kargo').getByText('Will promote components')).toBeVisible();
-    await box('GKE').locator('summary').click();
-    await expect(box('GKE').getByText('A cluster on Google Cloud')).toBeVisible();
-    await expect(box('Kargo').getByText('Will promote components')).toBeHidden();
+    await expect(box.getByText('Will promote components')).toBeVisible();
+    await page.keyboard.press('Enter');
+    await expect(box.getByText('Will promote components')).toBeHidden();
   });
 
   test('the theme button stays out of the way', async ({ page }) => {

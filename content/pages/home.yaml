@@ -20,8 +20,8 @@ allWork:
   en: See all work
   fr: Voir tout le parcours
 stackLabel:
-  en: Main work, newest on top
-  fr: Réalisations principales, de la plus récente à la plus ancienne
+  en: Main work, newest first, then my homelab
+  fr: Mes réalisations, de la plus récente à la plus ancienne, puis mon homelab
 results:
   heading:
     en: What changed for the teams

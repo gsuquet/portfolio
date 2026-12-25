@@ -23,7 +23,7 @@ const side = planes.filter(({ aside }) => aside);
   <div class:list={['planes', { split: side.length > 0 }]}>
     {[main, side].filter((column) => column.length > 0).map((column) => (
       <div class="column">
-        {column.map((plane) => <Plane {...plane} inPlace={labels.inPlace} group={map} />)}
+        {column.map((plane) => <Plane {...plane} inPlace={labels.inPlace} />)}
       </div>
     ))}
   </div>
@@ -94,7 +94,7 @@ const side = planes.filter(({ aside }) => aside);
     --on-tone: #ffffff;
   }
 
-  @media (min-width: 1120px) {
+  @media (min-width: 70rem) {
     .split {
       grid-template-columns: 2.6fr 1fr;
     }

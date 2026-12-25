@@ -29,8 +29,11 @@ const home = readText('pages/home.yaml', language, ({ icon, text }) =>
   }),
 );
 const layers = [
-  ...projects.map((project) => ({ ...project, href: addressOf('projects', language) })),
   ...jobs.map((job) => ({ ...job, href: addressOf({ job: job.slug }, language) })),
+  ...projects.map((project) => ({
+    ...project,
+    href: `${addressOf('projects', language)}#${project.slug}`,
+  })),
 ].flatMap(({ title, icon, layer, href }) =>
   layer ? [{ name: title, detail: layer, href, icon }] : [],
 );
@@ -47,7 +50,7 @@ const layers = [
           <Button href={addressOf('work', language)} icon="arrow" outlined>{home.allWork}</Button>
         </div>
       </div>
-      <Stack {layers} label={home.stackLabel} pyramid />
+      <Stack {layers} caption={home.stackLabel} pyramid />
     </div>
   </section>
   <section class="band sky">
@@ -133,7 +136,7 @@ const layers = [
   }
 
   .belief h2 {
-    font-size: clamp(28px, 3.4vw, 42px);
+    font-size: clamp(1.75rem, 3.4vw, 2.625rem);
     line-height: 1.2;
     letter-spacing: -0.02em;
   }
@@ -145,14 +148,14 @@ const layers = [
     gap: var(--space-3);
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 48rem) {
     .results ul {
       grid-template-columns: repeat(3, 1fr);
       gap: var(--space-4);
     }
   }
 
-  @media (min-width: 1000px) {
+  @media (min-width: 62.5rem) {
     .hero > div {
       grid-template-columns: 1fr 1.1fr;
     }

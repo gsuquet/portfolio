@@ -14,8 +14,8 @@ navigation:
     en: About
     fr: À propos
   cv:
-    en: CV
-    fr: CV
+    en: CV (PDF)
+    fr: CV (PDF)
 skip:
   en: Skip to content
   fr: Aller au contenu
@@ -34,8 +34,8 @@ footer:
     en: How this site is built
     fr: Comment ce site est construit
 downloadCv:
-  en: Download CV
-  fr: Télécharger le CV
+  en: Download CV (PDF)
+  fr: Télécharger le CV (PDF)
 draft:
   en: To write
   fr: À écrire

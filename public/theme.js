@@ -21,6 +21,12 @@ const choice = readChoice();
 if (choice === 'light' || choice === 'dark') root.dataset.theme = choice;
 
 document.addEventListener('DOMContentLoaded', () => {
+  const bars = [...document.querySelectorAll('meta[name="theme-color"]')];
+  const [light, dark] = bars.map(({ content }) => content);
+  const paintBars = () => {
+    if (!root.dataset.theme) return;
+    for (const bar of bars) bar.content = root.dataset.theme === 'dark' ? dark : light;
+  };
   const button = document.querySelector('[data-theme-button]');
   const describe = () => {
     const label = button.dataset[currentTheme() === 'dark' ? 'toLight' : 'toDark'];
@@ -30,9 +36,11 @@ document.addEventListener('DOMContentLoaded', () => {
   button.addEventListener('click', () => {
     root.dataset.theme = currentTheme() === 'dark' ? 'light' : 'dark';
     saveChoice(root.dataset.theme);
+    paintBars();
     describe();
   });
   systemTheme.addEventListener('change', describe);
+  paintBars();
   describe();
   button.hidden = false;
 });

@@ -3,18 +3,18 @@ import Icon from './Icon.astro';
 
 interface Props {
   layers: { name: string; detail: string; href?: string; icon?: string | undefined }[];
-  label?: string;
   caption?: string | undefined;
   pyramid?: boolean;
   planned?: boolean;
 }
 
-const { layers, label, caption, pyramid = false, planned = false } = Astro.props;
-const Container = label ? 'nav' : 'div';
+const { layers, caption, pyramid = false, planned = false } = Astro.props;
+const linked = layers.some(({ href }) => href);
+const Container = linked ? 'nav' : 'div';
 ---
 
-<Container class:list={['stack', { pyramid, planned }]} aria-label={label}>
-  {caption && <p>{caption}</p>}
+<Container class:list={['stack', { pyramid, planned }]} aria-label={linked ? caption : undefined}>
+  {caption && <p aria-hidden={linked ? 'true' : undefined}>{caption}</p>}
   <ul role="list">
     {layers.map(({ name, detail, href, icon }) => {
       const Layer = href ? 'a' : 'div';
@@ -22,7 +22,7 @@ const Container = label ? 'nav' : 'div';
         <li>
           <Layer class="layer" href={href}>
             <span class="name">{icon && <Icon name={icon} size={22} />}{name}</span>
-            <span class="detail">{detail}</span>
+            <span class="detail">{detail}{href && <Icon name="arrow-right" />}</span>
           </Layer>
         </li>
       );
@@ -33,7 +33,7 @@ const Container = label ? 'nav' : 'div';
 <style>
   p {
     margin-bottom: var(--space-2);
-    color: var(--link);
+    color: var(--soft);
     font-size: var(--size-small);
     font-weight: 600;
   }
@@ -106,6 +106,9 @@ const Container = label ? 'nav' : 'div';
   }
 
   .detail {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
     font-size: var(--size-small);
   }
 
@@ -114,23 +117,45 @@ const Container = label ? 'nav' : 'div';
   }
 
   .pyramid .name {
-    font-size: 22px;
+    font-size: 1.375rem;
+  }
+
+  .pyramid > p {
+    text-align: center;
   }
 
   .pyramid li:nth-child(1) {
-    width: 68%;
-  }
-
-  .pyramid li:nth-child(2) {
-    width: 76%;
-  }
-
-  .pyramid li:nth-child(3) {
     width: 84%;
   }
 
-  .pyramid li:nth-child(4) {
+  .pyramid li:nth-child(2) {
+    width: 88%;
+  }
+
+  .pyramid li:nth-child(3) {
     width: 92%;
+  }
+
+  .pyramid li:nth-child(4) {
+    width: 96%;
+  }
+
+  @media (min-width: 30rem) {
+    .pyramid li:nth-child(1) {
+      width: 74%;
+    }
+
+    .pyramid li:nth-child(2) {
+      width: 80%;
+    }
+
+    .pyramid li:nth-child(3) {
+      width: 88%;
+    }
+
+    .pyramid li:nth-child(4) {
+      width: 94%;
+    }
   }
 
   .planned .layer {

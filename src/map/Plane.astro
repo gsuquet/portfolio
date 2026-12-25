@@ -5,10 +5,9 @@ import type { Plane } from './read.ts';
 
 interface Props extends Plane {
   inPlace: string;
-  group: string;
 }
 
-const { title, note, boxes, inPlace, group } = Astro.props;
+const { title, note, boxes, inPlace } = Astro.props;
 ---
 
 <section>
@@ -18,13 +17,15 @@ const { title, note, boxes, inPlace, group } = Astro.props;
   </div>
   <div class:list={['boxes', { quartet: boxes.length === 4, pair: boxes.length === 2 }]}>
     {boxes.map(({ icon, name, detail, text, repository, planned }) => (
-      <details class:list={{ planned }} name={group}>
+      <details class:list={{ planned }}>
         <summary>
           <strong>{icon ? <Icon name={icon} size={20} /> : <ToolLogo tool={name} />}{name}</strong>
           <span>{detail}</span>
           {planned && <span class="unseen">{planned}</span>}
+          <Icon name="chevron-down" />
         </summary>
         <div class="more">
+          <strong>{name}</strong>
           <span class="status">{planned ?? inPlace}</span>
           <p>{text}</p>
           {repository && (
@@ -63,40 +64,61 @@ const { title, note, boxes, inPlace, group } = Astro.props;
 
   .boxes {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-auto-flow: dense;
     gap: var(--space-2);
   }
 
-  details {
+  summary {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 72px;
+    padding: var(--space-2) calc(var(--space-4) + var(--space-2)) var(--space-2) var(--space-3);
     border: 2px solid var(--on-tone);
     border-radius: var(--radius-box);
     background: var(--ink);
     color: #ffffff;
+    cursor: pointer;
+    line-height: 1.35;
+    list-style: none;
   }
 
-  .planned {
+  summary > :global(svg) {
+    position: absolute;
+    top: calc(50% - 9px);
+    right: var(--space-2);
+  }
+
+  .planned > summary {
     border-style: dashed;
     background: transparent;
     color: var(--on-tone);
   }
 
-  details[open] {
-    grid-column: 1 / -1;
+  [open] > summary {
     border-color: var(--ink);
     background: #ffffff;
     color: var(--ink);
   }
 
-  summary {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 72px;
-    padding: var(--space-2) var(--space-3);
-    border-radius: inherit;
-    cursor: pointer;
-    line-height: 1.35;
-    list-style: none;
+  [open] > summary > :global(svg) {
+    transform: rotate(180deg);
+  }
+
+  @supports selector(::details-content) {
+    details {
+      display: contents;
+    }
+
+    details::details-content {
+      grid-column: 1 / -1;
+    }
+
+    details:not([open])::details-content {
+      position: absolute;
+    }
   }
 
   summary::-webkit-details-marker {
@@ -108,12 +130,8 @@ const { title, note, boxes, inPlace, group } = Astro.props;
     outline-offset: 2px;
   }
 
-  details[open] > summary:focus-visible {
-    outline-color: var(--ink);
-    outline-offset: -5px;
-  }
-
   summary strong {
+    overflow-wrap: anywhere;
     display: flex;
     align-items: center;
     gap: var(--space-2);
@@ -131,8 +149,20 @@ const { title, note, boxes, inPlace, group } = Astro.props;
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-1);
+    padding: var(--space-3);
+    border-radius: var(--radius-box);
+    background: #ffffff;
+    color: var(--ink);
+  }
+
+  .more strong {
+    font-size: var(--size-intro);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .more p {
     max-width: 66ch;
-    padding: 0 var(--space-3) var(--space-3);
   }
 
   .status {
@@ -148,21 +178,21 @@ const { title, note, boxes, inPlace, group } = Astro.props;
     outline-color: var(--ink);
   }
 
-  @container (min-width: 440px) {
+  @container (min-width: 27.5rem) {
     .boxes {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  @container (min-width: 640px) {
+  @container (min-width: 40rem) {
     .boxes:not(.quartet, .pair) {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
-  @container (min-width: 720px) {
+  @container (min-width: 45rem) {
     .boxes.quartet {
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 </style>
