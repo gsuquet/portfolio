@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { parse } from 'yaml';
 import { z } from 'zod';
@@ -31,6 +31,12 @@ export const typeset: Record<Language, (text: string) => string> = {
 
 const written = z.string().trim().min(1);
 
+const icon = z
+  .string()
+  .refine((name) => existsSync(resolve('src/components/icons', `${name}.svg`)), {
+    error: ({ input }) => `Expected the file src/components/icons/${input}.svg`,
+  });
+
 const createVocabulary = (language: Language) => {
   const text = z
     .strictObject({ en: written, fr: written })
@@ -45,7 +51,7 @@ const createVocabulary = (language: Language) => {
       }
       return z.NEVER;
     });
-  return { text, orGap };
+  return { text, orGap, icon };
 };
 
 export type Vocabulary = ReturnType<typeof createVocabulary>;

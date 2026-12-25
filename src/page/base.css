@@ -73,6 +73,10 @@ p {
   text-wrap: pretty;
 }
 
+svg {
+  flex: none;
+}
+
 ul[role="list"],
 ol[role="list"] {
   padding: 0;

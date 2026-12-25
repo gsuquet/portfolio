@@ -14,7 +14,7 @@ export const getStaticPaths = everyLanguage;
 const { language } = Astro.props;
 const { jobs, projects, name, title } = readProfile(language);
 const { downloadCv } = readInterface(language);
-const home = readText('pages/home.yaml', language, ({ text }) =>
+const home = readText('pages/home.yaml', language, ({ icon, text }) =>
   z.strictObject({
     description: text,
     heading: text,
@@ -23,7 +23,7 @@ const home = readText('pages/home.yaml', language, ({ text }) =>
     stackLabel: text,
     results: z.strictObject({
       heading: text,
-      items: z.array(z.strictObject({ icon: z.string(), title: text, text })),
+      items: z.array(z.strictObject({ icon, title: text, text })),
     }),
     belief: z.strictObject({ heading: text, paragraphs: z.array(text), more: text }),
   }),

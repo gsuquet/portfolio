@@ -83,6 +83,11 @@ test('names the job whose logo is missing', () => {
   expect(() => s3('en')).toThrow(/s3-self-service\.yaml\n {2}logo: .*missing\.svg/);
 });
 
+test('names the job whose icon is missing', () => {
+  edit('profile/jobs/s3-self-service.yaml', 'icon: database', 'icon: missing');
+  expect(() => s3('en')).toThrow(/s3-self-service\.yaml\n {2}icon: .*missing\.svg/);
+});
+
 test('names the highlight with a star that has no pair', () => {
   edit('profile/jobs/terraform-tool.yaml', 'the CI pipeline', 'the *CI pipeline');
   expect(() => readProfile('en', folder)).toThrow(/terraform-tool\.yaml\n {2}cv\.2\.text/);

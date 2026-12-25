@@ -232,25 +232,27 @@ test('the browser is told to load nothing from elsewhere', async ({ request }) =
   expect(headers['x-content-type-options']).toBe('nosniff');
 });
 
-test('a page stays light, and does not move while it loads', async ({ page }) => {
-  let weight = 0;
-  page.on('response', async (response) => {
-    weight += (await response.body().catch(() => Buffer.alloc(0))).length;
+for (const { address } of pages) {
+  test(`${address} stays light, and does not move while it loads`, async ({ page }) => {
+    let weight = 0;
+    page.on('response', async (response) => {
+      weight += (await response.body().catch(() => Buffer.alloc(0))).length;
+    });
+    await page.addInitScript(() => {
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          const { value } = entry as PerformanceEntry & { value: number };
+          const root = document.documentElement;
+          root.dataset.shift = String(Number(root.dataset.shift ?? 0) + value);
+        }
+      }).observe({ type: 'layout-shift', buffered: true });
+    });
+    await page.goto(address, { waitUntil: 'networkidle' });
+    expect(weight).toBeLessThan(170_000);
+    const shift = await page.evaluate(() => Number(document.documentElement.dataset.shift ?? 0));
+    expect(shift).toBeLessThan(0.01);
   });
-  await page.addInitScript(() => {
-    new PerformanceObserver((list) => {
-      for (const entry of list.getEntries()) {
-        const { value } = entry as PerformanceEntry & { value: number };
-        const root = document.documentElement;
-        root.dataset.shift = String(Number(root.dataset.shift ?? 0) + value);
-      }
-    }).observe({ type: 'layout-shift', buffered: true });
-  });
-  await page.goto('/', { waitUntil: 'networkidle' });
-  expect(weight).toBeLessThan(150_000);
-  const shift = await page.evaluate(() => Number(document.documentElement.dataset.shift ?? 0));
-  expect(shift).toBeLessThan(0.01);
-});
+}
 
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });

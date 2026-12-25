@@ -1,21 +1,17 @@
 ---
-import type { SvgComponent } from 'astro/types';
-
 interface Props {
   name: string;
   size?: number;
 }
 
 const { name, size = 18 } = Astro.props;
-const icons = import.meta.glob<SvgComponent>('./icons/*.svg', { eager: true, import: 'default' });
-const Svg = icons[`./icons/${name}.svg`];
-if (!Svg) throw new Error(`src/components/icons/${name}.svg is missing`);
+const icons = import.meta.glob<string>('./icons/*.svg', {
+  eager: true,
+  import: 'default',
+  query: '?raw',
+});
+const icon = icons[`./icons/${name}.svg`];
+if (!icon) throw new Error(`src/components/icons/${name}.svg is missing`);
 ---
 
-<Svg aria-hidden="true" width={size} height={size} />
-
-<style>
-  svg {
-    flex: none;
-  }
-</style>
+<Fragment set:html={icon.replace('<svg', `<svg aria-hidden="true" width="${size}" height="${size}"`)} />

@@ -4,7 +4,7 @@ import { type Language, readText } from '../text/index.ts';
 export type MapName = 'platform' | 'site';
 
 export const readMap = (map: MapName, language: Language) => ({
-  ...readText(`maps/${map}.yaml`, language, ({ text }) =>
+  ...readText(`maps/${map}.yaml`, language, ({ icon, text }) =>
     z.strictObject({
       planes: z
         .array(
@@ -15,7 +15,7 @@ export const readMap = (map: MapName, language: Language) => ({
             boxes: z
               .array(
                 z.strictObject({
-                  icon: z.string().min(1).optional(),
+                  icon: icon.optional(),
                   name: text,
                   detail: text,
                   text,

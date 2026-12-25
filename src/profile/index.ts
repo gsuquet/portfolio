@@ -12,7 +12,7 @@ const names = z.array(z.string().min(1));
 
 const hasPairedStars = (value: string) => value.split('*').length % 2 === 1;
 
-const describeJob = ({ text, orGap }: Vocabulary) =>
+const describeJob = ({ icon, text, orGap }: Vocabulary) =>
   z.strictObject({
     start: month,
     end: month.optional(),
@@ -22,7 +22,7 @@ const describeJob = ({ text, orGap }: Vocabulary) =>
     title: text,
     summary: text,
     tools: names,
-    icon: identifier.optional(),
+    icon: icon.optional(),
     layer: text.optional(),
     page: z
       .strictObject({
@@ -54,7 +54,7 @@ const describeJob = ({ text, orGap }: Vocabulary) =>
     linkedin: orGap(text),
   });
 
-const describeProjects = ({ text, orGap }: Vocabulary) =>
+const describeProjects = ({ icon, text, orGap }: Vocabulary) =>
   z.strictObject({
     projects: z.array(
       z.strictObject({
@@ -63,17 +63,17 @@ const describeProjects = ({ text, orGap }: Vocabulary) =>
         description: text,
         status: orGap(text).optional(),
         planned: z.boolean(),
-        parts: z.array(z.strictObject({ icon: identifier, name: text, detail: text })).min(1),
+        parts: z.array(z.strictObject({ icon, name: text, detail: text })).min(1),
         code: z.url().optional(),
         map: z.literal('platform').optional(),
-        icon: identifier.optional(),
+        icon: icon.optional(),
         layer: text.optional(),
         cv: text.optional(),
       }),
     ),
   });
 
-const describePerson = ({ text }: Vocabulary) =>
+const describePerson = ({ icon, text }: Vocabulary) =>
   z.strictObject({
     name: z.string().min(1),
     title: text,
@@ -82,7 +82,7 @@ const describePerson = ({ text }: Vocabulary) =>
     summary: text,
     skills: z.array(
       z.strictObject({
-        icon: identifier,
+        icon,
         name: text,
         tools: names,
         cvOnlyTools: names.optional(),
