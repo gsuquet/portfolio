@@ -72,12 +72,14 @@ page:
         detail:
           en: Azure
           fr: Azure
+logo: norauto
+cvLines: 2
 cv:
   - id: norauto-platform-run
     tags: [platform]
     text:
-      en: Run the platform that 100+ developers use every day, in a small team.
-      fr: Gestion, dans une petite équipe, de la plateforme que plus de 100 développeurs utilisent chaque jour.
+      en: Run the platform that *100+ developers* use every day, in a small team.
+      fr: Gestion, dans une petite équipe, de la plateforme que *plus de 100 développeurs* utilisent chaque jour.
   - id: norauto-platform-rebuild
     tags: [platform, kubernetes, azure, gitops]
     text:

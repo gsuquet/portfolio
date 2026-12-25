@@ -19,6 +19,7 @@ summary:
     quelques minutes.
 tools:
   - AWS
+  - S3
   - Step Functions
   - EventBridge
   - Lambda
@@ -85,16 +86,18 @@ page:
         detail:
           en: GitHub Actions
           fr: GitHub Actions
+logo: decathlon
+cvLines: 2
 cv:
   - id: s3-access-platform
     tags: [aws, serverless, self-service]
     text:
       en: >-
-        Built the foundation of a serverless platform that grants data teams access to AWS S3. Requests went from days
-        to minutes, with no manual step.
+        Built the foundation of a serverless platform that grants data teams access to AWS S3. Requests went from
+        *days to minutes*, with no manual step.
       fr: >-
         Construction du socle d’une plateforme serverless qui donne aux équipes data l’accès à AWS S3. Les demandes sont
-        passées de quelques jours à quelques minutes, sans action manuelle.
+        passées de *quelques jours à quelques minutes*, sans action manuelle.
   - id: s3-access-workflow
     tags: [aws, serverless, python]
     text:

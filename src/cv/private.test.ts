@@ -9,6 +9,9 @@ const phoneNumber =
 const holdsPhoneNumber = (text: string) =>
   [...text.matchAll(phoneNumber)].some(([number]) => !/6(0{8})$/.test(number.replace(/\D/g, '')));
 
+const withoutDrawing = (text: string) =>
+  text.replace(/\s(?:d|points|transform|viewBox)="[^"]*"/g, '');
+
 const isTailoring = (text: string) => /^language:/m.test(text);
 
 const committed = spawnSync('git', ['ls-files', '-z'], { encoding: 'utf8' })
@@ -34,7 +37,10 @@ describe('the public repository', () => {
 
   test('holds no phone number, no tailoring and no PDF', () => {
     expect(committed).toContain('content/profile/person.yaml');
-    const text = (file: string) => readFileSync(file, 'utf8');
+    const text = (file: string) => {
+      const read = readFileSync(file, 'utf8');
+      return extname(file) === '.svg' ? withoutDrawing(read) : read;
+    };
     expect(committed.filter((file) => holdsPhoneNumber(text(file)))).toEqual([]);
     expect(
       committed.filter((file) => /ya?ml/.test(extname(file)) && isTailoring(text(file))),

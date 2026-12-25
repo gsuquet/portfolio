@@ -35,6 +35,8 @@ const describeJob = ({ text, orGap }: Vocabulary) =>
         }),
       })
       .optional(),
+    logo: identifier.optional(),
+    cvLines: z.int().min(0),
     cv: z
       .array(z.strictObject({ id: identifier, tags: z.array(identifier), text: orGap(text) }))
       .min(1),
@@ -74,7 +76,7 @@ const describePerson = ({ text }: Vocabulary) =>
   });
 
 const describePlace = ({ client, employer }: { client?: string | undefined; employer: string }) =>
-  client ? `${client}, via ${employer}` : employer;
+  client ? { company: client, via: `via ${employer}` } : { company: employer, via: undefined };
 
 const at = { en: 'at', fr: 'chez' } as const;
 
@@ -95,10 +97,13 @@ const readJobs = (language: Language, folder: string) => {
           `profile/jobs/${file}\n  layer: Expected a page, because the layer links to it`,
         );
       }
-      const place = describePlace(job);
+      const { company, via } = describePlace(job);
+      const place = [company, via].filter(Boolean).join(', ');
       return {
         ...job,
         slug,
+        company,
+        via,
         place,
         position: `${job.role} ${at[language]} ${place}`,
         period: formatPeriod(job, language),

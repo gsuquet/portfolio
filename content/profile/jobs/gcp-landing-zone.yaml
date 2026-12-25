@@ -78,16 +78,18 @@ page:
         detail:
           en: Terraform, CFT
           fr: Terraform, CFT
+logo: ippon
+cvLines: 2
 cv:
   - id: landing-zone-delivery
     tags: [gcp, terraform, self-service]
     text:
       en: >-
         Designed and delivered a GCP landing zone with Terraform and Cloud Foundation Toolkit. New projects now start
-        from a single form entry.
+        from a *single form entry*.
       fr: >-
         Conception et livraison d’une landing zone GCP avec Terraform et Cloud Foundation Toolkit. Un nouveau projet
-        démarre avec un seul formulaire.
+        démarre avec *un seul formulaire*.
   - id: landing-zone-security
     tags: [gcp, security]
     text:

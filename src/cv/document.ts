@@ -2,8 +2,10 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { z } from 'zod';
 import type { Profile } from '../profile/index.ts';
-import { type Language, readText } from '../text/index.ts';
+import { type Language, readText, typeset } from '../text/index.ts';
 import { html, trusted } from './html.ts';
+import { contactIcon, employerLogo, toolIcon } from './images.ts';
+import { createMarker } from './marks.ts';
 import { selectHighlights, type Tailoring } from './tailoring.ts';
 
 const { resolve } = createRequire(import.meta.url);
@@ -28,9 +30,11 @@ export const writeDocument = (
   language: Language,
   tailoring: Omit<Tailoring, 'language'>,
 ) => {
-  const headings = readText('pages/cv.yaml', language, ({ text }) =>
+  const words = readText('pages/cv.yaml', language, ({ text }) =>
     z.strictObject({
       experience: text,
+      results: text,
+      tools: text,
       projects: text,
       skills: text,
       education: text,
@@ -38,43 +42,73 @@ export const writeDocument = (
       languages: text,
     }),
   );
-  const { contact } = profile;
+  const { certifications, contact, education, jobs, languages, name, projects, skills } = profile;
   const title = tailoring.title ?? profile.title;
-  const row = (name: string, detail: string) => html`<div><dt>${name}</dt><dd>${detail}</dd></div>`;
+  const skillTools = skills.flatMap(({ cvOnlyTools = [], tools }) => [...tools, ...cvOnlyTools]);
+  const mark = createMarker([...skillTools, ...jobs.flatMap(({ tools }) => tools)]);
+  const introduce = (label: string) =>
+    typeset[language](language === 'fr' ? `${label} :` : `${label}:`);
 
   return html`<!doctype html>
 <html lang="${language}">
-<head><meta charset="utf-8"><title>${profile.name}, ${title}</title><style>${trusted(readStyles())}</style></head>
+<head><meta charset="utf-8"><title>${name}, ${title}</title><style>${trusted(readStyles())}</style></head>
 <body>
 <header>
-<div><h1>${profile.name}</h1><p>${title}</p></div>
+<div class="identity">
+<div><h1>${name}</h1><p class="title">${title}</p></div>
 <address>
-${tailoring.phone && html`<span>${tailoring.phone}</span>`}
-<a href="mailto:${contact.email}">${contact.email}</a>
-<a href="${contact.linkedin}">${withoutProtocol(contact.linkedin)}</a>
-<a href="${contact.github}">${withoutProtocol(contact.github)}</a>
-<span>${profile.country}</span>
+${tailoring.phone && html`<span>${contactIcon('phone')}${tailoring.phone}</span>`}
+<span>${contactIcon('email')}<a href="mailto:${contact.email}">${contact.email}</a></span>
+<span>${contactIcon('linkedin')}<a href="${contact.linkedin}">${withoutProtocol(contact.linkedin)}</a></span>
+<span>${contactIcon('github')}<a href="${contact.github}">${withoutProtocol(contact.github)}</a></span>
+<span>${contactIcon('country')}${profile.country}</span>
 </address>
-</header>
+</div>
 <p class="summary">${tailoring.summary ?? profile.summary}</p>
-<section><h2>${headings.experience}</h2>
+</header>
+<main>
+<section class="experience">
+<div class="heading"><h2>${words.experience}</h2><p class="key"><mark>${words.results}</mark> <strong class="tool">${words.tools}</strong></p></div>
 ${selectHighlights(profile, tailoring).map(
-  ({ highlights, period, place, role }) => html`<article>
-<div class="line"><h3>${role}</h3><span>${period.short}</span></div>
-<p class="place">${place}</p>
-<ul>${highlights.map((highlight) => html`<li>${highlight}</li>`)}</ul>
+  ({
+    company,
+    end,
+    highlights,
+    logo,
+    period,
+    role,
+    tools,
+    via,
+  }) => html`<article class="${end ? 'past' : 'current'}">
+<div class="company">${logo ? employerLogo(logo, '') : company.split(',')[0]}</div>
+<div class="job">
+<div class="line"><h3>${role}, <span class="employer">${company}</span>${via && html`<span class="via">, ${via}</span>`}</h3><span class="tools">${tools.map((tool) => toolIcon(tool, tool))}</span><span class="period">${period.short}</span></div>
+${highlights.length > 0 ? html`<ul>${highlights.map((highlight) => html`<li>${mark(highlight)}</li>`)}</ul>` : undefined}
+</div>
 </article>`,
 )}</section>
-<section><h2>${headings.projects}</h2>
-${profile.projects.map(({ cv, title }) => cv && html`<p><strong>${title}.</strong> ${cv}</p>`)}</section>
-<section><h2>${headings.skills}</h2><dl>
-${profile.skills.map(({ cvOnlyTools = [], name, tools }) => row(name, [...tools, ...cvOnlyTools].join(', ')))}</dl></section>
-<section><h2>${headings.education}</h2><dl>
-${profile.education.filter(({ cv }) => cv).map(({ school, title, years }) => row(years, `${title}, ${school}`))}</dl></section>
-<section><h2>${headings.certifications}</h2>
-${profile.certifications.map(({ detail, name }) => html`<p>${name}, ${detail}</p>`)}</section>
-<section><h2>${headings.languages}</h2><dl>
-${profile.languages.map(({ level, name }) => row(name, level))}</dl></section>
+<section class="skills">
+<div class="heading"><h2>${words.skills}</h2></div>
+<div class="cards">${skills.map(
+    ({ cvOnlyTools = [], name, tools }) => html`<div><h3>${name}</h3>
+<ul>${[...tools, ...cvOnlyTools].map((tool) => html`<li>${toolIcon(tool)}${tool}</li>`)}</ul></div>`,
+  )}</div>
+</section>
+${projects.map(
+  ({ cv, title }) =>
+    cv &&
+    html`<section class="project"><h2>${introduce(words.projects)} ${title}</h2>
+<p>${mark(cv)}</p></section>`,
+)}
+<div class="background">
+<section><h2>${words.education}</h2>
+${education.filter(({ cv }) => cv).map(({ school, title, years }) => html`<p><strong>${title}</strong><br>${school}, ${years}</p>`)}</section>
+<section><h2>${words.certifications}</h2>
+${certifications.map(({ detail, name }) => html`<div class="certification">${toolIcon(skillTools.find((tool) => name.includes(tool)) ?? '')}<p><strong>${name}</strong><br>${detail}</p></div>`)}</section>
+<section><h2>${words.languages}</h2>
+${languages.map(({ level, name }) => html`<p><strong>${introduce(name)}</strong> ${level}</p>`)}</section>
+</div>
+</main>
 </body>
 </html>`.source;
 };

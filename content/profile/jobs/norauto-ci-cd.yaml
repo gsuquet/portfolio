@@ -87,28 +87,30 @@ page:
         detail:
           en: Shared templates
           fr: Modèles partagés
+logo: norauto
+cvLines: 3
 cv:
   - id: ci-cd-scope
     tags: [ci-cd]
     text:
-      en: Modernised the delivery platform for 3 product squads and 50+ repositories.
-      fr: Modernisation de la plateforme de livraison de 3 squads produit et de plus de 50 dépôts.
+      en: Modernised the delivery platform for *3 product squads* and *50+ repositories*.
+      fr: Modernisation de la plateforme de livraison de *3 squads produit* et de *plus de 50 dépôts*.
   - id: ci-cd-templates
     tags: [ci-cd]
     text:
       en: Introduced shared pipeline templates and fixed caching, which cut build times and CI compute.
       fr: >-
         Modèles de pipeline partagés et correction du cache, ce qui a réduit les temps de build et les ressources de CI.
-  - id: ci-cd-renovate
-    tags: [ci-cd, security]
-    text:
-      en: Rolled out Renovate, so dependency updates are automatic.
-      fr: Déploiement de Renovate, pour des mises à jour de dépendances automatiques.
   - id: ci-cd-environments
     tags: [ci-cd, self-service]
     text:
       en: Replaced a shared development environment with on-demand ones per feature.
       fr: Remplacement d’un environnement de développement partagé par des environnements à la demande.
+  - id: ci-cd-renovate
+    tags: [ci-cd, security]
+    text:
+      en: Rolled out Renovate, so dependency updates are automatic.
+      fr: Déploiement de Renovate, pour des mises à jour de dépendances automatiques.
   - id: ci-cd-runtime
     tags: [kubernetes, security]
     text:

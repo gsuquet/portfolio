@@ -75,6 +75,15 @@ Get started with portfolio by installing the pinned tools.
     For the portrait, save `content/images/portrait.jpg`, then replace the gap under `photo` in
     `content/pages/about.yaml` with an `alt` text in both languages.
 
+    The CV fits on one page. In each job:
+
+    * `cvLines` is how many of its `cv` highlights the CV shows, from the top of the list;
+    * stars mark a result in a highlight, such as `for *50+ repositories*`. Tools are marked by themselves;
+    * `logo` names a file in `content/logos/employers/`. To change a logo, replace the SVG file. Without a logo, the CV
+      shows the name.
+
+    The icon of a tool is in `content/logos/tools/`, under the name of the tool: `argo-cd.svg` for Argo CD.
+
 2. For a tailored CV, create a file outside any Git repository. Every field but `language` is optional:
 
     ```yaml
@@ -86,8 +95,8 @@ Get started with portfolio by installing the pinned tools.
     omit: [pre-sales-lead]
     ```
 
-    `favour` puts the highlights with these tags first in each job, and `omit` leaves out highlights by id. The tags and
-    ids are in the `cv` part of each job.
+    `favour` puts the highlights with these tags first in each job, so they are the ones that fit, and `omit` leaves out
+    highlights by id. The tags and ids are in the `cv` part of each job.
 
 ### Run portfolio
 
@@ -176,7 +185,7 @@ The visibility of the image is in the settings of the package.
 | Issue | Solution |
 |---|---|
 | The build stops with a file name and a field | That text is missing in one language, has a wrong format, or is not a known field. |
-| `The CV in en takes 3 pages, and the limit is 2` | Shorten the highlights or, for a tailored CV, `omit` some. |
+| `The CV in en takes 2 pages, and the limit is 1` | Shorten the highlights or, for a tailored CV, `omit` some. |
 | `cv:tailor` refuses to run | The tailoring is inside a Git repository, or the command runs in CI. Move the file elsewhere. |
 | A style works in `dev` but not in `preview` | The security policy blocks inline `style` attributes: use a class. |
 | `release` fails on `main` | `mise run release:check` lists what is left to write or review. |

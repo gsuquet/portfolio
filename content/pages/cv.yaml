@@ -3,6 +3,12 @@ frenchReviewed: false
 experience:
   en: Experience
   fr: Expérience
+results:
+  en: Results
+  fr: Résultats
+tools:
+  en: Tools
+  fr: Outils
 projects:
   en: Personal project
   fr: Projet personnel

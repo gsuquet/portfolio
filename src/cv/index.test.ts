@@ -19,23 +19,24 @@ import { parseTailoring } from './tailoring.ts';
 
 const phone = '+33 6 00 00 00 00';
 const words = (text: string) => text.replace(/\s+/g, ' ');
+const plain = (text: string) => words(text.replaceAll('*', ''));
 const read = async (pdf: Uint8Array) => {
   const { pages, text } = await readPdf(pdf);
   return { pages, text: words(text) };
 };
 
 describe.each(languages)('the standard CV in %s', (language) => {
-  test('names every job and leaves gaps out, on two pages', async () => {
+  test('shows every job and its first lines, on one page', async () => {
     const { pages, text } = await read(await printStandardCv(language));
     const profile = readProfile(language);
-    expect(pages).toBe(2);
+    expect(pages).toBe(1);
     expect(text).toContain(profile.name);
-    for (const { cv, period, place } of profile.jobs) {
+    for (const { cv, cvLines, period, place } of profile.jobs) {
       expect(text).toContain(words(place));
       expect(text).toContain(words(period.short));
-      for (const highlight of cv) {
-        if (typeof highlight.text === 'string') expect(text).toContain(words(highlight.text));
-        else expect(text).not.toContain(highlight.text.gap);
+      for (const [index, highlight] of cv.entries()) {
+        if (typeof highlight.text !== 'string') expect(text).not.toContain(highlight.text.gap);
+        else expect(text.includes(plain(highlight.text))).toBe(index < cvLines);
       }
     }
   });
@@ -48,7 +49,7 @@ describe('a tailored CV', () => {
         .jobs.flatMap(({ cv }) => cv)
         .find((one) => one.id === id);
       if (typeof highlight?.text !== 'string') throw new Error(`${id} is not written`);
-      return words(highlight.text);
+      return plain(highlight.text);
     };
     const { text } = await read(
       await printTailoredCv(
@@ -74,10 +75,10 @@ describe('a tailored CV', () => {
     expect(parseTailoring('language: fr\nsummary: Pourquoi ?').summary).toBe('Pourquoi\u00a0?');
   });
 
-  test('stops when it takes more than two pages', async () => {
+  test('stops when it takes more than one page', async () => {
     const summary = 'I build platforms. '.repeat(600);
     await expect(printTailoredCv(`language: en\nsummary: ${summary}`)).rejects.toThrow(
-      /limit is 2/,
+      /limit is 1/,
     );
   });
 

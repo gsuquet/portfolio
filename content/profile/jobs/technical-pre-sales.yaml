@@ -16,13 +16,14 @@ summary:
   fr: >-
     Responsable technique de 3 avant-ventes : recueil des besoins, étude de faisabilité, chiffrage et devis.
 tools: []
+cvLines: 1
 cv:
   - id: pre-sales-lead
     tags: []
     text:
-      en: Technical lead on 3 engagements, covering requirements, feasibility, estimates and quotes.
+      en: Technical lead on *3 engagements*, covering requirements, feasibility, estimates and quotes.
       fr: >-
-        Responsable technique de 3 avant-ventes : recueil des besoins, étude de faisabilité, chiffrage et devis.
+        Responsable technique de *3 avant-ventes* : recueil des besoins, étude de faisabilité, chiffrage et devis.
 linkedin:
   en: >-
     Technical lead on 3 pre-sales engagements for HEI’s junior enterprise, covering requirements, feasibility, effort

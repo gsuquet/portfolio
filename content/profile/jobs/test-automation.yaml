@@ -70,15 +70,17 @@ page:
         detail:
           en: EKS, CloudFront
           fr: EKS, CloudFront
+logo: worldline
+cvLines: 1
 cv:
   - id: test-automation-journey
     tags: [testing, java]
     text:
       en: >-
-        Automated the full 12-step purchase journey of an e-commerce platform with Selenium and Java, replacing manual
+        Automated the full *12-step* purchase journey of an e-commerce platform with Selenium and Java, replacing manual
         regression testing.
       fr: >-
-        Automatisation du parcours d’achat complet, en 12 étapes, d’une plateforme e-commerce avec Selenium et Java, en remplacement des tests de régression manuels.
+        Automatisation du parcours d’achat complet, en *12 étapes*, d’une plateforme e-commerce avec Selenium et Java, en remplacement des tests de régression manuels.
   - id: test-automation-pipeline
     tags: [testing, ci-cd]
     text:

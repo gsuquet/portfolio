@@ -18,6 +18,8 @@ summary:
   fr: >-
     Embauche en CDI après mon stage. Obtention de la certification AWS Certified SysOps Administrator, Associate.
 tools: [AWS]
+logo: ippon
+cvLines: 0
 cv:
   - id: aws-focus-contract
     tags: []

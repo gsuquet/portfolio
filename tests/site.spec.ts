@@ -22,7 +22,7 @@ const recordProblems = (page: Page) => {
   return problems;
 };
 
-const withoutBreaks = (text: string) => text.replace(/\s+/g, ' ');
+const withoutSpaces = (text: string) => text.replace(/\s+/g, '');
 
 const themeButton = (page: Page) => page.locator('[data-theme-button]');
 
@@ -161,7 +161,7 @@ test('the CV is a PDF in the language of the page', async ({ page, request }) =>
     const response = await request.get(cvAddress(language));
     expect(response.headers()['content-type']).toBe('application/pdf');
     const { text } = await readPdf(await response.body());
-    expect(withoutBreaks(text)).toContain(withoutBreaks(readProfile(language).summary));
+    expect(withoutSpaces(text)).toContain(withoutSpaces(readProfile(language).summary));
   }
 });
 

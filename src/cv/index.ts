@@ -5,14 +5,19 @@ import type { Language } from '../text/index.ts';
 import { writeDocument } from './document.ts';
 import { parseTailoring, type Tailoring } from './tailoring.ts';
 
-const pageLimit = 2;
+const pageLimit = 1;
 
 const print = async (document: string) => {
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage({ javaScriptEnabled: false });
     await page.setContent(document);
-    return await page.pdf({ preferCSSPageSize: true, tagged: true, outline: false });
+    return await page.pdf({
+      preferCSSPageSize: true,
+      printBackground: true,
+      tagged: true,
+      outline: false,
+    });
   } finally {
     await browser.close();
   }

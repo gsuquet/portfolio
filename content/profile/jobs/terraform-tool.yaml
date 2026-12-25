@@ -15,16 +15,21 @@ summary:
   en: Built an open-source tool, in Python, that makes Terraform simpler.
   fr: Construction d’un outil open source, en Python, qui simplifie Terraform.
 tools: [Python, Terraform, GCP]
+logo: ippon
+cvLines: 1
 cv:
-  - id: terraform-tool-package
-    tags: [terraform, python, gcp, open-source]
+  - id: terraform-tool-thipster
+    tags: [terraform, open-source]
     text:
       en: >-
-        Co-developed THipster, an open-source tool that makes Terraform simpler. Built the Python package, published on
-        PyPI, on top of CDK for Terraform for GCP.
+        Co-developed *THipster*, an open-source tool that makes Terraform simpler.
       fr: >-
-        Codéveloppement de THipster, un outil open source qui simplifie Terraform. Construction du paquet Python, publié
-        sur PyPI et basé sur CDK for Terraform, pour GCP.
+        Codéveloppement de *THipster*, un outil open source qui simplifie Terraform.
+  - id: terraform-tool-library
+    tags: [terraform, python, gcp]
+    text:
+      en: Built the Python package, published on PyPI, on top of CDK for Terraform for GCP.
+      fr: Construction du paquet Python, publié sur PyPI et basé sur CDK for Terraform, pour GCP.
   - id: terraform-tool-pipeline
     tags: [ci-cd]
     text:

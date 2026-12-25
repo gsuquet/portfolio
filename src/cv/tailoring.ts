@@ -56,6 +56,7 @@ export const selectHighlights = (
       .filter(isWritten)
       .filter(({ id }) => !omit.includes(id))
       .sort((a, b) => score(b) - score(a))
+      .slice(0, job.cvLines)
       .map(({ text }) => text),
   }));
 };
