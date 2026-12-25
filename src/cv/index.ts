@@ -8,7 +8,7 @@ import { parseTailoring, type Tailoring } from './tailoring.ts';
 const pageLimit = 1;
 
 const print = async (document: string) => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--font-render-hinting=none'] });
   try {
     const page = await browser.newPage({ javaScriptEnabled: false });
     await page.setContent(document);
