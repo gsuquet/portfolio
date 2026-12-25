@@ -49,7 +49,7 @@ img {
 }
 
 header {
-  padding: 15px var(--side);
+  padding: 14px var(--side);
   background: var(--navy);
   color: #ffffff;
 }
@@ -57,7 +57,7 @@ header {
 header::after {
   display: block;
   height: 16px;
-  margin: 15px calc(-1 * var(--side)) -15px;
+  margin: 14px calc(-1 * var(--side)) -14px;
   background: linear-gradient(
     var(--cobalt) 25%,
     var(--azure) 25% 50%,
@@ -100,7 +100,7 @@ address {
   flex: none;
   flex-direction: column;
   gap: 3px;
-  padding-top: 8px;
+  padding-top: 2px;
   font-size: 11.8px;
   font-style: normal;
 }
@@ -131,7 +131,7 @@ main,
 }
 
 main {
-  gap: 9px;
+  gap: 8px;
   padding: 9px var(--side) 12px;
 }
 
