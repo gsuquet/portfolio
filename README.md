@@ -216,7 +216,8 @@ mise run image:test
 ```
 
 `lighthouse` fails below 100 for accessibility, best practices and search, and below 95 for performance, which varies
-between runs. It writes a report for each page to `lighthouse-report/`, and CI keeps them as the `lighthouse` artifact.
+between runs: a page below 95 is measured twice more, and the median counts. It writes a report for each page to
+`lighthouse-report/`, and CI keeps them as the `lighthouse` artifact.
 
 Use conventional commits and squash pull requests.
 

@@ -12,6 +12,6 @@ Read [`README.md`](README.md), [`GLOSSARY.md`](GLOSSARY.md) and [`docs/adr/`](do
 * Employer and client names, and words such as "work" and "personal project", belong in `content/` because this is
   Gabriel's public career. Everywhere else, use them only where a test needs them.
 * Never deploy, never push an image, and never run `wrangler` with an account: `mise run preview` is local.
-* Pin every tool in mise (with lockfile), every npm package exactly, every base image by digest, and every GitHub Action by commit SHA with a
-  version comment. Install scripts stay off.
+* Pin every tool in mise (with lockfile), every npm package exactly, every base image by digest, and every GitHub
+  Action by commit SHA with a version comment. Install scripts stay off.
 * Conventional commits; pre-commit hooks must pass, never `--no-verify`.

@@ -7,4 +7,5 @@ MB with it.
 
 The program reads the site into memory when it starts and answers only from that list, so a request never reaches the
 file system. It refuses to start on a rule in `_headers` that it does not understand, and skips the rules for another
-host. The browser tests run against both Cloudflare's local server and the image, which keeps the pages, redirects and security headers of the two alike.
+host. The browser tests run against both Cloudflare's local server and the image, which keeps the pages, redirects and
+security headers of the two alike.
