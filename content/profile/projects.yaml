@@ -62,7 +62,10 @@ projects:
         Le homelab me sert à explorer comment une plateforme interne peut héberger et encadrer des agents IA, comme
         elle le fait déjà pour les applications.
     status:
-      gap: What works today, what you decided against, and a link to a demo or the code.
+      en: This project is at a very early stage. The parts here are the questions I’m starting with, not a finished design.
+      fr: >-
+        Ce projet en est à ses tout débuts. Les éléments présentés ici sont mes questions de départ, pas une architecture
+        aboutie.
     planned: true
     parts:
       - name:

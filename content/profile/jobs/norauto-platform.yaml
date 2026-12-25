@@ -47,11 +47,11 @@ page:
       fr: Passage de déploiements poussés par des scripts à un modèle GitOps, qui les tire depuis Git.
   result:
     en: >-
-      CI went from a fixed limit of 40 concurrent jobs to virtually unlimited capacity, and deployments now come from
-      Git.
+      CI jobs no longer wait in a queue: capacity went from a fixed limit of 40 concurrent jobs to virtually unlimited.
+      Deployments now come from Git.
     fr: >-
-      La CI est passée d’une limite fixe de 40 jobs simultanés à une capacité quasi illimitée, et les déploiements partent
-      maintenant de Git.
+      Les jobs de CI n’attendent plus dans une file : d’une limite fixe de 40 jobs simultanés, la capacité est devenue
+      quasi illimitée. Les déploiements partent maintenant de Git.
   ongoing:
     - en: Replacing tickets on a restricted platform with an open, self-service one.
       fr: Remplacement des tickets et d’une plateforme restreinte par une plateforme ouverte, en libre-service.
@@ -59,8 +59,8 @@ page:
       fr: Une plateforme gérée comme un produit, dont les priorités viennent des signaux produit et d’usage.
     - en: Bringing several platforms, such as development, data and AI, into one integrated strategy.
       fr: Une stratégie intégrée pour plusieurs plateformes, comme le développement, la data et l’IA.
-    - en: Offering several ways in, including a website, an API and a command line.
-      fr: Plusieurs points d’entrée, dont un site web, une API et une ligne de commande.
+    - en: Offering several ways in, including a website, an API, a command line and an MCP server.
+      fr: Plusieurs points d’entrée, dont un site web, une API, une ligne de commande et un serveur MCP.
   parts:
     caption:
       en: From the developers to the cloud
@@ -101,8 +101,8 @@ cv:
   - id: norauto-platform-runners
     tags: [platform, kubernetes, ci-cd]
     text:
-      en: Migrated GitLab runners from VMs to Kubernetes, from *40 concurrent jobs* to *virtually unlimited* capacity.
-      fr: Migration des runners GitLab de VM vers Kubernetes, de *40 jobs simultanés* à une capacité *quasi illimitée*.
+      en: "Migrated GitLab runners from VMs to Kubernetes: *no more queue* for CI jobs, once limited to *40 at a time*."
+      fr: "Migration des runners GitLab de VM vers Kubernetes : *aucune attente* pour les jobs, avant limités à *40 à la fois*."
   - id: norauto-platform-gitops
     tags: [platform, gitops, ci-cd]
     text:
@@ -117,22 +117,22 @@ linkedin:
   en: |-
     In a small team, I run the developer platform that 100+ developers use every day, on Kubernetes and Azure.
 
-    • Migrated the GitLab runners from virtual machines to Kubernetes: from a fixed limit of 40 concurrent jobs to virtually unlimited capacity.
+    • Migrated the GitLab runners from virtual machines to Kubernetes. CI jobs no longer wait in a queue: capacity went from a fixed limit of 40 concurrent jobs to virtually unlimited.
     • Moved deployments from push scripts to a pull-based GitOps model.
 
     In progress, the next iteration of the platform:
     • From tickets on a restricted platform to an open, self-service one.
     • Platform as a product, driven by product and usage signals.
     • One integrated strategy across several platforms, such as development, data and AI.
-    • Several interfaces, including a website, an API and a CLI.
+    • Several interfaces, including a website, an API, a CLI and MCP.
   fr: |-
     Dans une petite équipe, je fais tourner la plateforme que plus de 100 développeurs utilisent chaque jour, sur Kubernetes et Azure.
 
-    • Migration des runners GitLab de machines virtuelles vers Kubernetes : d’une limite fixe de 40 jobs simultanés à une capacité quasi illimitée.
+    • Migration des runners GitLab de machines virtuelles vers Kubernetes. Les jobs de CI n’attendent plus dans une file : d’une limite fixe de 40 jobs simultanés, la capacité est devenue quasi illimitée.
     • Passage de déploiements poussés par des scripts à un modèle GitOps en mode pull.
 
     En cours, la prochaine version de la plateforme :
     • Des tickets sur une plateforme restreinte à une plateforme ouverte, en libre-service.
     • Une plateforme gérée comme un produit, guidée par les signaux produit et d’usage.
     • Une stratégie intégrée pour plusieurs plateformes, comme le développement, la data et l’IA.
-    • Plusieurs interfaces, dont un site web, une API et une CLI.
+    • Plusieurs interfaces, dont un site web, une API, une CLI et MCP.

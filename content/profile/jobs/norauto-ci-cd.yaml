@@ -57,7 +57,8 @@ page:
     - en: Defined one Git branching strategy for all squads.
       fr: Définition d’une stratégie de branches Git commune à toutes les squads.
   result:
-    gap: Build times and CI compute went down. By how much?
+    en: Squads no longer block each other, CI uses less compute and builds are slightly faster.
+    fr: Les squads ne se bloquent plus, la CI consomme moins de ressources et les builds sont un peu plus rapides.
   parts:
     caption:
       en: What the squads see, and what they share
