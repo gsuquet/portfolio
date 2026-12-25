@@ -102,7 +102,7 @@ cv:
     tags: [platform, kubernetes, ci-cd]
     text:
       en: "Migrated GitLab runners from VMs to Kubernetes: *no more queue* for CI jobs, once limited to *40 at a time*."
-      fr: "Migration des runners GitLab de VM vers Kubernetes : *aucune attente* pour les jobs, avant limités à *40 à la fois*."
+      fr: "Runners GitLab migrés de VM vers Kubernetes : *aucune attente* pour les jobs, avant limités à *40 à la fois*."
   - id: norauto-platform-gitops
     tags: [platform, gitops, ci-cd]
     text:
