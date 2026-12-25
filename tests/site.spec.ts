@@ -46,12 +46,22 @@ for (const { address, language } of pages) {
       await page.goto(address);
       const sizes = await page.evaluate(() => {
         const root = document.documentElement;
-        const size = () => Number.parseFloat(getComputedStyle(document.body).fontSize);
-        const before = size();
+        for (const box of document.querySelectorAll('details')) box.open = true;
+        const texts = [document.body, ...document.querySelectorAll('h1, h2, h3')];
+        const measure = () =>
+          texts.map((text) => Number.parseFloat(getComputedStyle(text).fontSize));
+        const before = measure();
         root.style.fontSize = '200%';
-        return { growth: size() / before, overflow: root.scrollWidth - root.clientWidth };
+        const [body, ...headings] = measure().map((size, index) => size / (before[index] ?? size));
+        return {
+          body,
+          slowestHeading: Math.min(...headings),
+          overflow: root.scrollWidth - root.clientWidth,
+        };
       });
-      expect(sizes).toEqual({ growth: 2, overflow: 0 });
+      expect(sizes.body).toBe(2);
+      expect(sizes.slowestHeading).toBeGreaterThan(1.1);
+      expect(sizes.overflow).toBe(0);
     });
 
     for (const colorScheme of ['light', 'dark'] as const) {
@@ -125,6 +135,25 @@ test('the links below a job lead to a newer job, then an older one', async ({ pa
   await page.goto(addressOf({ job: job.slug }, 'en'));
   await expect(page.getByRole('link', { name: `Newer job ${newer.title}` })).toBeVisible();
   await expect(page.getByRole('link', { name: `Older job ${older.title}` })).toBeVisible();
+});
+
+test('the home page leads with the latest job and ends with the homelab', async ({ page }) => {
+  await page.goto('/');
+  const layers = page.getByRole('navigation', { name: 'Main work, newest first' }).locator('a');
+  await expect(layers.first()).toHaveAttribute('href', '/work/norauto-platform/');
+  await layers.last().click();
+  await expect(page).toHaveURL('/projects/#homelab');
+  await expect(page.locator('#homelab')).toBeInViewport();
+});
+
+test('every link to the CV downloads it, and says that it is a PDF', async ({ page }) => {
+  await page.goto('/');
+  const links = page.locator('a[href$=".pdf"]');
+  expect(await links.count()).toBeGreaterThan(1);
+  for (const link of await links.all()) {
+    await expect(link).toHaveAttribute('download');
+    await expect(link).toContainText('PDF');
+  }
 });
 
 test('the language link keeps the visitor on the same page', async ({ page }) => {

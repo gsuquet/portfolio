@@ -59,9 +59,9 @@
   --size-intro: 1.125rem;
   --size-subheading: 1.25rem;
   --size-heading: 1.75rem;
-  --size-lead: clamp(1.25rem, 2vw, 1.625rem);
-  --size-title: clamp(min(2.125rem, 12vw), 4.4vw, 3.5rem);
-  --size-display: clamp(min(2.375rem, 12vw), 4.8vw, 3.875rem);
+  --size-lead: clamp(1.25rem, 1rem + 0.75vw, 1.625rem);
+  --size-title: min(12vw, clamp(2.125rem, 1.5rem + 2.5vw, 3.5rem));
+  --size-display: min(12vw, clamp(2.375rem, 1.5rem + 2.93vw, 3.875rem));
 
   --radius-layer: 8px;
   --radius-box: 6px;
