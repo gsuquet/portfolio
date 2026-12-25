@@ -165,6 +165,12 @@ test('the CV is a PDF in the language of the page', async ({ page, request }) =>
   }
 });
 
+test('the development page is not in the built site', async ({ request }) => {
+  for (const address of ['/dev/', '/fr/dev/']) {
+    expect((await request.get(address)).status()).toBe(404);
+  }
+});
+
 test('unknown addresses show the not found page in the right language', async ({ page }) => {
   for (const [address, heading] of [
     ['/nowhere/', 'Page not found'],

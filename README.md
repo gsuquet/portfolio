@@ -107,6 +107,8 @@ Get started with portfolio by installing the pinned tools.
     mise run dev
     ```
 
+    `/dev/` and `/fr/dev/` show every component, with the real content. They exist only here, never in the built site.
+
 2. Build the site and the standard CVs into `dist/`, then look at the result the way Cloudflare serves it.
 
     ```sh
@@ -205,6 +207,7 @@ src/linkedin/   the LinkedIn text
 src/map/        the infrastructure maps
 src/page/       the frame of a page: addresses, header, footer, search engine tags, colours and type
 src/components/ parts shared by pages
+src/dev/        the development page that shows every component
 src/pages/      one file per address, for both languages
 src/commands/   what the mise tasks run
 tests/          browser tests and Lighthouse on the built site
