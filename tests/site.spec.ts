@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
 import { readPdf } from '../src/cv/index.ts';
 import { addressOf, cvAddress, listDestinations } from '../src/page/address.ts';
+import { readInterface } from '../src/page/interface.ts';
 import { readProfile } from '../src/profile/index.ts';
 import { type Language, languages } from '../src/text/index.ts';
 
@@ -277,7 +278,7 @@ for (const address of ['/projects/platform/', '/how-this-site-is-built/']) {
 test('the keyboard follows the order on the screen in the header', async ({ page }) => {
   await page.goto('/');
   await expect(themeButton(page)).toBeVisible();
-  const places = await page.locator('header :is(a, button)').evaluateAll((controls) =>
+  const places = await page.locator('header :is(a, button):visible').evaluateAll((controls) =>
     controls.map((control) => {
       const { bottom, left, top } = control.getBoundingClientRect();
       return { left, middle: (bottom + top) / 2 };
@@ -287,6 +288,38 @@ test('the keyboard follows the order on the screen in the header', async ({ page
     Math.abs(a.middle - b.middle) > 20 ? a.middle - b.middle : a.left - b.left,
   );
   expect(places).toEqual(read);
+});
+
+test('on a phone, the sections stay at the bottom of the screen', async ({ page }, { project }) => {
+  test.skip(project.name !== 'phone');
+  for (const language of languages) {
+    await page.goto(addressOf('home', language));
+    const bar = page.getByRole('navigation', { name: readInterface(language).navigation.label });
+    await expect(bar).toHaveCount(1);
+    for (const section of ['work', 'projects', 'about', 'home'] as const) {
+      const link = bar.getByRole('link', { name: readInterface(language).navigation[section] });
+      await link.tap();
+      await expect(page).toHaveURL(addressOf(section, language));
+      await expect(link).toHaveAttribute('aria-current', 'page');
+      await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+      await expect(link).toBeInViewport({ ratio: 1 });
+      const [footer, top] = await Promise.all([
+        page.locator('footer').evaluate((element) => element.getBoundingClientRect().bottom),
+        bar.evaluate((element) => element.getBoundingClientRect().top),
+      ]);
+      expect(footer).toBeLessThanOrEqual(top + 1);
+    }
+  }
+  await page.goto('/work/s3-self-service/');
+  await expect(page.locator('[aria-current="true"]:visible')).toHaveText('Work');
+});
+
+test('on a wide screen, the sections are in the header', async ({ page }, { project }) => {
+  test.skip(project.name !== 'desktop');
+  await page.goto('/work/');
+  const { label } = readInterface('en').navigation;
+  await expect(page.getByRole('navigation', { name: label })).toHaveCount(1);
+  await expect(page.locator('header [aria-current="page"]')).toBeVisible();
 });
 
 test('the browser bar takes the colour of the chosen theme', async ({ page }) => {

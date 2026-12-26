@@ -65,6 +65,15 @@
 
   --radius-layer: 8px;
   --radius-box: 6px;
+
+  --inset-bottom: env(safe-area-max-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --section-bar: 0px;
+}
+
+@media screen and (width < 48rem) {
+  :root {
+    --section-bar: calc(56px + 1rem + var(--inset-bottom));
+  }
 }
 
 :root[data-theme="light"] {

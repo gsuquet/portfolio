@@ -6,6 +6,7 @@ export const readInterface = (language: Language) =>
     z.strictObject({
       navigation: z.strictObject({
         label: text,
+        home: text,
         work: text,
         projects: text,
         about: text,

@@ -7,6 +7,7 @@ import semibold from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-no
 import { type Language, languages } from '../text/index.ts';
 import { addressOf, type Destination, socialAddress } from './address.ts';
 import { readInterface } from './interface.ts';
+import SectionBar from './SectionBar.astro';
 import SiteFooter from './SiteFooter.astro';
 import SiteHeader from './SiteHeader.astro';
 
@@ -28,7 +29,7 @@ const fullTitle = destination === 'home' ? title : `${title} | Gabriel Suquet`;
 <html lang={language}>
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <script is:inline src="/theme.js"></script>
     <title>{fullTitle}</title>
     <meta name="description" content={description}>
@@ -64,6 +65,7 @@ const fullTitle = destination === 'home' ? title : `${title} | Gabriel Suquet`;
   <body>
     <a class="skip" href="#content">{skip}</a>
     <SiteHeader {destination} {language} />
+    <SectionBar {destination} {language} />
     <main id="content">
       <slot />
     </main>
