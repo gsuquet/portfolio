@@ -1,6 +1,6 @@
 # portfolio
 
-<https://gsuquet.com> (not online yet), owned by [Gabriel Suquet](https://github.com/gsuquet).
+<https://gsuquet.com>, owned by [Gabriel Suquet](https://github.com/gsuquet).
 
 ## Project description
 
@@ -156,9 +156,7 @@ A merge to `main` deploys the files that the checks tested, once these steps are
 2. Create a `production` environment in the repository settings, limited to `main`, with the secret
    `CLOUDFLARE_API_TOKEN`. The token needs to edit that Worker and nothing else.
 3. Add the repository variables `CLOUDFLARE_ACCOUNT_ID`, and `CLOUDFLARE_DEPLOY` set to `true`.
-4. In `content/maps/site.yaml`, remove `planned` from the boxes that the deployment puts in place and write them in the
-   present tense. Remove "not online yet" from this file.
-5. After the first deployment, attach `gsuquet.com` to the `portfolio` Worker in Cloudflare.
+4. After the first deployment, attach `gsuquet.com` to the `portfolio` Worker in Cloudflare.
 
 Until `CLOUDFLARE_DEPLOY` is `true`, nothing is deployed.
 

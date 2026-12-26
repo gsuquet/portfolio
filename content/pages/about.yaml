@@ -1,5 +1,5 @@
 ---
-frenchReviewed: false
+frenchReviewed: true
 title:
   en: About
   fr: À propos
@@ -31,7 +31,9 @@ paragraphs:
   - en: Outside work, I’m a husband and a father of two.
     fr: En dehors du travail, je suis marié et papa de deux enfants.
 photo:
-  gap: A portrait photo of you, at least 680 by 850 pixels.
+  alt:
+    en: Gabriel Suquet, in a suit, with a broad smile
+    fr: Gabriel Suquet, en costume, avec un grand sourire
 skills:
   en: What I work with
   fr: Mes outils
