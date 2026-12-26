@@ -150,7 +150,8 @@ Get started with portfolio by installing the pinned tools.
 
 ### Deploy portfolio
 
-A merge to `main` deploys the files that the checks tested, once these steps are done by hand:
+The checks run on pull requests only. A merge to `main` runs [`deploy.yml`](.github/workflows/deploy.yml), which builds
+the site again and deploys it without repeating them, once these steps are done by hand:
 
 1. Create an empty Worker named `portfolio` in the Cloudflare dashboard.
 2. Create a `production` environment in the repository settings, limited to `main`, with the secret
@@ -222,7 +223,7 @@ image/          the container image and its web server
 deploy/         Wrangler and its configuration, with their own lockfile
 ```
 
-Run the checks that [`ci.yml`](.github/workflows/ci.yml) runs:
+Run the checks that [`ci.yml`](.github/workflows/ci.yml) runs on each pull request:
 
 ```sh
 pre-commit run --all-files
