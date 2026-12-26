@@ -150,8 +150,8 @@ Get started with portfolio by installing the pinned tools.
 
 ### Deploy portfolio
 
-The checks run on pull requests only. A merge to `main` runs [`deploy.yml`](.github/workflows/deploy.yml), which builds
-the site again and deploys it without repeating them, once these steps are done by hand:
+Every check runs on pull requests. A merge to `main` runs [`deploy.yml`](.github/workflows/deploy.yml), which repeats only
+`release:check`, then builds the site again and deploys it, once these steps are done by hand:
 
 1. Create an empty Worker named `portfolio` in the Cloudflare dashboard.
 2. Create a `production` environment in the repository settings, limited to `main`, with the secret
@@ -197,7 +197,7 @@ The visibility of the image is in the settings of the package.
 | `The CV in en takes 2 pages, and the limit is 1` | Shorten the summary, the title or the longest highlights, or lower `cvLines` in a job. |
 | `cv:tailor` refuses to run | The tailoring is inside a Git repository, or the command runs in CI. Move the file elsewhere. |
 | A style works in `dev` but not in `preview` | The security policy blocks inline `style` attributes: use a class. |
-| `release` fails on `main` | `mise run release:check` lists what is left to write or review. |
+| `release` fails | `mise run release:check` lists what is left to write or review. |
 
 ## Contributing guidelines
 
@@ -227,6 +227,7 @@ Run the checks that [`ci.yml`](.github/workflows/ci.yml) runs on each pull reque
 
 ```sh
 pre-commit run --all-files
+mise run release:check
 mise run test
 mise run build
 mise run test:site
