@@ -1,5 +1,5 @@
 ---
-frenchReviewed: true
+frenchReviewed: false
 projects:
   - slug: homelab
     title:
@@ -7,97 +7,24 @@ projects:
       fr: Homelab
     description:
       en: >-
-        A Kubernetes platform that I run the way I would run one at work. Terraform creates the clusters, Argo CD
-        deploys everything from Git, and a change moves from one cluster to the next through pull requests.
+        Two local Kubernetes clusters, and a Raspberry Pi running Talos that I’m setting up. Terraform creates them,
+        and Argo CD deploys everything from Git.
       fr: >-
-        Une plateforme Kubernetes que je gère comme je le ferais en entreprise. Terraform crée les clusters, Argo CD
-        déploie tout depuis Git, et un changement passe d’un cluster au suivant par des pull requests.
-    planned: false
+        Deux clusters Kubernetes locaux et un Raspberry Pi sous Talos, en cours d’installation. Terraform les crée, et
+        Argo CD déploie tout depuis Git.
+    next:
+      en: Next, I want to find out how to run AI agents on it safely.
+      fr: Ensuite, je veux voir comment y faire tourner des agents IA en toute sécurité.
     code: https://github.com/gsuquet/infra
     map: platform
     icon: house
     layer:
       en: Personal project
       fr: Projet personnel
-    parts:
-      - icon: layers
-        name:
-          en: What I test
-          fr: Ce que je teste
-        detail:
-          en: Tools and AI agents
-          fr: Outils et agents IA
-      - icon: rocket
-        name:
-          en: Delivery
-          fr: Livraison
-        detail:
-          en: Argo CD
-          fr: Argo CD
-      - icon: container
-        name:
-          en: Clusters
-          fr: Clusters
-        detail:
-          en: Kubernetes
-          fr: Kubernetes
-      - icon: cloud
-        name:
-          en: Infrastructure
-          fr: Infrastructure
-        detail:
-          en: Terraform
-          fr: Terraform
     cv:
       en: >-
-        Kubernetes, Argo CD and Terraform. I test tools there before I recommend them, and explore how internal
-        platforms can host and govern AI agents.
+        Kubernetes clusters that I create with Terraform and deploy to with Argo CD. I test tools there before I
+        recommend them.
       fr: >-
-        Kubernetes, Argo CD et Terraform. J’y teste les outils avant de les recommander et j’explore comment une
-        plateforme interne peut héberger et encadrer des agents IA.
-  - slug: ai-agents
-    title:
-      en: AI agents on a platform
-      fr: Des agents IA sur une plateforme
-    description:
-      en: >-
-        I use the homelab to explore how an internal platform can host and govern AI agents, the way it already does
-        for applications.
-      fr: >-
-        Le homelab me sert à explorer comment une plateforme interne peut héberger et encadrer des agents IA, comme
-        elle le fait déjà pour les applications.
-    status:
-      en: This project is at a very early stage. The parts here are the questions I’m starting with, not a finished design.
-      fr: >-
-        Ce projet en est à ses tout débuts. Les éléments présentés ici sont mes questions de départ, pas une architecture
-        aboutie.
-    planned: true
-    parts:
-      - icon: shield-check
-        name:
-          en: Guardrails
-          fr: Garde-fous
-        detail:
-          en: What an agent may do
-          fr: Ce qu’un agent peut faire
-      - icon: id-card
-        name:
-          en: Identity
-          fr: Identité
-        detail:
-          en: Who it acts as
-          fr: Au nom de qui il agit
-      - icon: door-open
-        name:
-          en: Gateways
-          fr: Passerelles
-        detail:
-          en: How it reaches models
-          fr: Comment il accède aux modèles
-      - icon: rocket
-        name:
-          en: Deployment
-          fr: Déploiement
-        detail:
-          en: Where it runs
-          fr: Où il s’exécute
+        Des clusters Kubernetes que je crée avec Terraform et sur lesquels je déploie avec Argo CD. J’y teste les
+        outils avant de les recommander.

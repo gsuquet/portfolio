@@ -1,21 +1,19 @@
 ---
-frenchReviewed: true
+frenchReviewed: false
 description:
-  en: Gabriel Suquet, platform engineer in France. I build internal developer platforms that teams choose to use.
-  fr: >-
-    Gabriel Suquet, platform engineer en France. Je construis des plateformes internes que les équipes choisissent
-    d’utiliser.
+  en: Gabriel Suquet, platform engineer at Norauto. My work on developer platforms, my homelab and my CV.
+  fr: Gabriel Suquet, platform engineer chez Norauto. Mes plateformes pour développeurs, mon homelab et mon CV.
 heading:
-  en: I build the platform 100+ developers use every day
-  fr: Je construis la plateforme de plus de 100 développeurs
+  en: I’m a platform engineer at Norauto
+  fr: Je suis platform engineer chez Norauto
 introduction:
   en: >-
-    I’m a platform engineer, in a small team at Norauto. I build internal developer platforms: the infrastructure,
-    delivery pipelines and self-service tools that let product teams ship without waiting on an ops ticket.
+    I’m in the small team that runs Norauto’s developer platform, used by 100+ developers every day. I moved its
+    GitLab runners to Kubernetes and its deployments to GitOps. Now we’re replacing the tickets with self-service.
   fr: >-
-    Je suis platform engineer, dans une petite équipe chez Norauto. Je construis des plateformes internes pour les
-    développeurs : l’infrastructure, les pipelines de livraison et les outils en libre-service qui permettent aux équipes
-    produit de livrer sans attendre un ticket ops.
+    Je fais partie de la petite équipe qui gère la plateforme développeurs de Norauto, utilisée chaque jour par plus
+    de 100 développeurs. J’ai migré ses runners GitLab vers Kubernetes et ses déploiements vers GitOps. Maintenant,
+    nous remplaçons les tickets par du libre-service.
 allWork:
   en: See all work
   fr: Voir tout le parcours
@@ -27,29 +25,28 @@ results:
     en: What changed for the teams
     fr: Ce qui a changé pour les équipes
   items:
-    - icon: timer
-      title:
-        en: Days to minutes
-        fr: De quelques jours à quelques minutes
+    - job: s3-self-service
       text:
-        en: S3 access requests at Decathlon, with no manual step for operations.
+        en: >-
+          At Decathlon, getting access to S3 data took days. It now takes minutes, and nobody in operations has to
+          step in.
         fr: >-
-          Pour les demandes d’accès S3 chez Decathlon, sans action manuelle des équipes d’exploitation.
-    - icon: git-branch
-      title:
-        en: 50+ repositories
-        fr: Plus de 50 dépôts
+          Chez Decathlon, obtenir un accès à des données S3 prenait plusieurs jours. Il faut maintenant quelques
+          minutes, sans intervention de l’exploitation.
+    - job: norauto-ci-cd
       text:
-        en: At Norauto, squads share pipeline templates in place of many copies.
+        en: >-
+          At Norauto, more than 50 repositories each had their own copy of the pipelines. They now share the same
+          templates.
         fr: >-
-          Chez Norauto, les squads partagent des modèles de pipeline au lieu de multiplier les copies.
-    - icon: clipboard-list
-      title:
-        en: One form
-        fr: Un seul formulaire
+          Chez Norauto, plus de 50 dépôts avaient chacun leur copie des pipelines. Ils partagent maintenant les mêmes
+          modèles.
+    - job: gcp-landing-zone
       text:
-        en: At Ippon, all it takes to start a new GCP project with security built in.
-        fr: Chez Ippon, c’est tout ce qu’il faut pour démarrer un projet GCP, sécurité comprise.
+        en: At Ippon, you fill in one form to start a GCP project, and the security rules are already in place.
+        fr: >-
+          Chez Ippon, il suffit de remplir un formulaire pour démarrer un projet GCP, et les règles de sécurité sont
+          déjà en place.
 map:
   heading:
     en: My platform, mapped
@@ -64,23 +61,3 @@ map:
   more:
     en: Explore the map
     fr: Explorer la carte
-belief:
-  heading:
-    en: A platform is only useful if teams choose to use it
-    fr: Une plateforme n’est utile que si les équipes choisissent de l’utiliser
-  paragraphs:
-    - en: >-
-        That is why I care most about developer experience. At Norauto, the platform now deploys through
-        GitOps, and we are replacing tickets with self-service.
-      fr: >-
-        C’est pourquoi l’expérience développeur passe avant tout. Chez Norauto, la plateforme déploie désormais
-        via GitOps, et nous remplaçons les tickets par du libre-service.
-    - en: >-
-        At home I run a homelab, where I test tools before I recommend them and explore how platforms can host and
-        govern AI agents.
-      fr: >-
-        Chez moi, je fais tourner un homelab : j’y teste les outils avant de les recommander et j’explore comment une
-        plateforme peut héberger et encadrer des agents IA.
-  more:
-    en: More about me
-    fr: En savoir plus sur moi

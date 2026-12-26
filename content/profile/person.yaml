@@ -1,5 +1,5 @@
 ---
-frenchReviewed: true
+frenchReviewed: false
 name: Gabriel Suquet
 title:
   en: Platform Engineer
@@ -13,43 +13,36 @@ contact:
   github: https://github.com/gsuquet
 summary:
   en: >-
-    I build internal developer platforms: the infrastructure, delivery pipelines and self-service tools that let
-    product teams ship without waiting on an ops ticket. I care most about developer experience, because a platform
-    is only useful if teams choose to use it.
+    I’m in the small team that runs Norauto’s developer platform. I joined Ippon Technologies in 2023, and since then
+    I’ve built self-service platforms on AWS, GCP and Azure, for clients and for Ippon itself.
   fr: >-
-    Je construis des plateformes internes pour les développeurs : l’infrastructure, les pipelines de livraison et les
-    outils en libre-service qui permettent aux équipes produit de livrer sans attendre un ticket ops. L’expérience
-    développeur passe avant tout, car une plateforme n’est utile que si les équipes choisissent de l’utiliser.
+    Je fais partie de la petite équipe qui gère la plateforme développeurs de Norauto. J’ai rejoint Ippon Technologies
+    en 2023, et depuis, j’ai construit des plateformes en libre-service sur AWS, GCP et Azure, pour des clients et
+    pour Ippon.
 skills:
-  - icon: layers
-    name:
+  - name:
       en: Platforms
       fr: Plateformes
     tools: [Kubernetes, Argo CD, GitOps, Docker]
-  - icon: cloud
-    name:
+  - name:
       en: Clouds
       fr: Cloud
     tools: [AWS, Azure, GCP]
-  - icon: file-code
-    name:
+  - name:
       en: Infrastructure as code
       fr: Infrastructure as code
     tools: [Terraform, Cloud Foundation Toolkit]
     cvOnlyTools: [CDK for Terraform]
-  - icon: rocket
-    name:
+  - name:
       en: Delivery
       fr: Livraison
     tools: [GitLab CI, GitHub Actions, Renovate]
     cvOnlyTools: [Dagger]
-  - icon: activity
-    name:
+  - name:
       en: Observability
       fr: Observabilité
     tools: [Datadog, Grafana]
-  - icon: code
-    name:
+  - name:
       en: Code
       fr: Code
     tools: [Python, Java]
@@ -134,30 +127,26 @@ linkedin:
     fr: Platform Engineer | Plateformes internes pour développeurs · Kubernetes · AWS · Azure · GCP · GitOps
   about:
     en: |-
-      I build internal developer platforms: the infrastructure, delivery pipelines and self-service tools that let product teams ship without waiting on an ops ticket. I care most about developer experience. A platform is only useful if teams choose to use it.
-
-      Today I am a platform engineer on Norauto’s platform team, through Ippon Technologies. In a small team, I run the platform that 100+ developers use every day, on Kubernetes and Azure. I moved its GitLab runners to Kubernetes and its deployments to GitOps, and we are now replacing tickets with self-service.
+      I’m a platform engineer at Norauto, through Ippon Technologies. I’m in the small team that runs its developer platform, on Kubernetes and Azure, used by 100+ developers every day. I moved its GitLab runners to Kubernetes and its deployments to GitOps. Now we’re replacing the tickets with self-service.
 
       Before that:
       • I modernised CI/CD for 3 product squads and 50+ repositories: shared pipeline templates, automated dependency updates, and on-demand environments per feature.
       • I built a serverless self-service platform for S3 access on AWS. Access requests went from days to minutes.
       • I built a GCP landing zone in Terraform. New projects now start from a single form, with security baselines applied as code.
 
-      Outside work, I run a homelab (Kubernetes, Argo CD, Terraform) where I test tools before I recommend them. I also use it to explore how internal platforms can host and govern AI agents: deployment, gateways, identity and guardrails.
+      Outside work, I run a homelab (Kubernetes, Argo CD, Terraform) where I test tools before I recommend them. Next, I want to find out how to run AI agents on it safely.
 
       Stack: Terraform, Kubernetes, Argo CD, GitLab CI, Azure, AWS, GCP, Datadog.
       GitHub: https://github.com/gsuquet
     fr: |-
-      Je construis des plateformes internes pour les développeurs : l’infrastructure, les pipelines de livraison et les outils en libre-service qui permettent aux équipes produit de livrer sans attendre un ticket ops. L’expérience développeur passe avant tout. Une plateforme n’est utile que si les équipes choisissent de l’utiliser.
-
-      Aujourd’hui, je suis platform engineer dans l’équipe plateforme de Norauto, via Ippon Technologies. Dans une petite équipe, je fais tourner la plateforme que plus de 100 développeurs utilisent chaque jour, sur Kubernetes et Azure. J’ai migré ses runners GitLab vers Kubernetes et ses déploiements vers GitOps, et nous remplaçons maintenant les tickets par du libre-service.
+      Je suis platform engineer chez Norauto, via Ippon Technologies. Je fais partie de la petite équipe qui gère sa plateforme développeurs, sur Kubernetes et Azure, utilisée chaque jour par plus de 100 développeurs. J’ai migré ses runners GitLab vers Kubernetes et ses déploiements vers GitOps. Maintenant, nous remplaçons les tickets par du libre-service.
 
       Avant cela :
       • J’ai modernisé la CI/CD de 3 squads produit et de plus de 50 dépôts : modèles de pipeline partagés, mises à jour automatiques des dépendances et environnements à la demande pour chaque fonctionnalité.
       • J’ai construit une plateforme serverless en libre-service pour les accès S3 sur AWS. Les demandes d’accès sont passées de quelques jours à quelques minutes.
       • J’ai construit une landing zone GCP avec Terraform. Un nouveau projet démarre maintenant avec un seul formulaire, et les règles de sécurité de base sont appliquées sous forme de code.
 
-      En dehors du travail, je fais tourner un homelab (Kubernetes, Argo CD, Terraform) où je teste les outils avant de les recommander. Il me sert aussi à explorer comment une plateforme interne peut héberger et encadrer des agents IA : déploiement, passerelles, identité et garde-fous.
+      En dehors du travail, je fais tourner un homelab (Kubernetes, Argo CD, Terraform) où je teste les outils avant de les recommander. Ensuite, je veux voir comment y faire tourner des agents IA en toute sécurité.
 
       Stack : Terraform, Kubernetes, Argo CD, GitLab CI, Azure, AWS, GCP, Datadog.
       GitHub : https://github.com/gsuquet
