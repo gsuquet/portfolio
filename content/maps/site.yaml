@@ -75,12 +75,9 @@ planes:
           en: On merge
           fr: À chaque merge
         text:
-          en: Will put the checked files online, unchanged, when a pull request is merged.
-          fr: Mettra en ligne les fichiers vérifiés, sans les modifier, quand une pull request sera mergée.
+          en: Puts the checked files online, unchanged, when a pull request is merged.
+          fr: Met en ligne les fichiers vérifiés, sans les modifier, quand une pull request est mergée.
         repository: portfolio
-        planned:
-          en: Planned, not live yet
-          fr: Prévu, pas encore en ligne
   - title:
       en: Hosting
       fr: Hébergement
@@ -95,12 +92,9 @@ planes:
           en: Static files
           fr: Fichiers statiques
         text:
-          en: Will serve the pages from Cloudflare’s network, with no server code.
-          fr: Servira les pages depuis le réseau de Cloudflare, sans code serveur.
+          en: Serves the pages from Cloudflare’s network, with no server code.
+          fr: Sert les pages depuis le réseau de Cloudflare, sans code serveur.
         repository: portfolio
-        planned:
-          en: Planned, not live yet
-          fr: Prévu, pas encore en ligne
       - icon: shield-check
         name:
           en: Security headers
