@@ -1,0 +1,51 @@
+---
+frenchReviewed: false
+start: 2023-04
+end: 2023-10
+role:
+  en: Cloud & DevOps Intern
+  fr: Stagiaire Cloud & DevOps
+employer:
+  en: Ippon Technologies
+  fr: Ippon Technologies
+title:
+  en: THipster, an open-source Terraform tool
+  fr: THipster, un outil Terraform open source
+summary:
+  en: Co-developed THipster, an open-source tool, in Python, that makes Terraform simpler.
+  fr: Codéveloppement de THipster, un outil open source, en Python, qui simplifie Terraform.
+tools: [Python, Terraform, GCP]
+code: https://github.com/THipster/THipster
+logo: ippon
+cvLines: 1
+cv:
+  - id: terraform-tool-thipster
+    tags: [terraform, open-source]
+    text:
+      en: >-
+        Co-developed *THipster*, an open-source tool that makes Terraform simpler.
+      fr: >-
+        Codéveloppement de *THipster*, un outil open source qui simplifie Terraform.
+  - id: terraform-tool-library
+    tags: [terraform, python, gcp]
+    text:
+      en: Built THipster’s Python package, published on PyPI, on top of CDK for Terraform for GCP.
+      fr: Construction du paquet Python de THipster, publié sur PyPI et basé sur CDK for Terraform, pour GCP.
+  - id: terraform-tool-pipeline
+    tags: [ci-cd]
+    text:
+      en: Containerised the CI pipeline with Dagger.
+      fr: Conteneurisation du pipeline de CI avec Dagger.
+linkedin:
+  en: |-
+    Co-developed THipster, an open-source tool that makes Terraform simpler: shorter syntax, built-in error handling and dependency resolution, on top of CDK for Terraform.
+
+    • Built the Python package, published on PyPI, with a DSL over CDK for Terraform for GCP.
+    • Containerised the CI pipeline with Dagger.
+    • Presented the project to Ippon consultants.
+  fr: |-
+    Codéveloppement de THipster, un outil open source qui simplifie Terraform : syntaxe plus courte, gestion des erreurs intégrée et résolution des dépendances, basé sur CDK for Terraform.
+
+    • Construction du paquet Python, publié sur PyPI, avec un DSL basé sur CDK for Terraform, pour GCP.
+    • Conteneurisation du pipeline de CI avec Dagger.
+    • Présentation du projet aux consultants d’Ippon.

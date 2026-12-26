@@ -1,0 +1,269 @@
+---
+import { z } from 'zod';
+import Draft from '../../../../components/Draft.astro';
+import EmployerLogo from '../../../../components/EmployerLogo.astro';
+import Icon from '../../../../components/Icon.astro';
+import { addressOf, everyLanguage } from '../../../../page/address.ts';
+import Page from '../../../../page/Page.astro';
+import { readProfile } from '../../../../profile/index.ts';
+import { isGap, readText } from '../../../../text/index.ts';
+
+export const getStaticPaths = () =>
+  everyLanguage().flatMap(({ params, props }) => {
+    const jobs = readProfile(props.language).jobs.flatMap((job) =>
+      job.page ? [{ ...job, page: job.page }] : [],
+    );
+    return jobs.map((job, index) => ({
+      params: { ...params, job: job.slug },
+      props: { ...props, job, newer: jobs[index - 1], older: jobs[index + 1] },
+    }));
+  });
+
+const { job, language, newer, older } = Astro.props;
+const { built, client = job.client, context, heading, lead, ongoing, parts, result } = job.page;
+const labels = readText('pages/job.yaml', language, ({ text }) =>
+  z.strictObject({
+    allWork: text,
+    facts: z.strictObject({ role: text, client: text, employer: text, dates: text }),
+    context: text,
+    built: text,
+    result: text,
+    ongoing: text,
+    parts: text,
+    pager: z.strictObject({ label: text, newer: text, older: text }),
+  }),
+);
+const facts = [
+  { icon: 'user', label: labels.facts.role, fact: job.role },
+  { icon: 'building-2', label: labels.facts.client, fact: client },
+  { icon: 'briefcase', label: labels.facts.employer, fact: job.employer },
+  { icon: 'calendar', label: labels.facts.dates, fact: job.period.long },
+].filter(({ fact }) => fact);
+const neighbours = [
+  { icon: 'arrow-left', label: labels.pager.newer, neighbour: newer },
+  { icon: 'arrow-right', label: labels.pager.older, neighbour: older },
+];
+---
+
+<Page destination={{ job: job.slug }} {language} title={job.title} description={job.summary}>
+  <article>
+    <header class="band">
+      <div>
+        <a class="tap" href={addressOf('work', language)}><Icon name="arrow-left" />{labels.allWork}</a>
+        <EmployerLogo {job} />
+        <h1>{heading}</h1>
+        <p class="lead">{lead}</p>
+        <dl class="facts">
+          {facts.map(({ icon, label, fact }) => <div><dt><Icon name={icon} />{label}</dt><dd>{fact}</dd></div>)}
+        </dl>
+      </div>
+    </header>
+    <div class="band story">
+      <div>
+        <div class="sections">
+          <section><h2><Icon name="compass" size={26} />{labels.context}</h2><p class="soft">{context}</p></section>
+          <section>
+            <h2><Icon name="hammer" size={26} />{labels.built}</h2>
+            {isGap(built)
+              ? <Draft gap={built} {language} />
+              : <ul class="soft">{built.map((point) => <li>{point}</li>)}</ul>}
+          </section>
+          <section>
+            <h2><Icon name="trending-up" size={26} />{labels.result}</h2>
+            {isGap(result) ? <Draft gap={result} {language} /> : <p class="soft">{result}</p>}
+          </section>
+          {ongoing && (
+            <section>
+              <h2><Icon name="activity" size={26} />{labels.ongoing}</h2>
+              <ul class="soft">{ongoing.map((point) => <li>{point}</li>)}</ul>
+            </section>
+          )}
+        </div>
+        <section class="parts">
+          <h2>{labels.parts}</h2>
+          <p class="soft">{parts.caption}</p>
+          <dl>{parts.items.map(({ name, detail }) => <div><dt>{name}</dt><dd>{detail}</dd></div>)}</dl>
+        </section>
+      </div>
+    </div>
+  </article>
+  <div class="band pager">
+    <nav aria-label={labels.pager.label}>
+      {neighbours.map(({ icon, label, neighbour }) => neighbour && (
+        <a href={addressOf({ job: neighbour.slug }, language)}><span>{icon === 'arrow-left' && <Icon name={icon} />}{label}{icon === 'arrow-right' && <Icon name={icon} />}</span><strong>{neighbour.title}</strong></a>
+      ))}
+    </nav>
+  </div>
+</Page>
+
+<style>
+  header.band {
+    padding-block: var(--space-4) 0;
+  }
+
+  header > div,
+  .sections,
+  .sections section,
+  .parts {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+  }
+
+  header > div {
+    gap: var(--space-4);
+  }
+
+  header .tap {
+    align-self: flex-start;
+  }
+
+  h1 {
+    max-width: 26ch;
+  }
+
+  .lead {
+    max-width: 56ch;
+    color: var(--text);
+    font-size: var(--size-lead);
+    line-height: 1.45;
+  }
+
+  dt {
+    color: var(--heading);
+    font-weight: 600;
+  }
+
+  dt,
+  dd {
+    overflow-wrap: anywhere;
+  }
+
+  dd {
+    color: var(--soft);
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: var(--space-3) var(--space-5);
+    padding-block: var(--space-4);
+    border-block: 1px solid var(--line);
+  }
+
+  .facts dt {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--soft);
+    font-size: var(--size-small);
+    font-weight: 400;
+  }
+
+  .facts dd {
+    color: var(--heading);
+    font-weight: 600;
+  }
+
+  .story > div {
+    display: grid;
+    gap: var(--space-5) var(--space-7);
+  }
+
+  .sections {
+    gap: var(--space-5);
+  }
+
+  .sections h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    overflow-wrap: anywhere;
+  }
+
+  .sections h2 :global(svg) {
+    color: var(--link);
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-left: 20px;
+  }
+
+  .parts h2 {
+    font-size: var(--size-subheading);
+  }
+
+  .parts dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--space-3);
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--line);
+  }
+
+  .pager {
+    padding-top: 0;
+  }
+
+  nav {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  nav a {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-1);
+    min-height: 88px;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--control);
+    border-radius: var(--radius-layer);
+    color: var(--heading);
+    line-height: 1.35;
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    background: var(--raised);
+  }
+
+  nav span {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--soft);
+    font-size: var(--size-small);
+  }
+
+  nav strong {
+    overflow-wrap: anywhere;
+    font-size: var(--size-intro);
+    font-weight: 600;
+  }
+
+  @media (min-width: 48rem) {
+    nav {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    nav a + a {
+      text-align: right;
+    }
+
+    nav a + a span {
+      justify-content: flex-end;
+    }
+  }
+
+  @media (min-width: 70rem) {
+    .story > div {
+      grid-template-columns: 1.4fr 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,31 @@
+---
+interface Props {
+  name: string;
+  file: string;
+}
+
+const { name, file } = Astro.props;
+---
+
+<section class="band" id={name}>
+  <div>
+    <h2>{name}</h2>
+    <code>{file}</code>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .band {
+    border-top: 1px solid var(--line);
+  }
+
+  .band > div {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  code {
+    color: var(--soft);
+  }
+</style>

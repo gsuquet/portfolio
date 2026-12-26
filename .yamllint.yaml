@@ -1,0 +1,15 @@
+---
+extends: default
+ignore: |
+  /.mise/locks/
+  node_modules/
+rules:
+  comments:
+    min-spaces-from-content: 1
+  line-length:
+    max: 120
+    ignore: |
+      /content/
+      /.pre-commit-config.yaml
+  truthy:
+    check-keys: false

@@ -1,0 +1,83 @@
+---
+import { z } from 'zod';
+import Button from '../../../components/Button.astro';
+import Draft from '../../../components/Draft.astro';
+import Icon from '../../../components/Icon.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Stack from '../../../components/Stack.astro';
+import { addressOf, everyLanguage } from '../../../page/address.ts';
+import Page from '../../../page/Page.astro';
+import { readProfile } from '../../../profile/index.ts';
+import { isGap, readText } from '../../../text/index.ts';
+
+export const getStaticPaths = everyLanguage;
+
+const { language } = Astro.props;
+const { projects } = readProfile(language);
+const copy = readText('pages/projects.yaml', language, ({ text }) =>
+  z.strictObject({ title: text, introduction: text, exploreMap: text, planned: text, code: text }),
+);
+---
+
+<Page destination="projects" {language} title={copy.title} description={copy.introduction}>
+  <PageHead heading={copy.title} introduction={copy.introduction} />
+  {projects.map(({ code, description, map, parts, planned, slug, status, title }) => (
+    <section class="band project" id={slug}>
+      <div>
+        <div class="text">
+          <h2>{title}</h2>
+          <p class="soft">{description}</p>
+          {isGap(status) ? <Draft gap={status} {language} /> : status && <p class="soft">{status}</p>}
+          {(map || code) && (
+            <div class="links">
+              {map && <Button href={addressOf(map, language)} icon="arrow">{copy.exploreMap}</Button>}
+              {code && <a class="tap" href={code}><Icon name="github" />{copy.code}</a>}
+            </div>
+          )}
+        </div>
+        <Stack layers={parts} caption={planned ? copy.planned : undefined} {planned} />
+      </div>
+    </section>
+  ))}
+</Page>
+
+<style>
+  .project:nth-of-type(even) {
+    background: var(--raised);
+  }
+
+  .project > div {
+    display: grid;
+    align-items: center;
+    gap: var(--space-5) var(--space-6);
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 1.25rem + 1.45vw, 2.375rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  @media (min-width: 62.5rem) {
+    .project > div {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .project:nth-of-type(odd) .text {
+      order: 1;
+    }
+  }
+</style>

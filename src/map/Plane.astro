@@ -1,0 +1,199 @@
+---
+import Icon from '../components/Icon.astro';
+import ToolLogo from '../components/ToolLogo.astro';
+import type { Plane } from './read.ts';
+
+interface Props extends Plane {
+  inPlace: string;
+}
+
+const { title, note, boxes, inPlace } = Astro.props;
+---
+
+<section>
+  <div>
+    <h2>{title}</h2>
+    <p>{note}</p>
+  </div>
+  <div class:list={['boxes', { quartet: boxes.length === 4, pair: boxes.length === 2 }]}>
+    {boxes.map(({ icon, name, detail, text, repository, planned }) => (
+      <details class:list={{ planned }}>
+        <summary>
+          <strong>{icon ? <Icon name={icon} size={20} /> : <ToolLogo tool={name} />}{name}</strong>
+          <span>{detail}</span>
+          {planned && <span class="unseen">{planned}</span>}
+          <Icon name="chevron-down" />
+        </summary>
+        <div class="more">
+          <strong>{name}</strong>
+          <span class="status">{planned ?? inPlace}</span>
+          <p>{text}</p>
+          {repository && (
+            <a class="tap" href={`https://github.com/gsuquet/${repository}`}><Icon name="github" />gsuquet/{repository}</a>
+          )}
+        </div>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  section {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: 8px;
+    padding: var(--space-4);
+    border-radius: var(--radius-layer);
+    background: var(--tone);
+    box-shadow: 0 8px 0 var(--edge);
+    color: var(--on-tone);
+  }
+
+  h2 {
+    color: inherit;
+    font-size: var(--size-intro);
+    line-height: 1.35;
+  }
+
+  section > div > p {
+    font-size: var(--size-small);
+    line-height: 1.5;
+  }
+
+  .boxes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: dense;
+    gap: var(--space-2);
+  }
+
+  summary {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 72px;
+    padding: var(--space-2) calc(var(--space-4) + var(--space-2)) var(--space-2) var(--space-3);
+    border: 2px solid var(--on-tone);
+    border-radius: var(--radius-box);
+    background: var(--ink);
+    color: #ffffff;
+    cursor: pointer;
+    line-height: 1.35;
+    list-style: none;
+  }
+
+  summary > :global(svg) {
+    position: absolute;
+    top: calc(50% - 9px);
+    right: var(--space-2);
+  }
+
+  .planned > summary {
+    border-style: dashed;
+    background: transparent;
+    color: var(--on-tone);
+  }
+
+  [open] > summary {
+    border-color: var(--ink);
+    background: #ffffff;
+    color: var(--ink);
+  }
+
+  [open] > summary > :global(svg) {
+    transform: rotate(180deg);
+  }
+
+  @supports selector(::details-content) {
+    details {
+      display: contents;
+    }
+
+    details::details-content {
+      grid-column: 1 / -1;
+    }
+
+    details:not([open])::details-content {
+      position: absolute;
+    }
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:focus-visible {
+    outline-color: var(--on-tone);
+    outline-offset: 2px;
+  }
+
+  summary strong {
+    overflow-wrap: anywhere;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: 600;
+  }
+
+  summary span,
+  .status {
+    font-size: var(--size-small);
+    line-height: 1.4;
+  }
+
+  .more {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    border-radius: var(--radius-box);
+    background: #ffffff;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  .more strong {
+    font-size: var(--size-intro);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .more p {
+    max-width: 66ch;
+  }
+
+  .status {
+    font-weight: 600;
+  }
+
+  .more a {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .more a:focus-visible {
+    outline-color: var(--ink);
+  }
+
+  @container (min-width: 27.5rem) {
+    .boxes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @container (min-width: 40rem) {
+    .boxes:not(.quartet, .pair) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @container (min-width: 45rem) {
+    .boxes.quartet {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

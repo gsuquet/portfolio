@@ -1,0 +1,27 @@
+---
+import { employerLogo } from './logos.ts';
+
+interface Props {
+  job: { logo?: string | undefined; logoFilled: boolean; company: string };
+}
+
+const { company, logo, logoFilled } = Astro.props.job;
+---
+
+{logo && (
+  <img class:list={{ filled: logoFilled }} src={employerLogo(logo)} alt={company} width="136" height="48">
+)}
+
+<style>
+  img {
+    display: block;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-layer);
+    background: #ffffff;
+  }
+
+  .filled {
+    padding: 0;
+  }
+</style>

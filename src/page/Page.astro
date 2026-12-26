@@ -1,0 +1,86 @@
+---
+import './tokens.css';
+import './base.css';
+import regular from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
+import medium from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2?url';
+import semibold from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2?url';
+import { type Language, languages } from '../text/index.ts';
+import { addressOf, type Destination } from './address.ts';
+import { readInterface } from './interface.ts';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
+
+interface Props {
+  destination?: Destination;
+  language: Language;
+  title: string;
+  description: string;
+}
+
+const { destination, language, title, description } = Astro.props;
+const { skip } = readInterface(language);
+const absolute = (target: Destination, to: Language) =>
+  new URL(addressOf(target, to), Astro.site).href;
+const fullTitle = destination === 'home' ? title : `${title} | Gabriel Suquet`;
+---
+
+<!doctype html>
+<html lang={language}>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script is:inline src="/theme.js"></script>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description}>
+    <meta name="theme-color" content="#f4f7fc" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0e1a33" media="(prefers-color-scheme: dark)">
+    {[regular, medium, semibold].map((font) => (
+      <link rel="preload" href={font} as="font" type="font/woff2" crossorigin>
+    ))}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    {destination ? (
+      <>
+        <link rel="canonical" href={absolute(destination, language)}>
+        {languages.map((other) => (
+          <link rel="alternate" hreflang={other} href={absolute(destination, other)}>
+        ))}
+        <link rel="alternate" hreflang="x-default" href={absolute(destination, 'en')}>
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Gabriel Suquet">
+        <meta property="og:title" content={title}>
+        <meta property="og:description" content={description}>
+        <meta property="og:url" content={absolute(destination, language)}>
+        <meta property="og:locale" content={language === 'en' ? 'en_GB' : 'fr_FR'}>
+        <meta property="og:image" content={new URL('/social.png', Astro.site).href}>
+        <meta property="og:image:alt" content="Gabriel Suquet, Platform Engineer">
+        <meta name="twitter:card" content="summary_large_image">
+      </>
+    ) : (
+      <meta name="robots" content="noindex">
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#content">{skip}</a>
+    <SiteHeader {destination} {language} />
+    <main id="content">
+      <slot />
+    </main>
+    <SiteFooter {language} />
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    z-index: 1;
+    top: var(--space-2);
+    left: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-box);
+    background: var(--ground);
+  }
+
+  .skip:not(:focus) {
+    clip-path: inset(50%);
+  }
+</style>

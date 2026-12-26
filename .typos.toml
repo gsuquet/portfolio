@@ -1,0 +1,2 @@
+[files]
+extend-exclude = [".mise/locks/", "content/", "package-lock.json", "*.svg"]

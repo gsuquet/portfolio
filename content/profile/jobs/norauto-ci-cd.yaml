@@ -1,0 +1,142 @@
+---
+frenchReviewed: false
+start: 2024-07
+end: 2025-01
+role:
+  en: DevOps Engineer
+  fr: DevOps Engineer
+client: Norauto
+employer:
+  en: Ippon Technologies
+  fr: Ippon Technologies
+title:
+  en: CI/CD for 50+ repositories
+  fr: CI/CD pour plus de 50 dépôts
+summary:
+  en: >-
+    A modernised delivery platform for 3 product squads: shared pipeline templates, automatic dependency updates and an
+    environment per feature.
+  fr: >-
+    Une plateforme de livraison modernisée pour 3 squads produit : modèles de pipeline partagés, mises à jour
+    automatiques des dépendances et un environnement par fonctionnalité.
+tools: [Renovate, Docker, Kubernetes]
+icon: workflow
+layer:
+  en: Norauto, 2024
+  fr: Norauto, 2024
+page:
+  heading:
+    en: A faster delivery platform for Norauto’s squads
+    fr: Une plateforme de livraison plus rapide pour les squads de Norauto
+  lead:
+    en: Three product squads and more than 50 repositories now share one way to build, update and test.
+    fr: >-
+      Trois squads produit et plus de 50 dépôts partagent maintenant une même façon de construire, mettre à jour et
+      tester.
+  context:
+    en: >-
+      Each repository carried its own copy of the pipelines, and squads shared one development environment, so they
+      blocked each other.
+    fr: >-
+      Chaque dépôt avait sa propre copie des pipelines, et les squads partageaient un seul environnement de
+      développement : elles se bloquaient les unes les autres.
+  built:
+    - en: Removed redundant pipeline runs and fixed cache and artefact use across all repositories.
+      fr: Suppression des exécutions de pipeline redondantes et correction de l’usage du cache et des artefacts.
+    - en: Introduced shared pipeline templates, so squads maintain one definition.
+      fr: Mise en place de modèles de pipeline partagés, pour que les squads maintiennent une seule définition.
+    - en: Rolled out Renovate on every repository.
+      fr: Déploiement de Renovate sur tous les dépôts.
+    - en: Replaced the shared environment with on-demand environments per feature.
+      fr: Remplacement de l’environnement partagé par des environnements à la demande, un par fonctionnalité.
+    - en: >-
+        Slimmed and hardened Docker images, added pod autoscaling and moved runtime configuration out of deployment
+        artefacts.
+      fr: >-
+        Images Docker allégées et durcies, autoscaling des pods et configuration d’exécution sortie des artefacts de
+        déploiement.
+    - en: Defined one Git branching strategy for all squads.
+      fr: Définition d’une stratégie de branches Git commune à toutes les squads.
+  result:
+    en: Squads no longer block each other, CI uses less compute and builds are slightly faster.
+    fr: Les squads ne se bloquent plus, la CI consomme moins de ressources et les builds sont un peu plus rapides.
+  parts:
+    caption:
+      en: What the squads see, and what they share
+      fr: Ce que les squads voient, et ce qu’elles partagent
+    items:
+      - name:
+          en: Environments
+          fr: Environnements
+        detail:
+          en: On demand, per feature
+          fr: À la demande, par fonctionnalité
+      - name:
+          en: Runtime
+          fr: Exécution
+        detail:
+          en: Autoscaling, slim images
+          fr: Autoscaling, images légères
+      - name:
+          en: Dependencies
+          fr: Dépendances
+        detail:
+          en: Renovate
+          fr: Renovate
+      - name:
+          en: Pipelines
+          fr: Pipelines
+        detail:
+          en: Shared templates
+          fr: Modèles partagés
+logo: norauto
+logoFilled: true
+cvLines: 2
+cv:
+  - id: ci-cd-scope
+    tags: [ci-cd]
+    text:
+      en: Modernised the delivery platform for *3 product squads* and *50+ repositories*.
+      fr: Modernisation de la plateforme de livraison de *3 squads produit* et de *plus de 50 dépôts*.
+  - id: ci-cd-templates
+    tags: [ci-cd]
+    text:
+      en: Introduced shared pipeline templates and fixed caching, which cut build times and CI compute.
+      fr: >-
+        Modèles de pipeline partagés et correction du cache, ce qui a réduit les temps de build et les ressources de CI.
+  - id: ci-cd-environments
+    tags: [ci-cd, self-service]
+    text:
+      en: Replaced a shared development environment with on-demand ones per feature.
+      fr: Remplacement d’un environnement de développement partagé par des environnements à la demande.
+  - id: ci-cd-renovate
+    tags: [ci-cd, security]
+    text:
+      en: Rolled out Renovate, so dependency updates are automatic.
+      fr: Déploiement de Renovate, pour des mises à jour de dépendances automatiques.
+  - id: ci-cd-runtime
+    tags: [kubernetes, security]
+    text:
+      en: Slimmed and hardened Docker images, and added pod autoscaling.
+      fr: Images Docker allégées et durcies, et autoscaling des pods.
+linkedin:
+  en: |-
+    Modernised the delivery platform for 3 product squads and 50+ repositories.
+
+    • Removed redundant pipeline runs and fixed cache and artefact use across all repositories, which cut build times and CI compute.
+    • Introduced shared pipeline templates, so squads maintain one definition instead of many copies.
+    • Rolled out Renovate on every repository. Dependency updates are now automatic.
+    • Replaced a shared development environment with on-demand environments per feature, so teams no longer block each other.
+    • Slimmed and hardened Docker images.
+    • Added pod autoscaling and moved runtime configuration out of deployment artefacts.
+    • Defined one Git branching strategy for all squads.
+  fr: |-
+    Modernisation de la plateforme de livraison de 3 squads produit et de plus de 50 dépôts.
+
+    • Suppression des exécutions de pipeline redondantes et correction de l’usage du cache et des artefacts dans tous les dépôts, ce qui a réduit les temps de build et les ressources de CI.
+    • Mise en place de modèles de pipeline partagés : les squads maintiennent une seule définition au lieu de nombreuses copies.
+    • Déploiement de Renovate sur tous les dépôts. Les mises à jour de dépendances sont maintenant automatiques.
+    • Remplacement d’un environnement de développement partagé par des environnements à la demande, un par fonctionnalité : les équipes ne se bloquent plus.
+    • Images Docker allégées et durcies.
+    • Autoscaling des pods et configuration d’exécution sortie des artefacts de déploiement.
+    • Définition d’une stratégie de branches Git commune à toutes les squads.

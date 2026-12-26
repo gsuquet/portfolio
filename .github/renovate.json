@@ -1,0 +1,58 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "configMigration": true,
+  "description": "Every dependency is pinned exactly. Patch and minor development tools merge themselves once the required checks pass; a person merges everything that ships in the site or deploys it.",
+  "extends": [
+    "config:best-practices",
+    "helpers:pinGitHubActionDigestsToSemver",
+    ":enablePreCommit",
+    ":gitSignOff",
+    ":rebaseStalePrs",
+    ":semanticCommits",
+    ":semanticCommitScope(deps)"
+  ],
+  "internalChecksFilter": "strict",
+  "labels": ["renovate"],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["* * * * 1"]
+  },
+  "minimumReleaseAge": "3 days",
+  "packageRules": [
+    {
+      "dependencyDashboardApproval": true,
+      "description": "Major updates wait for approval on the Dependency Dashboard",
+      "matchUpdateTypes": ["major"]
+    },
+    {
+      "automerge": true,
+      "automergeStrategy": "squash",
+      "description": "Development tools: one weekly pull request",
+      "groupName": "dev tools",
+      "groupSlug": "dev-tools",
+      "matchManagers": ["mise", "github-actions"],
+      "matchPackageNames": [
+        "!node",
+        "!actions/checkout",
+        "!actions/download-artifact",
+        "!actions/upload-artifact",
+        "!jdx/mise-action"
+      ],
+      "matchUpdateTypes": ["patch", "minor"],
+      "semanticCommitScope": "tools"
+    },
+    {
+      "description": "The engines are a minimum, not a pin",
+      "enabled": false,
+      "matchDepTypes": ["engines"]
+    }
+  ],
+  "rangeStrategy": "pin",
+  "schedule": ["* * * * 1"],
+  "timezone": "Europe/Paris",
+  "vulnerabilityAlerts": {
+    "labels": ["renovate", "security"],
+    "minimumReleaseAge": null,
+    "schedule": ["at any time"]
+  }
+}

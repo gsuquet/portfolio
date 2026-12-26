@@ -1,0 +1,338 @@
+---
+frenchReviewed: false
+planes:
+  - title:
+      en: Developer control plane
+      fr: Plan de contrôle des développeurs
+    note:
+      en: Where a change starts
+      fr: Là où commence un changement
+    boxes:
+      - icon: folder-git-2
+        name:
+          en: Infra repository
+          fr: Dépôt infra
+        detail:
+          en: Clusters and catalogue
+          fr: Clusters et catalogue
+        text:
+          en: >-
+            One file per cluster lists the components it runs. The same repository holds the Terraform that creates
+            the cluster and the Helm charts it can use.
+          fr: >-
+            Un fichier par cluster liste les composants qu’il exécute. Le même dépôt contient le Terraform qui crée le
+            cluster et les charts Helm qu’il peut utiliser.
+        repository: infra
+      - icon: users
+        name:
+          en: Tenant repository
+          fr: Dépôt des tenants
+        detail:
+          en: Applications
+          fr: Applications
+        text:
+          en: Each application team, or tenant, deploys from its own folder here, without cluster-wide access.
+          fr: >-
+            Chaque équipe applicative, ou tenant, déploie depuis son propre dossier, sans accès à l’ensemble du
+            cluster.
+        repository: gitops-tenants
+      - icon: git-pull-request
+        name:
+          en: Pull requests
+          fr: Pull requests
+        detail:
+          en: The only way in
+          fr: La seule entrée
+        text:
+          en: >-
+            Every change is reviewed as a pull request. Merging to main is the deployment, and nothing is changed by
+            hand in a cluster.
+          fr: >-
+            Chaque changement passe par une pull request. Le merge sur main vaut déploiement, et rien n’est modifié à
+            la main dans un cluster.
+        repository: gitops-platform
+      - icon: terminal
+        name:
+          en: mise tasks
+          fr: Tâches mise
+        detail:
+          en: One command per job
+          fr: Une commande par tâche
+        text:
+          en: >-
+            The same pinned tools and tasks run on a laptop and in CI, from creating a cluster to promoting a
+            component.
+          fr: >-
+            Les mêmes outils et tâches, aux versions figées, tournent sur un portable et en CI, de la création d’un
+            cluster à la promotion d’un composant.
+        repository: infra
+  - title:
+      en: Integration and delivery plane
+      fr: Plan d’intégration et de livraison
+    note:
+      en: Turns a merged change into running software
+      fr: Transforme un changement mergé en logiciel qui tourne
+    boxes:
+      - name:
+          en: GitHub Actions
+          fr: GitHub Actions
+        detail:
+          en: Checks and renders
+          fr: Vérifie et génère
+        text:
+          en: >-
+            Checks each change, then renders the Helm charts into plain manifests and commits them to the pull
+            request.
+          fr: >-
+            Vérifie chaque changement, puis transforme les charts Helm en manifestes simples et les ajoute à la pull
+            request.
+        repository: gitops-platform
+      - icon: files
+        name:
+          en: Rendered manifests
+          fr: Manifestes générés
+        detail:
+          en: What each cluster runs
+          fr: Ce qu’exécute chaque cluster
+        text:
+          en: The exact files each cluster applies. CI proves that they match the commit they were rendered from.
+          fr: >-
+            Les fichiers exacts que chaque cluster applique. La CI prouve qu’ils correspondent au commit dont ils sont
+            issus.
+        repository: gitops-platform
+      - icon: arrow-up-from-line
+        name:
+          en: Promotion
+          fr: Promotion
+        detail:
+          en: Cluster to cluster
+          fr: De cluster en cluster
+        text:
+          en: One command opens the pull request that moves one component to one cluster.
+          fr: Une commande ouvre la pull request qui promeut un composant sur un cluster.
+        repository: infra
+      - name:
+          en: Argo CD
+          fr: Argo CD
+        detail:
+          en: Syncs from Git
+          fr: Synchronise depuis Git
+        text:
+          en: One per cluster. It applies what is in Git and also manages itself.
+          fr: Un par cluster. Il applique ce qui est dans Git et se gère aussi lui-même.
+        repository: gitops-platform
+      - name:
+          en: Renovate
+          fr: Renovate
+        detail:
+          en: Keeps versions fresh
+          fr: Garde les versions à jour
+        text:
+          en: A self-hosted Renovate opens dependency updates across the repositories.
+          fr: Un Renovate auto-hébergé propose les mises à jour de dépendances dans tous les dépôts.
+        repository: renovate-bot
+      - icon: package
+        name:
+          en: Kargo
+          fr: Kargo
+        detail:
+          en: Automatic promotion
+          fr: Promotion automatique
+        text:
+          en: >-
+            Will promote components from cluster to cluster without a person at the keyboard. It is written, and
+            tested offline only.
+          fr: >-
+            Fera passer les composants de cluster en cluster sans intervention humaine. Le code est écrit, mais testé
+            hors ligne seulement.
+        repository: infra
+        planned:
+          en: Next, not running yet
+          fr: Prochaine étape, pas encore en service
+  - title:
+      en: Resource plane
+      fr: Plan des ressources
+    note:
+      en: What everything runs on
+      fr: Ce sur quoi tout repose
+    boxes:
+      - icon: container
+        name:
+          en: kind
+          fr: kind
+        detail:
+          en: Local clusters
+          fr: Clusters locaux
+        text:
+          en: >-
+            Two local clusters, where each change gets its first test. One command creates a cluster and one removes
+            it.
+          fr: >-
+            Deux clusters locaux, où chaque changement est testé en premier. Une commande crée un cluster, une autre
+            le supprime.
+        repository: infra
+      - name:
+          en: Talos Linux
+          fr: Talos Linux
+        detail:
+          en: Home cluster
+          fr: Cluster à la maison
+        text:
+          en: >-
+            The home cluster: one Raspberry Pi running Talos, created with Terraform.
+          fr: >-
+            Le cluster à la maison : un Raspberry Pi sous Talos, créé avec Terraform.
+        repository: infra
+        planned:
+          en: Being set up
+          fr: En cours d’installation
+      - name:
+          en: GKE
+          fr: GKE
+        detail:
+          en: Cloud cluster
+          fr: Cluster dans le cloud
+        text:
+          en: A cluster on Google Cloud, built from the same catalogue.
+          fr: Un cluster sur Google Cloud, construit à partir du même catalogue.
+        repository: infra
+        planned:
+          en: Next, not running yet
+          fr: Prochaine étape, pas encore en service
+      - name:
+          en: Cilium
+          fr: Cilium
+        detail:
+          en: Cluster network
+          fr: Réseau du cluster
+        text:
+          en: Connects the pods, replaces kube-proxy and encrypts traffic between nodes with WireGuard.
+          fr: Relie les pods, remplace kube-proxy et chiffre le trafic entre les nœuds avec WireGuard.
+        repository: infra
+      - icon: door-open
+        name:
+          en: Gateway API
+          fr: Gateway API
+        detail:
+          en: Ways in
+          fr: Points d’entrée
+        text:
+          en: The standard way to route traffic to applications, served by Cilium.
+          fr: L’API standard pour acheminer le trafic vers les applications, mise en œuvre par Cilium.
+        repository: infra
+      - name:
+          en: Cloudflare
+          fr: Cloudflare
+        detail:
+          en: DNS, storage, access
+          fr: DNS, stockage, accès
+        text:
+          en: >-
+            Manages the domains, stores the Terraform state and backups in R2, and sets the access rules. All in
+            Terraform.
+          fr: >-
+            Gère les domaines, stocke l’état Terraform et les sauvegardes dans R2, et définit les règles d’accès. Le
+            tout en Terraform.
+        repository: infra
+  - title:
+      en: Security plane
+      fr: Plan de sécurité
+    note:
+      en: Who and what is allowed
+      fr: Ce qui est autorisé, et à qui
+    aside: true
+    boxes:
+      - icon: shield-check
+        name:
+          en: Pod Security
+          fr: Pod Security
+        detail:
+          en: Restricted by default
+          fr: Restreint par défaut
+        text:
+          en: Platform and tenant namespaces enforce the restricted level. Cilium’s is the one exception.
+          fr: >-
+            Les namespaces de la plateforme et des tenants imposent le niveau restricted. Celui de Cilium est la seule
+            exception.
+        repository: infra
+      - icon: badge-check
+        name:
+          en: cert-manager
+          fr: cert-manager
+        detail:
+          en: Certificates
+          fr: Certificats
+        text:
+          en: Issues certificates inside each cluster.
+          fr: Émet les certificats dans chaque cluster.
+        repository: infra
+      - icon: lock
+        name:
+          en: Signed commits
+          fr: Commits signés
+        detail:
+          en: And secret scanning
+          fr: Et détection de secrets
+        text:
+          en: The deployment repository accepts signed commits only, and CI scans every change for secrets.
+          fr: >-
+            Le dépôt de déploiement n’accepte que des commits signés, et la CI cherche des secrets dans chaque
+            changement.
+        repository: gitops-platform
+      - icon: key-round
+        name:
+          en: External Secrets
+          fr: External Secrets
+        detail:
+          en: From Proton Pass
+          fr: Depuis Proton Pass
+        text:
+          en: Serves each secret only to the namespaces granted it.
+          fr: Ne fournit chaque secret qu’aux namespaces autorisés.
+        repository: infra
+        planned:
+          en: Next, not running yet
+          fr: Prochaine étape, pas encore en service
+  - title:
+      en: Observability plane
+      fr: Plan d’observabilité
+    note:
+      en: How I know it works
+      fr: Comment je sais que tout fonctionne
+    aside: true
+    boxes:
+      - icon: circle-check
+        name:
+          en: Deployed statuses
+          fr: Statuts de déploiement
+        detail:
+          en: On every commit
+          fr: Sur chaque commit
+        text:
+          en: Argo CD reports on each commit whether the cluster runs it and is healthy.
+          fr: Argo CD indique sur chaque commit si le cluster l’exécute et s’il est en bonne santé.
+        repository: infra
+      - icon: waypoints
+        name:
+          en: Hubble
+          fr: Hubble
+        detail:
+          en: Network flows
+          fr: Flux réseau
+        text:
+          en: Shows which services talk to each other inside a cluster.
+          fr: Montre quels services communiquent entre eux dans un cluster.
+        repository: infra
+      - icon: chart-line
+        name:
+          en: Metrics and logs
+          fr: Métriques et logs
+        detail:
+          en: Tools to choose
+          fr: Outils à choisir
+        text:
+          en: The tools are not chosen yet.
+          fr: Les outils ne sont pas encore choisis.
+        planned:
+          en: Next, not running yet
+          fr: Prochaine étape, pas encore en service

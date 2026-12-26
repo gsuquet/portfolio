@@ -1,0 +1,340 @@
+@page {
+  size: A4;
+  margin: 0;
+}
+
+:root {
+  --ink: #111827;
+  --navy: #233f78;
+  --blue: #2a4f96;
+  --cobalt: #3b62ac;
+  --azure: #6b97df;
+  --sky: #a9c7f7;
+  --pale: #e8effc;
+  --coral: #ff9a76;
+  --peach: #ffe6dc;
+  --result: #ffd3c2;
+  --grey: #4a5568;
+  --side: 44px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  color: var(--ink);
+  font:
+    400 11.6px / 1.36 "IBM Plex Sans",
+    sans-serif;
+}
+
+strong,
+h1,
+h2,
+h3 {
+  font-weight: 600;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  flex: none;
+  object-fit: contain;
+}
+
+header {
+  padding: 14px var(--side);
+  background: var(--navy);
+  color: #ffffff;
+}
+
+header::after {
+  display: block;
+  height: 16px;
+  margin: 14px calc(-1 * var(--side)) -14px;
+  background: linear-gradient(
+    var(--cobalt) 25%,
+    var(--azure) 25% 50%,
+    var(--sky) 50% 75%,
+    var(--coral) 75%
+  );
+  content: "";
+}
+
+.identity,
+.line,
+.heading,
+.certification,
+address span,
+.cards li {
+  display: flex;
+  align-items: center;
+}
+
+.identity {
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+h1 {
+  font-size: 37px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.title {
+  color: var(--sky);
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+address {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 2px;
+  font-size: 11.8px;
+  font-style: normal;
+}
+
+address span {
+  gap: 7px;
+}
+
+a {
+  color: inherit;
+}
+
+.contact-icon {
+  width: 12px;
+  height: 12px;
+}
+
+.summary {
+  margin-top: 10px;
+  font-size: 12.2px;
+  line-height: 1.45;
+}
+
+main,
+.experience {
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  gap: 8px;
+  padding: 9px var(--side) 12px;
+}
+
+.experience {
+  gap: 6px;
+}
+
+.heading {
+  gap: 12px;
+}
+
+.heading::after {
+  order: 1;
+  flex: 1;
+  height: 2px;
+  background: var(--sky);
+  content: "";
+}
+
+h2 {
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.heading h2,
+.background h2 {
+  padding: 3px 12px;
+  border-radius: 5px;
+}
+
+.heading h2 {
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.key {
+  display: flex;
+  order: 2;
+  gap: 8px;
+  font-size: 11.2px;
+}
+
+mark {
+  margin: 0 -1px;
+  padding: 0 2px;
+  border-radius: 3px;
+  background: var(--result);
+  color: inherit;
+}
+
+.tool,
+.employer,
+.company,
+.cards h3 {
+  color: var(--blue);
+}
+
+article {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 1px 10px 1px 12px;
+  border-left: 5px solid var(--sky);
+}
+
+.current {
+  padding-block: 5px;
+  border-color: var(--coral);
+  border-radius: 0 6px 6px 0;
+  background: var(--pale);
+}
+
+.company {
+  flex: 0 0 80px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.logo {
+  width: 80px;
+  height: 30px;
+  object-position: left center;
+}
+
+article:not(:has(ul)) .logo {
+  height: 22px;
+}
+
+.job {
+  flex: 1;
+  min-width: 0;
+}
+
+.line {
+  gap: 10px;
+}
+
+.line h3 {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.7px;
+  line-height: 1.4;
+}
+
+.tools {
+  display: flex;
+  gap: 5px;
+}
+
+.tool-icon {
+  width: 17px;
+  height: 14px;
+}
+
+.via,
+.period {
+  color: var(--grey);
+  font-weight: 400;
+}
+
+.period {
+  white-space: nowrap;
+}
+
+.job ul {
+  padding-left: 14px;
+  list-style: disc;
+}
+
+.skills {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-inline: calc(-1 * var(--side));
+  padding: 9px var(--side) 11px;
+  background: var(--pale);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1.35fr 0.8fr 1.15fr;
+  gap: 7px;
+}
+
+.cards div {
+  padding: 5px 10px 6px;
+  border-top: 3px solid var(--azure);
+  border-radius: 5px;
+  background: #ffffff;
+}
+
+.cards h3 {
+  margin-bottom: 3px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.cards ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 9px;
+}
+
+.cards li {
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.cards .tool-icon {
+  width: 16px;
+  height: 13px;
+}
+
+.project {
+  padding: 6px 12px;
+  border-left: 5px solid var(--coral);
+  border-radius: 0 6px 6px 0;
+  background: var(--peach);
+}
+
+.background {
+  display: grid;
+  grid-template-columns: 1.15fr 1.1fr 1.1fr;
+  gap: 20px;
+}
+
+.background section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.background h2 {
+  margin-bottom: 2px;
+  background: var(--sky);
+}
+
+.certification {
+  gap: 9px;
+}
+
+.certification .tool-icon {
+  width: 27px;
+  height: 24px;
+}

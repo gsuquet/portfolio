@@ -1,0 +1,130 @@
+---
+frenchReviewed: false
+start: 2024-01
+end: 2024-06
+role:
+  en: Cloud & DevOps Engineer
+  fr: Cloud & DevOps Engineer
+client: Decathlon
+employer:
+  en: Ippon Technologies
+  fr: Ippon Technologies
+title:
+  en: Self-service S3 access
+  fr: Accès S3 en libre-service
+summary:
+  en: A serverless platform that grants data teams access to AWS S3. Requests went from days to minutes.
+  fr: >-
+    Une plateforme serverless qui donne aux équipes data l’accès à AWS S3. Les demandes sont passées de quelques jours à
+    quelques minutes.
+tools:
+  - AWS
+  - S3
+  - Step Functions
+  - EventBridge
+  - Lambda
+  - Python
+  - DynamoDB
+  - Aurora Serverless
+  - GitHub Actions
+icon: database
+layer:
+  en: Decathlon, 2024
+  fr: Decathlon, 2024
+page:
+  heading:
+    en: Self-service S3 access for Decathlon’s data teams
+    fr: Des accès S3 en libre-service pour les équipes data de Decathlon
+  lead:
+    en: Access requests went from days to minutes, with no manual step for operations.
+    fr: >-
+      Les demandes d’accès sont passées de quelques jours à quelques minutes, sans action manuelle des équipes
+      d’exploitation.
+  context:
+    en: >-
+      Decathlon’s data teams need access to data stored in AWS S3. Someone in operations had to act on each request.
+    fr: >-
+      Les équipes data de Decathlon ont besoin d’accéder à des données stockées dans AWS S3. Une personne de l’exploitation
+      devait traiter chaque demande.
+  built:
+    - en: Built the foundation of a serverless platform that grants access on request.
+      fr: Construction du socle d’une plateforme serverless qui accorde les accès à la demande.
+    - en: Designed an event-driven access workflow with Step Functions and EventBridge.
+      fr: Conception d’un workflow d’accès événementiel avec Step Functions et EventBridge.
+    - en: Wrote the backend in Python on Lambda, with DynamoDB and Aurora Serverless.
+      fr: Écriture du backend en Python sur Lambda, avec DynamoDB et Aurora Serverless.
+    - en: Set up CI/CD with GitHub Actions.
+      fr: Mise en place de la CI/CD avec GitHub Actions.
+  result:
+    en: Decathlon’s internal team adopted the foundation and extended it.
+    fr: L’équipe interne de Decathlon a adopté ce socle et l’a étendu.
+  parts:
+    caption:
+      en: From the access request to how it ships
+      fr: De la demande d’accès à la livraison
+    items:
+      - name:
+          en: Access workflow
+          fr: Workflow d’accès
+        detail:
+          en: Step Functions, EventBridge
+          fr: Step Functions, EventBridge
+      - name:
+          en: Backend
+          fr: Backend
+        detail:
+          en: Python on Lambda
+          fr: Python sur Lambda
+      - name:
+          en: Data
+          fr: Données
+        detail:
+          en: DynamoDB, Aurora Serverless
+          fr: DynamoDB, Aurora Serverless
+      - name:
+          en: Delivery
+          fr: Livraison
+        detail:
+          en: GitHub Actions
+          fr: GitHub Actions
+logo: decathlon
+cvLines: 2
+cv:
+  - id: s3-access-platform
+    tags: [aws, serverless, self-service]
+    text:
+      en: >-
+        Built the foundation of a serverless platform that grants data teams access to AWS S3. Requests went from
+        *days to minutes*, with no manual step.
+      fr: >-
+        Construction du socle d’une plateforme serverless qui donne aux équipes data l’accès à AWS S3. Les demandes sont
+        passées de *quelques jours à quelques minutes*, sans action manuelle.
+  - id: s3-access-workflow
+    tags: [aws, serverless, python]
+    text:
+      en: >-
+        Event-driven workflow with Step Functions and EventBridge, and a Python backend on Lambda with DynamoDB and
+        Aurora Serverless.
+      fr: >-
+        Workflow événementiel avec Step Functions et EventBridge, et backend Python sur Lambda avec DynamoDB et Aurora
+        Serverless.
+  - id: s3-access-adoption
+    tags: [aws]
+    text:
+      en: The internal team adopted and extended the foundation.
+      fr: L’équipe interne a adopté et étendu ce socle.
+linkedin:
+  en: |-
+    Built the foundation of a serverless self-service platform that grants AWS S3 access to Decathlon’s data teams. Requests went from days to minutes, with no manual step for operations.
+
+    • Event-driven access workflow with Step Functions and EventBridge.
+    • Python Lambda backend with DynamoDB and Aurora Serverless.
+    • CI/CD with GitHub Actions.
+    • The internal team adopted and extended the foundation.
+  fr: |-
+    Construction du socle d’une plateforme serverless en libre-service qui donne aux équipes data de Decathlon l’accès à AWS S3. Les demandes sont passées de quelques jours à quelques minutes, sans action manuelle des équipes d’exploitation.
+
+    • Workflow d’accès événementiel avec Step Functions et EventBridge.
+    • Backend Python sur Lambda avec DynamoDB et Aurora Serverless.
+    • CI/CD avec GitHub Actions.
+    • L’équipe interne a adopté et étendu ce socle.

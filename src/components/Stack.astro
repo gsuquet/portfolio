@@ -1,0 +1,188 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  layers: { name: string; detail: string; href?: string; icon?: string | undefined }[];
+  caption?: string | undefined;
+  pyramid?: boolean;
+  planned?: boolean;
+}
+
+const { layers, caption, pyramid = false, planned = false } = Astro.props;
+const linked = layers.some(({ href }) => href);
+const Container = linked ? 'nav' : 'div';
+---
+
+<Container class:list={['stack', { pyramid, planned }]} aria-label={linked ? caption : undefined}>
+  {caption && <p aria-hidden={linked ? 'true' : undefined}>{caption}</p>}
+  <ul role="list">
+    {layers.map(({ name, detail, href, icon }) => {
+      const Layer = href ? 'a' : 'div';
+      return (
+        <li>
+          <Layer class="layer" href={href}>
+            <span class="name">{icon && <Icon name={icon} size={22} />}{name}</span>
+            <span class="detail">{detail}{href && <Icon name="arrow-right" />}</span>
+          </Layer>
+        </li>
+      );
+    })}
+  </ul>
+</Container>
+
+<style>
+  p {
+    margin-bottom: var(--space-2);
+    color: var(--soft);
+    font-size: var(--size-small);
+    font-weight: 600;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(8px + var(--space-1));
+    padding-bottom: 8px;
+  }
+
+  li {
+    width: 100%;
+  }
+
+  .layer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 var(--space-3);
+    min-height: 68px;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-layer);
+    background: var(--tone);
+    box-shadow: 0 8px 0 var(--edge);
+    color: var(--on-tone);
+    line-height: 1.3;
+    text-decoration: none;
+  }
+
+  li:nth-child(1) {
+    --tone: var(--coral);
+    --edge: var(--edge-coral);
+    --on-tone: var(--ink);
+  }
+
+  li:nth-child(2) {
+    --tone: var(--sky);
+    --edge: var(--edge-sky);
+    --on-tone: var(--ink);
+  }
+
+  li:nth-child(3) {
+    --tone: var(--azure);
+    --edge: var(--edge-azure);
+    --on-tone: var(--ink);
+  }
+
+  li:nth-child(4) {
+    --tone: var(--cobalt);
+    --edge: var(--edge-cobalt);
+    --on-tone: #ffffff;
+  }
+
+  li:nth-child(n + 5) {
+    --tone: var(--navy);
+    --edge: var(--edge-navy);
+    --on-tone: #ffffff;
+  }
+
+  .name {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    overflow-wrap: anywhere;
+    font-size: var(--size-intro);
+    font-weight: 600;
+  }
+
+  .detail {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--size-small);
+  }
+
+  .pyramid .layer {
+    min-height: 84px;
+  }
+
+  .pyramid .name {
+    font-size: 1.375rem;
+  }
+
+  .pyramid > p {
+    text-align: center;
+  }
+
+  .pyramid li:nth-child(1) {
+    width: 84%;
+  }
+
+  .pyramid li:nth-child(2) {
+    width: 88%;
+  }
+
+  .pyramid li:nth-child(3) {
+    width: 92%;
+  }
+
+  .pyramid li:nth-child(4) {
+    width: 96%;
+  }
+
+  @media (min-width: 30rem) {
+    .pyramid li:nth-child(1) {
+      width: 74%;
+    }
+
+    .pyramid li:nth-child(2) {
+      width: 80%;
+    }
+
+    .pyramid li:nth-child(3) {
+      width: 88%;
+    }
+
+    .pyramid li:nth-child(4) {
+      width: 94%;
+    }
+  }
+
+  .planned .layer {
+    border: 2px dashed var(--link);
+    background: transparent;
+    box-shadow: none;
+    color: var(--text);
+  }
+
+  a.layer:focus-visible {
+    outline-color: var(--on-tone);
+    outline-offset: -6px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    a.layer {
+      transition: transform 0.18s ease-out;
+    }
+  }
+
+  a.layer:hover {
+    transform: translateX(-4px);
+  }
+
+  @media (forced-colors: active) {
+    .layer {
+      border: 1px solid;
+    }
+  }
+</style>

@@ -1,0 +1,170 @@
+@view-transition {
+  navigation: auto;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  text-size-adjust: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font:
+    400 var(--size-body) / 1.65 "IBM Plex Sans",
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--heading);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: var(--size-title);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: var(--size-heading);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: var(--size-subheading);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+svg {
+  flex: none;
+}
+
+ul[role="list"],
+ol[role="list"] {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--link);
+}
+
+a:hover {
+  color: var(--heading);
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 4px;
+}
+
+.band {
+  padding: var(--space-6) 20px;
+}
+
+.band > * {
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+.band.raised {
+  background: var(--raised);
+}
+
+.band.sky {
+  background: var(--sky);
+  color: var(--ink);
+
+  --heading: var(--ink);
+  --text: var(--ink);
+  --soft: var(--ink);
+  --link: var(--ink);
+  --line: var(--ink);
+}
+
+.intro {
+  max-width: 66ch;
+  color: var(--soft);
+  font-size: var(--size-intro);
+  line-height: 1.6;
+}
+
+.soft {
+  max-width: 65ch;
+  color: var(--soft);
+}
+
+.unseen {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.tap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+}
+
+@media (min-width: 48rem) {
+  .band {
+    padding-inline: 5%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+@media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+    print-color-adjust: exact;
+  }
+}

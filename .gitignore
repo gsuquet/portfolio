@@ -1,0 +1,11 @@
+.DS_Store
+.astro/
+.env
+.env.*
+.wrangler/
+dist/
+node_modules/
+lighthouse-report/
+playwright-report/
+test-results/
+*.pdf

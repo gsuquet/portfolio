@@ -1,0 +1,23 @@
+---
+import { z } from 'zod';
+import { addressOf } from '../page/address.ts';
+import Page from '../page/Page.astro';
+import { type Language, readText } from '../text/index.ts';
+import Button from './Button.astro';
+import PageHead from './PageHead.astro';
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const { home, text, title } = readText('pages/not-found.yaml', language, ({ text }) =>
+  z.strictObject({ title: text, text, home: text }),
+);
+---
+
+<Page {language} {title} description={text}>
+  <PageHead heading={title} introduction={text}>
+    <Button href={addressOf('home', language)} icon="arrow">{home}</Button>
+  </PageHead>
+</Page>

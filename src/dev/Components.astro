@@ -1,0 +1,195 @@
+---
+import Button from '../components/Button.astro';
+import Draft from '../components/Draft.astro';
+import EmployerLogo from '../components/EmployerLogo.astro';
+import Icon from '../components/Icon.astro';
+import PageHead from '../components/PageHead.astro';
+import Portrait from '../components/Portrait.astro';
+import Stack from '../components/Stack.astro';
+import ToolList from '../components/ToolList.astro';
+import ToolLogo from '../components/ToolLogo.astro';
+import InfrastructureMap from '../map/InfrastructureMap.astro';
+import { everyLanguage } from '../page/address.ts';
+import { readInterface } from '../page/interface.ts';
+import Page from '../page/Page.astro';
+import { readProfile } from '../profile/index.ts';
+import Example from './Example.astro';
+
+export const getStaticPaths = everyLanguage;
+
+const { language } = Astro.props;
+const { jobs, projects, skills, summary, title } = readProfile(language);
+const { downloadCv, tools } = readInterface(language);
+const layers = jobs
+  .slice(0, 5)
+  .map((job) => ({ name: job.title, detail: job.place, icon: job.icon }));
+const links = layers.map((layer) => ({ ...layer, href: '#Stack' }));
+const planned = projects.find((project) => project.planned)?.parts ?? [];
+const portraits = import.meta.glob('/content/images/portrait.{jpg,jpeg,png,webp}');
+const icons = Object.keys(import.meta.glob('../components/icons/*.svg')).map((file) =>
+  file.replace(/.*\/|\.svg$/g, ''),
+);
+const toolNames = [...new Set(jobs.flatMap((job) => job.tools))];
+const employers = jobs.filter(
+  ({ logo }, index) => logo && jobs.findIndex((job) => job.logo === logo) === index,
+);
+const colours = {
+  layers: ['coral', 'sky', 'azure', 'cobalt', 'navy'],
+  surfaces: ['ground', 'raised', 'line', 'control'],
+  text: ['heading', 'text', 'soft', 'link', 'button'],
+};
+const names = [
+  ...['Colours', 'Text', 'Bands', 'Button', 'Draft', 'PageHead', 'Portrait', 'Stack', 'ToolList'],
+  ...['Icon', 'ToolLogo', 'EmployerLogo', 'InfrastructureMap', 'NotFound'],
+];
+---
+
+<Page {language} title="Components" description="Every component of the site">
+  <PageHead
+    heading="Components"
+    introduction="Every component, with the real content. This page exists in development only."
+  >
+    <nav aria-label="Components">
+      <a class="tap" href="/dev/">English</a>
+      <a class="tap" href="/fr/dev/">Français</a>
+      {names.map((name) => <a class="tap" href={`#${name}`}>{name}</a>)}
+    </nav>
+  </PageHead>
+
+  <Example name="Colours" file="src/page/tokens.css">
+    {Object.entries(colours).map(([group, tokens]) => (
+      <div>
+        <h3>{group}</h3>
+        <ul class="colours" role="list">
+          {tokens.map((token) => (
+            <li><span class="swatch" style={`background: var(--${token})`}></span>--{token}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </Example>
+
+  <Example name="Text" file="src/page/base.css">
+    <h1>{title}, h1</h1>
+    <h2>{title}, h2</h2>
+    <h3>{title}, h3</h3>
+    <p class="intro">{summary}</p>
+    <p>{summary}</p>
+    <p class="soft">{summary}</p>
+    <p><a class="tap" href="#Text">{downloadCv}</a></p>
+  </Example>
+
+  <Example name="Bands" file="src/page/base.css">
+    <div class="band"><p>.band</p></div>
+    <div class="band raised"><p>.band.raised</p></div>
+    <div class="band sky"><p>.band.sky <a href="#Bands">{title}</a></p></div>
+  </Example>
+
+  <Example name="Button" file="src/components/Button.astro">
+    <div class="row">
+      <Button href="#Button" icon="arrow">arrow</Button>
+      <Button href="#Button" icon="arrow" outlined>arrow, outlined</Button>
+      <Button href="#Button" icon="download">download</Button>
+      <Button href="#Button" icon="download" outlined>download, outlined</Button>
+    </div>
+  </Example>
+
+  <Example name="Draft" file="src/components/Draft.astro">
+    <Draft gap={{ gap: 'What happened?' }} {language} />
+  </Example>
+
+  <Example name="PageHead" file="src/components/PageHead.astro">
+    <PageHead heading={title} introduction={summary} />
+    <PageHead heading={title} introduction={summary}>
+      <Button href="#PageHead" icon="arrow">{downloadCv}</Button>
+    </PageHead>
+  </Example>
+
+  <Example name="Portrait" file="src/components/Portrait.astro">
+    {Object.keys(portraits).length > 0
+      ? <div class="portrait"><Portrait alt="" /></div>
+      : <Draft gap={{ gap: 'The portrait shows here once content/images/portrait.jpg exists.' }} {language} />}
+  </Example>
+
+  <Example name="Stack" file="src/components/Stack.astro">
+    <div class="columns">
+      <div><h3>pyramid, with links</h3><Stack layers={links} caption={title} pyramid /></div>
+      <div><h3>caption</h3><Stack {layers} caption={title} /></div>
+      <div><h3>planned</h3><Stack layers={planned} caption={title} planned /></div>
+    </div>
+  </Example>
+
+  <Example name="ToolList" file="src/components/ToolList.astro">
+    <ToolList tools={skills.flatMap((skill) => skill.tools)} label={tools} />
+  </Example>
+
+  <Example name="Icon" file="src/components/Icon.astro">
+    <ul class="row" role="list">
+      {icons.map((name) => <li class="named"><Icon {name} size={24} />{name}</li>)}
+    </ul>
+  </Example>
+
+  <Example name="ToolLogo" file="src/components/ToolLogo.astro">
+    <ul class="row" role="list">
+      {toolNames.map((tool) => <li class="named"><ToolLogo {tool} />{tool}</li>)}
+    </ul>
+    <ul class="row" role="list">
+      {toolNames.map((tool) => <li class="named"><ToolLogo {tool} large />{tool}</li>)}
+    </ul>
+  </Example>
+
+  <Example name="EmployerLogo" file="src/components/EmployerLogo.astro">
+    <div class="row">{employers.map((job) => <EmployerLogo {job} />)}</div>
+  </Example>
+
+  <Example name="InfrastructureMap" file="src/map/InfrastructureMap.astro">
+    <InfrastructureMap map="platform" {language} />
+  </Example>
+
+  <Example name="NotFound" file="src/components/NotFound.astro">
+    <p><a class="tap" href={language === 'en' ? '/404/' : '/fr/404/'}>Open this full page</a></p>
+  </Example>
+</Page>
+
+<style>
+  nav,
+  .row,
+  .colours {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  h3 {
+    margin-bottom: var(--space-3);
+  }
+
+  .colours li {
+    display: grid;
+    gap: var(--space-1);
+    font-size: var(--size-small);
+  }
+
+  .named {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .swatch {
+    width: 112px;
+    height: 64px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-box);
+  }
+
+  .portrait {
+    max-width: 340px;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: var(--space-5);
+  }
+</style>

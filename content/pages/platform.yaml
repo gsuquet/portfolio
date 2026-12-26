@@ -1,0 +1,41 @@
+---
+frenchReviewed: false
+title:
+  en: My platform, mapped
+  fr: Ma plateforme en une carte
+introduction:
+  en: >-
+    What I run today and what comes next, arranged in the five planes of a platform engineering reference architecture.
+    All of the code is public.
+  fr: >-
+    Ce que je fais tourner aujourd’hui et ce qui vient ensuite, organisé selon les cinq plans d’une architecture de
+    référence du platform engineering. Tout le code est public.
+flow:
+  heading:
+    en: How a change reaches a cluster
+    fr: Comment un changement arrive jusqu’à un cluster
+  steps:
+    - name:
+        en: Change
+        fr: Modifier
+      text:
+        en: Edit the catalogue in the infra repository and merge it. No cluster changes yet.
+        fr: Modifier le catalogue dans le dépôt infra et le merger. Aucun cluster ne change encore.
+    - name:
+        en: Promote
+        fr: Promouvoir
+      text:
+        en: One command opens a pull request for one component on one cluster.
+        fr: Une commande ouvre une pull request pour un composant sur un cluster.
+    - name:
+        en: Render
+        fr: Générer
+      text:
+        en: CI renders the exact manifests and proves that they match their source.
+        fr: La CI génère les manifestes exacts et prouve qu’ils correspondent à leur source.
+    - name:
+        en: Sync
+        fr: Synchroniser
+      text:
+        en: After the merge, Argo CD applies them and reports back on the commit.
+        fr: Après le merge, Argo CD les applique et rend compte sur le commit.

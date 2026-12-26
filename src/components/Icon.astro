@@ -1,0 +1,17 @@
+---
+interface Props {
+  name: string;
+  size?: number;
+}
+
+const { name, size = 18 } = Astro.props;
+const icons = import.meta.glob<string>('./icons/*.svg', {
+  eager: true,
+  import: 'default',
+  query: '?raw',
+});
+const icon = icons[`./icons/${name}.svg`];
+if (!icon) throw new Error(`src/components/icons/${name}.svg is missing`);
+---
+
+<Fragment set:html={icon.replace('<svg', `<svg aria-hidden="true" width="${size}" height="${size}"`)} />
