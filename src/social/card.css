@@ -1,0 +1,92 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 56px;
+  align-items: center;
+  width: 1200px;
+  height: 630px;
+  padding: 72px;
+  background: #0e1a33;
+  color: #ffffff;
+  font-family: "IBM Plex Sans", sans-serif;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+h1 {
+  font-size: 68px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  color: #a9c7f7;
+  font-size: 32px;
+  line-height: 1.35;
+}
+
+.logo {
+  width: 204px;
+  height: 72px;
+  padding: 9px 18px;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.filled {
+  padding: 0;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.stack div {
+  height: 58px;
+  border-radius: 10px;
+}
+
+.stack div:nth-child(1) {
+  width: 68%;
+  background: #ff9a76;
+  box-shadow: 0 10px 0 #ffc9b4;
+}
+
+.stack div:nth-child(2) {
+  width: 76%;
+  background: #a9c7f7;
+  box-shadow: 0 10px 0 #d3e2fb;
+}
+
+.stack div:nth-child(3) {
+  width: 84%;
+  background: #6c96de;
+  box-shadow: 0 10px 0 #9dbaec;
+}
+
+.stack div:nth-child(4) {
+  width: 92%;
+  background: #3a62ad;
+  box-shadow: 0 10px 0 #6f93d6;
+}
+
+.stack div:nth-child(5) {
+  width: 100%;
+  background: #233f78;
+  box-shadow: 0 10px 0 #5b7cc0;
+}

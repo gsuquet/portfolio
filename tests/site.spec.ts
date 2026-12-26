@@ -146,6 +146,36 @@ test('the home page leads with the latest job and ends with the homelab', async 
   await expect(page.locator('#homelab')).toBeInViewport();
 });
 
+test('the whole map preview on the home page leads to the map', async ({ page }) => {
+  for (const language of languages) {
+    await page.goto(addressOf('home', language));
+    const preview = page.locator('.map .planes');
+    await preview.scrollIntoViewIfNeeded();
+    const box = await preview.boundingBox();
+    if (!box) throw new Error('The preview is not drawn');
+    await page.mouse.click(box.x + box.width / 2, box.y + 20);
+    await expect(page).toHaveURL(addressOf('platform', language));
+  }
+});
+
+test('each page has its own link preview', async ({ page, request }) => {
+  for (const language of languages) {
+    const images = new Set<string>();
+    for (const destination of destinations) {
+      const address = addressOf(destination, language);
+      await page.goto(address);
+      const image = await page.locator('meta[property="og:image"]').getAttribute('content');
+      const response = await request.get(new URL(image ?? '').pathname);
+      expect(response.status(), address).toBe(200);
+      expect(response.headers()['content-type']).toBe('image/png');
+      const body = await response.body();
+      expect([body.readUInt32BE(16), body.readUInt32BE(20)]).toEqual([1200, 630]);
+      images.add(body.toString('base64'));
+    }
+    expect(images.size).toBe(destinations.length);
+  }
+});
+
 test('every link to the CV downloads it, and says that it is a PDF', async ({ page }) => {
   await page.goto('/');
   const links = page.locator('a[href$=".pdf"]');

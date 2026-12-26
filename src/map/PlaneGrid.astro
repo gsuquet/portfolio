@@ -1,0 +1,62 @@
+---
+import type Plane from './Plane.astro';
+import type PlanePreview from './PlanePreview.astro';
+import type { Plane as PlaneContent } from './read.ts';
+
+interface Props {
+  planes: PlaneContent[];
+  shape: typeof Plane | typeof PlanePreview;
+}
+
+const { planes, shape: Shape } = Astro.props;
+const main = planes.filter(({ aside }) => !aside);
+const side = planes.filter(({ aside }) => aside);
+---
+
+<div class:list={['planes', { split: side.length > 0 }]}>
+  {[main, side].filter((column) => column.length > 0).map((column) => (
+    <div class="column">
+      {column.map((plane) => <Shape {...plane} />)}
+    </div>
+  ))}
+</div>
+
+<style>
+  .planes,
+  .column {
+    display: grid;
+    align-content: start;
+    gap: var(--space-4);
+  }
+
+  .column:nth-child(1) > :global(:nth-child(1)) {
+    --tone: var(--sky);
+    --edge: var(--edge-sky);
+    --on-tone: var(--ink);
+  }
+
+  .column:nth-child(1) > :global(:nth-child(2)) {
+    --tone: var(--azure);
+    --edge: var(--edge-azure);
+    --on-tone: var(--ink);
+  }
+
+  .column:nth-child(1) > :global(:nth-child(3)) {
+    --tone: var(--cobalt);
+    --edge: var(--edge-cobalt);
+    --on-tone: #ffffff;
+  }
+
+  .column:nth-child(1) > :global(:nth-child(n + 4)),
+  .column:nth-child(2) > :global(*) {
+    --tone: var(--navy);
+    --edge: var(--edge-navy);
+    --on-tone: #ffffff;
+  }
+
+  @media (min-width: 70rem) {
+    .split {
+      grid-template-columns: 2.6fr 1fr;
+    }
+  }
+</style>

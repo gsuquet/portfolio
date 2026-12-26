@@ -1,22 +1,12 @@
 import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import { z } from 'zod';
+import { fontFace } from '../document/font.ts';
+import { html, trusted } from '../document/html.ts';
 import type { Profile } from '../profile/index.ts';
 import { type Language, readText, typeset } from '../text/index.ts';
-import { html, trusted } from './html.ts';
 import { contactIcon, employerLogo, toolIcon } from './images.ts';
 import { createMarker } from './marks.ts';
 import { selectHighlights, type Tailoring } from './tailoring.ts';
-
-const { resolve } = createRequire(import.meta.url);
-
-const fontFace = (weight: 400 | 600) => {
-  const file = resolve(
-    `@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-${weight}-normal.woff2`,
-  );
-  const data = readFileSync(file).toString('base64');
-  return `@font-face{font-family:"IBM Plex Sans";font-weight:${weight};src:url(data:font/woff2;base64,${data})}`;
-};
 
 const readStyles = () =>
   [fontFace(400), fontFace(600), readFileSync(new URL('cv.css', import.meta.url), 'utf8')].join(

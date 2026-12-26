@@ -19,6 +19,7 @@ const { contact } = readProfile(language);
   <div>
     <div class="contact">
       <h2>{footer.title}</h2>
+      <p>{footer.open}</p>
       <a class="email tap" href={`mailto:${contact.email}`}><Icon name="mail" size={24} />{contact.email}</a>
     </div>
     <div class="links">
@@ -53,6 +54,13 @@ const { contact } = readProfile(language);
     flex-direction: column;
     gap: var(--space-3);
     min-width: 0;
+  }
+
+  .contact p {
+    max-width: 40ch;
+    color: #ffffff;
+    font-size: var(--size-intro);
+    line-height: 1.5;
   }
 
   .email {

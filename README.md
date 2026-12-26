@@ -116,7 +116,7 @@ Get started with portfolio by installing the pinned tools.
 
     `/dev/` and `/fr/dev/` show every component, with the real content. They exist only here, never in the built site.
 
-2. Build the site and the standard CVs into `dist/`, then look at the result the way Cloudflare serves it.
+2. Build the site, the standard CVs and the link previews into `dist/`, then look at the result the way Cloudflare serves it.
 
     ```sh
     mise run build
@@ -211,6 +211,8 @@ src/text/       both languages, gaps and open items: the only reader of the text
 src/profile/    the career in one language
 src/cv/         the standard and tailored CVs
 src/linkedin/   the LinkedIn text
+src/social/     the image that a link to a page shows when it is shared
+src/document/   HTML and fonts for what a browser prints: the CV and the link previews
 src/map/        the infrastructure maps
 src/page/       the frame of a page: addresses, header, footer, search engine tags, colours and type
 src/components/ parts shared by pages

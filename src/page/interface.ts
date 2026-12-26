@@ -13,7 +13,7 @@ export const readInterface = (language: Language) =>
       }),
       skip: text,
       theme: z.strictObject({ light: text, dark: text }),
-      footer: z.strictObject({ title: text, built: text }),
+      footer: z.strictObject({ title: text, open: text, built: text }),
       downloadCv: text,
       draft: text,
       tools: text,

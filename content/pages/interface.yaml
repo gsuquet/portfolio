@@ -30,6 +30,9 @@ footer:
   title:
     en: Get in touch
     fr: Me contacter
+  open:
+    en: I’m open to platform engineer roles, remote or in and around Lille.
+    fr: Je suis ouvert à des postes de platform engineer, en télétravail ou à Lille et ses alentours.
   built:
     en: How this site is built
     fr: Comment ce site est construit
