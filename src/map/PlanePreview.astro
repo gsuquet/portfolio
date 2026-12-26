@@ -1,0 +1,61 @@
+---
+import Icon from '../components/Icon.astro';
+import ToolLogo from '../components/ToolLogo.astro';
+import type { Plane } from './read.ts';
+
+type Props = Plane;
+
+const { title, boxes } = Astro.props;
+---
+
+<div class="plane">
+  <strong>{title}</strong>
+  <ul role="list">
+    {boxes.map(({ icon, name, planned }) => (
+      <li class:list={{ planned }}>{icon ? <Icon name={icon} size={20} /> : <ToolLogo tool={name} />}</li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .plane {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-bottom: 4px;
+    padding: var(--space-3);
+    border-radius: var(--radius-layer);
+    background: var(--tone);
+    box-shadow: 0 4px 0 var(--edge);
+    color: var(--on-tone);
+    line-height: 1.35;
+  }
+
+  strong {
+    font-size: var(--size-small);
+    font-weight: 600;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  li {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--on-tone);
+    border-radius: var(--radius-box);
+    background: var(--ink);
+    color: #ffffff;
+  }
+
+  .planned {
+    border-style: dashed;
+    background: transparent;
+    color: var(--on-tone);
+  }
+</style>

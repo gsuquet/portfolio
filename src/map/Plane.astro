@@ -3,11 +3,9 @@ import Icon from '../components/Icon.astro';
 import ToolLogo from '../components/ToolLogo.astro';
 import type { Plane } from './read.ts';
 
-interface Props extends Plane {
-  inPlace: string;
-}
+type Props = Plane;
 
-const { title, note, boxes, inPlace } = Astro.props;
+const { title, note, boxes } = Astro.props;
 ---
 
 <section>
@@ -16,7 +14,7 @@ const { title, note, boxes, inPlace } = Astro.props;
     <p>{note}</p>
   </div>
   <div class:list={['boxes', { quartet: boxes.length === 4, pair: boxes.length === 2 }]}>
-    {boxes.map(({ icon, name, detail, text, repository, planned }) => (
+    {boxes.map(({ icon, name, detail, text, repository, planned, status }) => (
       <details class:list={{ planned }}>
         <summary>
           <strong>{icon ? <Icon name={icon} size={20} /> : <ToolLogo tool={name} />}{name}</strong>
@@ -26,7 +24,7 @@ const { title, note, boxes, inPlace } = Astro.props;
         </summary>
         <div class="more">
           <strong>{name}</strong>
-          <span class="status">{planned ?? inPlace}</span>
+          <span class="status">{status}</span>
           <p>{text}</p>
           {repository && (
             <a class="tap" href={`https://github.com/gsuquet/${repository}`}><Icon name="github" />gsuquet/{repository}</a>

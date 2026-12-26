@@ -100,8 +100,8 @@ certifications:
       en: AWS Certified SysOps Administrator
       fr: AWS Certified SysOps Administrator
     detail:
-      en: Associate level
-      fr: Niveau Associate
+      en: Associate level, 2023 (expired)
+      fr: Niveau Associate, 2023 (expirée)
   - tool: Datadog
     name:
       en: Datadog demo certification

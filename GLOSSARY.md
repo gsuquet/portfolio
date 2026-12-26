@@ -13,3 +13,4 @@
 | Tailored CV | The CV made from the profile and one tailoring |
 | Destination | A page of the site, whatever the language |
 | Plane | One group of boxes on an infrastructure map |
+| Link preview | The image that a link to a page shows when it is shared, such as on LinkedIn |

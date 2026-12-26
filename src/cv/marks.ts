@@ -1,4 +1,4 @@
-import { html } from './html.ts';
+import { html } from '../document/html.ts';
 
 const escapePattern = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 

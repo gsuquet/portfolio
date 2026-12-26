@@ -29,8 +29,8 @@ description = "Serve the site and reload it on each change"
 run = "npx astro dev"
 
 [tasks.build]
-description = "Build the pages, then print the standard CV in each language"
-run = ["npx astro build", "node src/commands/print-cvs.ts"]
+description = "Build the pages, then print the standard CVs and draw the link previews"
+run = ["npx astro build", "node src/commands/print-cvs.ts", "node src/commands/draw-link-previews.ts"]
 
 [tasks.preview]
 description = "Serve the built site the way Cloudflare does"

@@ -50,6 +50,20 @@ results:
       text:
         en: At Ippon, all it takes to start a new GCP project with security built in.
         fr: Chez Ippon, c’est tout ce qu’il faut pour démarrer un projet GCP, sécurité comprise.
+map:
+  heading:
+    en: My platform, mapped
+    fr: Ma plateforme en une carte
+  text:
+    en: >-
+      What runs in my homelab today and what comes next, arranged in the five planes of a platform engineering reference
+      architecture. All of the code is public.
+    fr: >-
+      Ce qui tourne aujourd’hui dans mon homelab et ce qui vient ensuite, organisé selon les cinq plans d’une
+      architecture de référence du platform engineering. Tout le code est public.
+  more:
+    en: Explore the map
+    fr: Explorer la carte
 belief:
   heading:
     en: A platform is only useful if teams choose to use it

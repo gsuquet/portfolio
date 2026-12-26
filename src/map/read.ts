@@ -3,8 +3,8 @@ import { type Language, readText } from '../text/index.ts';
 
 export type MapName = 'platform' | 'site';
 
-export const readMap = (map: MapName, language: Language) => ({
-  ...readText(`maps/${map}.yaml`, language, ({ icon, text }) =>
+const readPlanes = (map: MapName, language: Language) =>
+  readText(`maps/${map}.yaml`, language, ({ icon, text }) =>
     z.strictObject({
       planes: z
         .array(
@@ -28,10 +28,17 @@ export const readMap = (map: MapName, language: Language) => ({
         )
         .min(1),
     }),
-  ),
-  labels: readText('pages/map.yaml', language, ({ text }) =>
+  ).planes;
+
+export const readMap = (map: MapName, language: Language) => {
+  const labels = readText('pages/map.yaml', language, ({ text }) =>
     z.strictObject({ inPlace: text, next: text, hint: text }),
-  ),
-});
+  );
+  const planes = readPlanes(map, language).map(({ boxes, ...plane }) => ({
+    ...plane,
+    boxes: boxes.map((box) => ({ ...box, status: box.planned ?? labels.inPlace })),
+  }));
+  return { labels, planes };
+};
 
 export type Plane = ReturnType<typeof readMap>['planes'][number];

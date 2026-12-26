@@ -3,6 +3,7 @@ import { z } from 'zod';
 import Button from '../../components/Button.astro';
 import Icon from '../../components/Icon.astro';
 import Stack from '../../components/Stack.astro';
+import MapPreview from '../../map/MapPreview.astro';
 import { addressOf, cvAddress, everyLanguage } from '../../page/address.ts';
 import { readInterface } from '../../page/interface.ts';
 import Page from '../../page/Page.astro';
@@ -25,6 +26,7 @@ const home = readText('pages/home.yaml', language, ({ icon, text }) =>
       heading: text,
       items: z.array(z.strictObject({ icon, title: text, text })),
     }),
+    map: z.strictObject({ heading: text, text, more: text }),
     belief: z.strictObject({ heading: text, paragraphs: z.array(text), more: text }),
   }),
 );
@@ -61,6 +63,16 @@ const layers = [
       </ul>
     </div>
   </section>
+  <section class="band raised">
+    <div class="map">
+      <div class="pitch">
+        <h2>{home.map.heading}</h2>
+        <p class="soft">{home.map.text}</p>
+        <Button href={addressOf('platform', language)} icon="arrow" outlined>{home.map.more}</Button>
+      </div>
+      <MapPreview map="platform" {language} />
+    </div>
+  </section>
   <section class="band">
     <div class="belief">
       <h2>{home.belief.heading}</h2>
@@ -78,6 +90,7 @@ const layers = [
   }
 
   .hero > div,
+  .map,
   .belief,
   .results ul {
     display: grid;
@@ -135,6 +148,17 @@ const layers = [
     align-items: start;
   }
 
+  .map {
+    position: relative;
+  }
+
+  .map :global(.button)::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
+
+  .map h2,
   .belief h2 {
     font-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.625rem);
     line-height: 1.2;
@@ -156,7 +180,8 @@ const layers = [
   }
 
   @media (min-width: 62.5rem) {
-    .hero > div {
+    .hero > div,
+    .map {
       grid-template-columns: 1fr 1.1fr;
     }
 

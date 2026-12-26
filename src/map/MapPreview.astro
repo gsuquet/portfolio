@@ -1,0 +1,18 @@
+---
+import type { Language } from '../text/index.ts';
+import PlaneGrid from './PlaneGrid.astro';
+import PlanePreview from './PlanePreview.astro';
+import { type MapName, readMap } from './read.ts';
+
+interface Props {
+  map: MapName;
+  language: Language;
+}
+
+const { map, language } = Astro.props;
+const { planes } = readMap(map, language);
+---
+
+<div aria-hidden="true">
+  <PlaneGrid {planes} shape={PlanePreview} />
+</div>

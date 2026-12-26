@@ -25,6 +25,11 @@ export const addressOf = (destination: Destination, language: Language) => {
 
 export const cvAddress = (language: Language) => `/cv/gabriel-suquet-cv-${language}.pdf`;
 
+export const socialAddress = (destination: Destination, language: Language) => {
+  const name = typeof destination === 'string' ? destination : `${folders.work}${destination.job}`;
+  return `/social/${language}/${name}.png`;
+};
+
 export const listDestinations = (jobs: { slug: string; page?: unknown }[]): Destination[] => [
   ...(Object.keys(folders) as (keyof typeof folders)[]),
   ...jobs.filter(({ page }) => page).map(({ slug }) => ({ job: slug })),

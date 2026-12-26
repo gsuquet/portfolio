@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { html } from '../document/html.ts';
 import { logoName } from '../profile/index.ts';
 import { contentFolder } from '../text/index.ts';
-import { html } from './html.ts';
 
 const embed = (file: string | URL, label: string, kind: string) => {
   const data = readFileSync(file).toString('base64');

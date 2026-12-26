@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { html } from './html.ts';
+import { html } from '../document/html.ts';
 import { createMarker } from './marks.ts';
 
 const mark = createMarker(['Java', 'AWS', 'CDK for Terraform', 'Terraform']);

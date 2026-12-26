@@ -9,6 +9,7 @@ import Stack from '../components/Stack.astro';
 import ToolList from '../components/ToolList.astro';
 import ToolLogo from '../components/ToolLogo.astro';
 import InfrastructureMap from '../map/InfrastructureMap.astro';
+import MapPreview from '../map/MapPreview.astro';
 import { everyLanguage } from '../page/address.ts';
 import { readInterface } from '../page/interface.ts';
 import Page from '../page/Page.astro';
@@ -40,7 +41,7 @@ const colours = {
 };
 const names = [
   ...['Colours', 'Text', 'Bands', 'Button', 'Draft', 'PageHead', 'Portrait', 'Stack', 'ToolList'],
-  ...['Icon', 'ToolLogo', 'EmployerLogo', 'InfrastructureMap', 'NotFound'],
+  ...['Icon', 'ToolLogo', 'EmployerLogo', 'InfrastructureMap', 'MapPreview', 'NotFound'],
 ];
 ---
 
@@ -144,6 +145,10 @@ const names = [
 
   <Example name="InfrastructureMap" file="src/map/InfrastructureMap.astro">
     <InfrastructureMap map="platform" {language} />
+  </Example>
+
+  <Example name="MapPreview" file="src/map/MapPreview.astro">
+    <MapPreview map="platform" {language} />
   </Example>
 
   <Example name="NotFound" file="src/components/NotFound.astro">
