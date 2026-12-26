@@ -1,5 +1,5 @@
 ---
-frenchReviewed: true
+frenchReviewed: false
 start: 2025-04
 role:
   en: Platform Engineer
@@ -29,68 +29,54 @@ page:
     fr: La plateforme développeurs de Norauto
   lead:
     en: >-
-      More than 100 developers use this platform every day. We are rebuilding it so they can serve themselves.
+      More than 100 developers use this platform every day. We’re rebuilding it so they no longer need to open a
+      ticket.
     fr: >-
-      Plus de 100 développeurs utilisent cette plateforme chaque jour. Nous la reconstruisons pour qu’ils puissent se
-      servir eux-mêmes.
-  context:
-    en: >-
-      I work in the small team that runs Norauto’s developer platform, on Kubernetes and Azure. CI had a fixed limit of
-      40 concurrent jobs, scripts pushed each deployment, and developers go through tickets on a restricted platform.
-    fr: >-
-      Je travaille dans la petite équipe qui gère la plateforme développeurs de Norauto, sur Kubernetes et Azure. La CI
-      était limitée à 40 jobs simultanés, des scripts poussaient chaque déploiement, et les développeurs passent par des
-      tickets sur une plateforme restreinte.
-  built:
-    - en: Migrated the GitLab runners from virtual machines to Kubernetes.
-      fr: Migration des runners GitLab de machines virtuelles vers Kubernetes.
-    - en: Moved deployments from scripts that push each change to a GitOps model that pulls it from Git.
-      fr: Passage de déploiements poussés par des scripts à un modèle GitOps, qui les tire depuis Git.
-  result:
-    en: >-
-      CI jobs no longer wait in a queue: capacity went from a fixed limit of 40 concurrent jobs to virtually unlimited.
-      Deployments now come from Git.
-    fr: >-
-      Les jobs de CI n’attendent plus dans une file : d’une limite fixe de 40 jobs simultanés, la capacité est devenue
-      quasi illimitée. Les déploiements partent maintenant de Git.
-  ongoing:
-    - en: Replacing tickets on a restricted platform with an open, self-service one.
-      fr: Remplacement des tickets et d’une plateforme restreinte par une plateforme ouverte, en libre-service.
-    - en: Running the platform as a product, with priorities that come from product and usage signals.
-      fr: Une plateforme gérée comme un produit, dont les priorités viennent des signaux produit et d’usage.
-    - en: Bringing several platforms, such as development, data and AI, into one integrated strategy.
-      fr: Une stratégie intégrée pour plusieurs plateformes, comme le développement, la data et l’IA.
-    - en: Offering several ways in, including a website, an API, a command line and an MCP server.
-      fr: Plusieurs points d’entrée, dont un site web, une API, une ligne de commande et un serveur MCP.
-  parts:
-    caption:
-      en: From the developers to the cloud
-      fr: Des développeurs jusqu’au cloud
-    items:
-      - name:
-          en: Developers
-          fr: Développeurs
-        detail:
-          en: 100+ every day
-          fr: Plus de 100 chaque jour
-      - name:
-          en: Delivery
-          fr: Livraison
-        detail:
-          en: GitLab CI, GitOps
-          fr: GitLab CI, GitOps
-      - name:
-          en: Runtime
-          fr: Exécution
-        detail:
-          en: Kubernetes
-          fr: Kubernetes
-      - name:
-          en: Cloud
-          fr: Cloud
-        detail:
-          en: Azure
-          fr: Azure
+      Plus de 100 développeurs utilisent cette plateforme chaque jour. Nous la reconstruisons pour qu’ils n’aient plus
+      à ouvrir de ticket.
+  story:
+    - paragraphs:
+        - en: I work in the small team that runs the platform, on Kubernetes and Azure.
+          fr: Je travaille dans la petite équipe qui gère la plateforme, sur Kubernetes et Azure.
+    - heading:
+        en: GitLab runners
+        fr: Les runners GitLab
+      paragraphs:
+        - en: >-
+            CI ran on virtual machines, with a fixed limit of 40 concurrent jobs. I migrated the GitLab runners to
+            Kubernetes. Capacity is now virtually unlimited, and jobs no longer wait in a queue.
+          fr: >-
+            La CI tournait sur des machines virtuelles, avec une limite fixe de 40 jobs simultanés. J’ai migré les
+            runners GitLab vers Kubernetes. La capacité est maintenant quasi illimitée, et les jobs n’attendent plus
+            dans une file.
+    - heading:
+        en: Deployments
+        fr: Les déploiements
+      paragraphs:
+        - en: >-
+            Scripts used to push each deployment. I moved the platform to GitOps, so deployments are now pulled from
+            Git.
+          fr: >-
+            Des scripts poussaient chaque déploiement. J’ai fait passer la plateforme à GitOps : les déploiements
+            sont maintenant tirés depuis Git.
+    - heading:
+        en: What we’re building now
+        fr: Ce que nous construisons maintenant
+      paragraphs:
+        - en: >-
+            Developers still go through tickets on a restricted platform. We’re replacing it with an open,
+            self-service one. We run it as a product, and product and usage signals set the priorities.
+          fr: >-
+            Les développeurs passent encore par des tickets sur une plateforme restreinte. Nous la remplaçons par
+            une plateforme ouverte, en libre-service. Nous la gérons comme un produit : ce sont les signaux produit
+            et d’usage qui fixent les priorités.
+        - en: >-
+            We also want development, data and AI to share one platform strategy. Developers will be able to use the
+            platform from a website, an API, a command line or an MCP server.
+          fr: >-
+            Nous voulons aussi une stratégie commune pour les plateformes de développement, de data et d’IA. Les
+            développeurs pourront utiliser la plateforme depuis un site web, une API, une ligne de commande ou un
+            serveur MCP.
 logo: norauto
 logoFilled: true
 cvLines: 4

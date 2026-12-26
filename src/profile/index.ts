@@ -30,14 +30,15 @@ const describeJob = ({ icon, text, orGap }: Vocabulary) =>
         client: text.optional(),
         heading: text,
         lead: text,
-        context: text,
-        built: orGap(z.array(text).min(1)),
-        result: orGap(text),
-        ongoing: z.array(text).min(1).optional(),
-        parts: z.strictObject({
-          caption: text,
-          items: z.array(z.strictObject({ name: text, detail: text })).min(1),
-        }),
+        story: z
+          .array(
+            z.strictObject({
+              heading: text.optional(),
+              paragraphs: z.array(orGap(text)).default([]),
+              points: z.array(text).default([]),
+            }),
+          )
+          .min(1),
       })
       .optional(),
     logo: identifier.optional(),
@@ -55,16 +56,14 @@ const describeJob = ({ icon, text, orGap }: Vocabulary) =>
     linkedin: orGap(text),
   });
 
-const describeProjects = ({ icon, text, orGap }: Vocabulary) =>
+const describeProjects = ({ icon, text }: Vocabulary) =>
   z.strictObject({
     projects: z.array(
       z.strictObject({
         slug: identifier,
         title: text,
         description: text,
-        status: orGap(text).optional(),
-        planned: z.boolean(),
-        parts: z.array(z.strictObject({ icon, name: text, detail: text })).min(1),
+        next: text.optional(),
         code: z.url().optional(),
         map: z.literal('platform').optional(),
         icon: icon.optional(),
@@ -74,7 +73,7 @@ const describeProjects = ({ icon, text, orGap }: Vocabulary) =>
     ),
   });
 
-const describePerson = ({ icon, text }: Vocabulary) =>
+const describePerson = ({ text }: Vocabulary) =>
   z.strictObject({
     name: z.string().min(1),
     title: text,
@@ -83,7 +82,6 @@ const describePerson = ({ icon, text }: Vocabulary) =>
     summary: text,
     skills: z.array(
       z.strictObject({
-        icon,
         name: text,
         tools: names,
         cvOnlyTools: names.optional(),

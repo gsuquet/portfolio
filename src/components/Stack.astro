@@ -5,15 +5,14 @@ interface Props {
   layers: { name: string; detail: string; href?: string; icon?: string | undefined }[];
   caption?: string | undefined;
   pyramid?: boolean;
-  planned?: boolean;
 }
 
-const { layers, caption, pyramid = false, planned = false } = Astro.props;
+const { layers, caption, pyramid = false } = Astro.props;
 const linked = layers.some(({ href }) => href);
 const Container = linked ? 'nav' : 'div';
 ---
 
-<Container class:list={['stack', { pyramid, planned }]} aria-label={linked ? caption : undefined}>
+<Container class:list={['stack', { pyramid }]} aria-label={linked ? caption : undefined}>
   {caption && <p aria-hidden={linked ? 'true' : undefined}>{caption}</p>}
   <ul role="list">
     {layers.map(({ name, detail, href, icon }) => {
@@ -156,13 +155,6 @@ const Container = linked ? 'nav' : 'div';
     .pyramid li:nth-child(4) {
       width: 94%;
     }
-  }
-
-  .planned .layer {
-    border: 2px dashed var(--link);
-    background: transparent;
-    box-shadow: none;
-    color: var(--text);
   }
 
   a.layer:focus-visible {

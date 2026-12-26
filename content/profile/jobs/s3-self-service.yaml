@@ -1,5 +1,5 @@
 ---
-frenchReviewed: true
+frenchReviewed: false
 start: 2024-01
 end: 2024-06
 role:
@@ -36,57 +36,33 @@ page:
     en: Self-service S3 access for Decathlon’s data teams
     fr: Des accès S3 en libre-service pour les équipes data de Decathlon
   lead:
-    en: Access requests went from days to minutes, with no manual step for operations.
+    en: Getting access to S3 data used to take days. It now takes minutes, and nobody in operations has to step in.
     fr: >-
-      Les demandes d’accès sont passées de quelques jours à quelques minutes, sans action manuelle des équipes
-      d’exploitation.
-  context:
-    en: >-
-      Decathlon’s data teams need access to data stored in AWS S3. Someone in operations had to act on each request.
-    fr: >-
-      Les équipes data de Decathlon ont besoin d’accéder à des données stockées dans AWS S3. Une personne de l’exploitation
-      devait traiter chaque demande.
-  built:
-    - en: Built the foundation of a serverless platform that grants access on request.
-      fr: Construction du socle d’une plateforme serverless qui accorde les accès à la demande.
-    - en: Designed an event-driven access workflow with Step Functions and EventBridge.
-      fr: Conception d’un workflow d’accès événementiel avec Step Functions et EventBridge.
-    - en: Wrote the backend in Python on Lambda, with DynamoDB and Aurora Serverless.
-      fr: Écriture du backend en Python sur Lambda, avec DynamoDB et Aurora Serverless.
-    - en: Set up CI/CD with GitHub Actions.
-      fr: Mise en place de la CI/CD avec GitHub Actions.
-  result:
-    en: Decathlon’s internal team adopted the foundation and extended it.
-    fr: L’équipe interne de Decathlon a adopté ce socle et l’a étendu.
-  parts:
-    caption:
-      en: From the access request to how it ships
-      fr: De la demande d’accès à la livraison
-    items:
-      - name:
-          en: Access workflow
-          fr: Workflow d’accès
-        detail:
-          en: Step Functions, EventBridge
-          fr: Step Functions, EventBridge
-      - name:
-          en: Backend
-          fr: Backend
-        detail:
-          en: Python on Lambda
-          fr: Python sur Lambda
-      - name:
-          en: Data
-          fr: Données
-        detail:
-          en: DynamoDB, Aurora Serverless
-          fr: DynamoDB, Aurora Serverless
-      - name:
-          en: Delivery
-          fr: Livraison
-        detail:
-          en: GitHub Actions
-          fr: GitHub Actions
+      Obtenir un accès à des données S3 prenait plusieurs jours. Il faut maintenant quelques minutes, sans
+      intervention de l’exploitation.
+  story:
+    - paragraphs:
+        - en: >-
+            Decathlon’s data teams need data that is stored in AWS S3, and someone in operations had to act on each
+            request. I built the foundation of a serverless platform that grants access on request.
+          fr: >-
+            Les équipes data de Decathlon ont besoin de données stockées dans AWS S3, et une personne de
+            l’exploitation devait traiter chaque demande. J’ai construit le socle d’une plateforme serverless qui
+            accorde les accès à la demande.
+        - en: Decathlon’s internal team adopted that foundation and extended it.
+          fr: L’équipe interne de Decathlon a adopté ce socle et l’a étendu.
+    - heading:
+        en: How it works
+        fr: Fonctionnement
+      paragraphs:
+        - en: >-
+            Each request goes through an event-driven workflow, which I designed with Step Functions and
+            EventBridge. I wrote the backend in Python on Lambda, with DynamoDB and Aurora Serverless, and set up
+            CI/CD with GitHub Actions.
+          fr: >-
+            Chaque demande suit un workflow événementiel, que j’ai conçu avec Step Functions et EventBridge. J’ai
+            écrit le backend en Python sur Lambda, avec DynamoDB et Aurora Serverless, et mis en place la CI/CD avec
+            GitHub Actions.
 logo: decathlon
 cvLines: 2
 cv:

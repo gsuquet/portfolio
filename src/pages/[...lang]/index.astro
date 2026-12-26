@@ -1,7 +1,6 @@
 ---
 import { z } from 'zod';
 import Button from '../../components/Button.astro';
-import Icon from '../../components/Icon.astro';
 import Stack from '../../components/Stack.astro';
 import MapPreview from '../../map/MapPreview.astro';
 import { addressOf, cvAddress, everyLanguage } from '../../page/address.ts';
@@ -15,7 +14,7 @@ export const getStaticPaths = everyLanguage;
 const { language } = Astro.props;
 const { jobs, projects, name, title } = readProfile(language);
 const { downloadCv } = readInterface(language);
-const home = readText('pages/home.yaml', language, ({ icon, text }) =>
+const home = readText('pages/home.yaml', language, ({ text }) =>
   z.strictObject({
     description: text,
     heading: text,
@@ -24,12 +23,16 @@ const home = readText('pages/home.yaml', language, ({ icon, text }) =>
     stackLabel: text,
     results: z.strictObject({
       heading: text,
-      items: z.array(z.strictObject({ icon, title: text, text })),
+      items: z.array(z.strictObject({ job: z.string().min(1), text })),
     }),
     map: z.strictObject({ heading: text, text, more: text }),
-    belief: z.strictObject({ heading: text, paragraphs: z.array(text), more: text }),
   }),
 );
+const results = home.results.items.map(({ job: slug, text }) => {
+  const job = jobs.find((one) => one.slug === slug && one.page);
+  if (!job) throw new Error(`pages/home.yaml\n  results: Expected a job with a page, not ${slug}`);
+  return { text, title: job.title, href: addressOf({ job: slug }, language) };
+});
 const layers = [
   ...jobs.map((job) => ({ ...job, href: addressOf({ job: job.slug }, language) })),
   ...projects.map((project) => ({
@@ -59,7 +62,7 @@ const layers = [
     <div class="results">
       <h2>{home.results.heading}</h2>
       <ul role="list">
-        {home.results.items.map(({ icon, title, text }) => <li><Icon name={icon} size={28} /><h3>{title}</h3><p>{text}</p></li>)}
+        {results.map(({ href, text, title }) => <li><p>{text}</p><a class="tap" {href}>{title}</a></li>)}
       </ul>
     </div>
   </section>
@@ -73,15 +76,6 @@ const layers = [
       <MapPreview map="platform" {language} />
     </div>
   </section>
-  <section class="band">
-    <div class="belief">
-      <h2>{home.belief.heading}</h2>
-      <div>
-        {home.belief.paragraphs.map((paragraph) => <p class="soft">{paragraph}</p>)}
-        <a class="tap" href={addressOf('about', language)}>{home.belief.more}<Icon name="arrow-right" /></a>
-      </div>
-    </div>
-  </section>
 </Page>
 
 <style>
@@ -91,8 +85,7 @@ const layers = [
 
   .hero > div,
   .map,
-  .belief,
-  .results ul {
+  .results {
     display: grid;
     gap: var(--space-5) var(--space-6);
     align-items: center;
@@ -117,35 +110,18 @@ const layers = [
   }
 
   .results {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-5);
+    align-items: start;
   }
 
   .results ul {
-    align-items: start;
-  }
-
-  .results li {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
-    padding-top: var(--space-3);
-    border-top: 3px solid var(--ink);
-  }
-
-  .results h3 {
-    font-size: var(--size-heading);
-    line-height: 1.2;
-    letter-spacing: -0.02em;
+    gap: var(--space-4);
   }
 
   .results p {
-    max-width: 34ch;
-  }
-
-  .belief {
-    align-items: start;
+    max-width: 56ch;
+    font-size: var(--size-intro);
   }
 
   .map {
@@ -158,38 +134,19 @@ const layers = [
     content: "";
   }
 
-  .map h2,
-  .belief h2 {
+  .map h2 {
     font-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.625rem);
     line-height: 1.2;
     letter-spacing: -0.02em;
   }
 
-  .belief > div {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-3);
-  }
-
-  @media (min-width: 48rem) {
-    .results ul {
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--space-4);
-    }
-  }
-
   @media (min-width: 62.5rem) {
     .hero > div,
-    .map {
+    .map,
+    .results {
       grid-template-columns: 1fr 1.1fr;
     }
 
-    .belief {
-      grid-template-columns: 1.3fr 1fr;
-    }
-
-    .belief,
     .hero {
       padding-block: var(--space-4) var(--space-6);
     }
