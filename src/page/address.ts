@@ -11,6 +11,18 @@ const folders = {
 
 export type Destination = keyof typeof folders | { job: string };
 
+export type Section = 'home' | 'work' | 'projects' | 'about';
+
+const sectionOf = (destination: Destination | undefined) => {
+  if (typeof destination === 'object') return 'work';
+  return destination === 'platform' ? 'projects' : destination;
+};
+
+export const currentIn = (section: Section, destination: Destination | undefined) => {
+  if (destination === section) return 'page';
+  return sectionOf(destination) === section ? 'true' : undefined;
+};
+
 const prefixOf = (language: Language) => (language === 'en' ? undefined : language);
 
 export const everyLanguage = () =>

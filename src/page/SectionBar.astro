@@ -1,0 +1,102 @@
+---
+import Icon from '../components/Icon.astro';
+import type { Language } from '../text/index.ts';
+import { addressOf, currentIn, type Destination } from './address.ts';
+import { readInterface } from './interface.ts';
+
+interface Props {
+  destination: Destination | undefined;
+  language: Language;
+}
+
+const { destination, language } = Astro.props;
+const { navigation } = readInterface(language);
+const sections = [
+  { section: 'home', icon: 'house' },
+  { section: 'work', icon: 'briefcase' },
+  { section: 'projects', icon: 'layers' },
+  { section: 'about', icon: 'user' },
+] as const;
+---
+
+<nav aria-label={navigation.label}>
+  {sections.map(({ section, icon }) => (
+    <a href={addressOf(section, language)} aria-current={currentIn(section, destination)}>
+      <span class="pill"><Icon name={icon} size={24} /></span>
+      {navigation[section]}
+    </a>
+  ))}
+</nav>
+
+<style>
+  nav {
+    display: none;
+  }
+
+  @media screen and (width < 48rem) {
+    nav {
+      position: fixed;
+      z-index: 1;
+      right: 0;
+      bottom: calc(env(safe-area-inset-bottom, 0px) - var(--inset-bottom));
+      left: 0;
+      display: flex;
+      height: var(--section-bar);
+      padding: 0 env(safe-area-inset-right) var(--inset-bottom) env(safe-area-inset-left);
+      border-top: 1px solid var(--line);
+      background: var(--ground);
+      view-transition-name: section-bar;
+    }
+  }
+
+  a {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    min-width: 0;
+    color: var(--soft);
+    font-size: min(0.8125rem, 4.75vw);
+    font-weight: 500;
+    line-height: 1.25;
+    text-decoration: none;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a[aria-current] {
+    color: var(--heading);
+    font-weight: 600;
+  }
+
+  a:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 32px;
+    border-radius: 16px;
+  }
+
+  a:active .pill {
+    background: var(--raised);
+  }
+
+  a[aria-current] .pill {
+    background: var(--sky);
+    color: var(--ink);
+    view-transition-name: current-section;
+  }
+
+  @media (forced-colors: active) {
+    a[aria-current] .pill {
+      border: 2px solid LinkText;
+    }
+  }
+</style>

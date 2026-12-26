@@ -4,6 +4,9 @@ navigation:
   label:
     en: Main navigation
     fr: Navigation principale
+  home:
+    en: Home
+    fr: Accueil
   work:
     en: Work
     fr: Parcours

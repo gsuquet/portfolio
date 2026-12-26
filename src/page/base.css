@@ -9,6 +9,7 @@
 }
 
 html {
+  scroll-padding-bottom: var(--section-bar);
   text-size-adjust: 100%;
 }
 
@@ -17,6 +18,7 @@ body {
   flex-direction: column;
   min-height: 100dvh;
   margin: 0;
+  padding-bottom: var(--section-bar);
   background: var(--ground);
   color: var(--text);
   font:
@@ -98,7 +100,11 @@ a:hover {
 }
 
 .band {
-  padding: var(--space-6) 20px;
+  --edge: 20px;
+
+  padding-block: var(--space-6);
+  padding-inline: max(var(--edge), env(safe-area-inset-left))
+    max(var(--edge), env(safe-area-inset-right));
 }
 
 .band > * {
@@ -151,7 +157,7 @@ a:hover {
 
 @media (min-width: 48rem) {
   .band {
-    padding-inline: 5%;
+    --edge: 5%;
   }
 }
 

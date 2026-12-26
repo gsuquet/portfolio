@@ -1,7 +1,7 @@
 ---
 import Icon from '../components/Icon.astro';
 import type { Language } from '../text/index.ts';
-import { addressOf, cvAddress, type Destination } from './address.ts';
+import { addressOf, currentIn, cvAddress, type Destination } from './address.ts';
 import { readInterface } from './interface.ts';
 
 interface Props {
@@ -12,11 +12,6 @@ interface Props {
 const { destination, language } = Astro.props;
 const { navigation, theme } = readInterface(language);
 const other = language === 'en' ? 'fr' : 'en';
-const sections = {
-  work: destination === 'work' || typeof destination === 'object',
-  projects: destination === 'projects' || destination === 'platform',
-  about: destination === 'about',
-};
 ---
 
 <header class="band">
@@ -33,14 +28,18 @@ const sections = {
         <a
           class="tap"
           href={addressOf(section, language)}
-          aria-current={destination === section ? 'page' : sections[section] ? 'true' : undefined}
+          aria-current={currentIn(section, destination)}
         >{navigation[section]}</a>
       ))}
+    </nav>
+    <div class="actions">
       <a class="tap" href={cvAddress(language)} download>{navigation.cv}</a>
       <a class="tap" href={addressOf(destination ?? 'home', other)} hreflang={other} lang={other}>
-        <Icon name="languages" />{other === 'fr' ? 'Français' : 'English'}
+        <Icon name="languages" />
+        <span class="code" aria-hidden="true">{other.toUpperCase()}</span>
+        <span class="language">{other === 'fr' ? 'Français' : 'English'}</span>
       </a>
-    </nav>
+    </div>
   </div>
 </header>
 
@@ -69,30 +68,24 @@ const sections = {
     white-space: nowrap;
   }
 
-  nav {
+  nav,
+  .actions {
     display: flex;
-    flex: 1 0 100%;
     flex-wrap: wrap;
-    gap: 0 clamp(var(--space-2), 3.4vw, var(--space-4));
+    gap: 0 var(--space-4);
   }
 
-  nav a {
+  :is(nav, .actions) a {
     border-block: 3px solid transparent;
   }
 
-  @media (max-width: 25rem) {
-    nav {
-      font-size: var(--size-small);
-    }
-
-    nav :global(svg) {
-      display: none;
-    }
-  }
-
-  nav a:hover,
+  :is(nav, .actions) a:hover,
   nav a[aria-current] {
     border-bottom-color: var(--link);
+  }
+
+  .code {
+    display: none;
   }
 
   button {
@@ -135,7 +128,7 @@ const sections = {
   }
 
   @media (forced-colors: active) {
-    nav a {
+    :is(nav, .actions) a {
       border-color: Canvas;
     }
 
@@ -144,9 +137,59 @@ const sections = {
     }
   }
 
-  @media (min-width: 48rem) {
-    nav {
-      flex: 0 1 auto;
+  @media screen and (width < 48rem) {
+    .band {
+      padding-block: var(--space-2);
+    }
+
+    .band > div {
+      justify-content: flex-end;
+      column-gap: var(--space-1);
+    }
+
+    nav,
+    .actions :global(svg) {
+      display: none;
+    }
+
+    .name {
+      font-size: min(var(--size-intro), 5vw);
+    }
+
+    .actions {
+      gap: var(--space-1);
+    }
+
+    .actions a {
+      justify-content: center;
+      min-width: 44px;
+      padding-inline: var(--space-1);
+      border: 0;
+      border-radius: 22px;
+      font-size: var(--size-small);
+      font-weight: 500;
+    }
+
+    button {
+      border-color: transparent;
+      border-radius: 50%;
+    }
+
+    .actions a:active,
+    button:active {
+      background: var(--raised);
+    }
+
+    .code {
+      display: inline;
+    }
+
+    .language {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
     }
   }
 </style>
