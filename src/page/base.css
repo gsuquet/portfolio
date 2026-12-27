@@ -9,6 +9,7 @@
 }
 
 html {
+  scroll-padding-top: var(--top-bar);
   scroll-padding-bottom: var(--section-bar);
   text-size-adjust: 100%;
 }

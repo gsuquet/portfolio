@@ -319,7 +319,28 @@ test('on a wide screen, the sections are in the header', async ({ page }, { proj
   await page.goto('/work/');
   const { label } = readInterface('en').navigation;
   await expect(page.getByRole('navigation', { name: label })).toHaveCount(1);
-  await expect(page.locator('header [aria-current="page"]')).toBeVisible();
+  const current = page.locator('header [aria-current="page"]');
+  await expect(current).toHaveText('Work');
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  await expect(current).toBeInViewport({ ratio: 1 });
+  await page.setViewportSize({ width: 1280, height: 400 });
+  await expect(current).not.toBeInViewport();
+});
+
+test('the header never covers what the keyboard reaches', async ({ page }) => {
+  await page.goto('/work/');
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  await page.locator('footer a').first().focus();
+  const links = await page.locator('main a').count();
+  for (let step = 0; step < links; step++) {
+    await page.keyboard.press('Shift+Tab');
+    const uncovered = await page.evaluate(() => {
+      const link = document.activeElement as HTMLElement;
+      const { left, top } = link.getBoundingClientRect();
+      return link.contains(document.elementFromPoint(left + 2, top + 2));
+    });
+    expect(uncovered).toBe(true);
+  }
 });
 
 test('the browser bar takes the colour of the chosen theme', async ({ page }) => {
