@@ -1,5 +1,5 @@
 ---
-frenchReviewed: true
+frenchReviewed: false
 start: 2024-07
 end: 2025-01
 role:
@@ -33,62 +33,42 @@ page:
     fr: >-
       Trois squads produit et plus de 50 dépôts partagent maintenant une même façon de construire, mettre à jour et
       tester.
-  context:
-    en: >-
-      Each repository carried its own copy of the pipelines, and squads shared one development environment, so they
-      blocked each other.
-    fr: >-
-      Chaque dépôt avait sa propre copie des pipelines, et les squads partageaient un seul environnement de
-      développement : elles se bloquaient les unes les autres.
-  built:
-    - en: Removed redundant pipeline runs and fixed cache and artefact use across all repositories.
-      fr: Suppression des exécutions de pipeline redondantes et correction de l’usage du cache et des artefacts.
-    - en: Introduced shared pipeline templates, so squads maintain one definition.
-      fr: Mise en place de modèles de pipeline partagés, pour que les squads maintiennent une seule définition.
-    - en: Rolled out Renovate on every repository.
-      fr: Déploiement de Renovate sur tous les dépôts.
-    - en: Replaced the shared environment with on-demand environments per feature.
-      fr: Remplacement de l’environnement partagé par des environnements à la demande, un par fonctionnalité.
-    - en: >-
-        Slimmed and hardened Docker images, added pod autoscaling and moved runtime configuration out of deployment
-        artefacts.
-      fr: >-
-        Images Docker allégées et durcies, autoscaling des pods et configuration d’exécution sortie des artefacts de
-        déploiement.
-    - en: Defined one Git branching strategy for all squads.
-      fr: Définition d’une stratégie de branches Git commune à toutes les squads.
-  result:
-    en: Squads no longer block each other, CI uses less compute and builds are slightly faster.
-    fr: Les squads ne se bloquent plus, la CI consomme moins de ressources et les builds sont un peu plus rapides.
-  parts:
-    caption:
-      en: What the squads see, and what they share
-      fr: Ce que les squads voient, et ce qu’elles partagent
-    items:
-      - name:
-          en: Environments
-          fr: Environnements
-        detail:
-          en: On demand, per feature
-          fr: À la demande, par fonctionnalité
-      - name:
-          en: Runtime
-          fr: Exécution
-        detail:
-          en: Autoscaling, slim images
-          fr: Autoscaling, images légères
-      - name:
-          en: Dependencies
-          fr: Dépendances
-        detail:
-          en: Renovate
-          fr: Renovate
-      - name:
-          en: Pipelines
-          fr: Pipelines
-        detail:
-          en: Shared templates
-          fr: Modèles partagés
+  story:
+    - heading:
+        en: Pipelines
+        fr: Les pipelines
+      paragraphs:
+        - en: >-
+            Each repository had its own copy of the pipelines. I introduced shared templates, so the squads maintain
+            one definition. I also removed redundant runs and fixed how caches and artefacts were used. CI uses less
+            compute, and builds are slightly faster.
+          fr: >-
+            Chaque dépôt avait sa propre copie des pipelines. J’ai mis en place des modèles partagés, pour que les
+            squads maintiennent une seule définition. J’ai aussi supprimé les exécutions redondantes et corrigé
+            l’usage du cache et des artefacts. La CI consomme moins de ressources, et les builds sont un peu plus
+            rapides.
+    - heading:
+        en: Environments
+        fr: Les environnements
+      paragraphs:
+        - en: >-
+            The squads also shared a single development environment, so they blocked each other. I replaced it with
+            on-demand environments, one per feature.
+          fr: >-
+            Les squads partageaient aussi un seul environnement de développement et se bloquaient les unes les
+            autres. Je l’ai remplacé par des environnements à la demande, un par fonctionnalité.
+    - heading:
+        en: Smaller changes
+        fr: Les autres changements
+      points:
+        - en: I rolled out Renovate on every repository.
+          fr: J’ai déployé Renovate sur tous les dépôts.
+        - en: I slimmed and hardened the Docker images, and added pod autoscaling.
+          fr: J’ai allégé et durci les images Docker, et ajouté l’autoscaling des pods.
+        - en: I moved the runtime configuration out of the deployment artefacts.
+          fr: J’ai sorti la configuration d’exécution des artefacts de déploiement.
+        - en: I defined one Git branching strategy for all squads.
+          fr: J’ai défini une stratégie de branches Git commune à toutes les squads.
 logo: norauto
 logoFilled: true
 cvLines: 2
@@ -101,9 +81,10 @@ cv:
   - id: ci-cd-templates
     tags: [ci-cd]
     text:
-      en: Introduced shared pipeline templates and fixed caching, which cut build times and CI compute.
+      en: >-
+        Introduced shared pipeline templates and fixed caching: less CI compute and slightly faster builds.
       fr: >-
-        Modèles de pipeline partagés et correction du cache, ce qui a réduit les temps de build et les ressources de CI.
+        Modèles de pipeline partagés et correction du cache : moins de ressources de CI et des builds un peu plus rapides.
   - id: ci-cd-environments
     tags: [ci-cd, self-service]
     text:
@@ -123,7 +104,7 @@ linkedin:
   en: |-
     Modernised the delivery platform for 3 product squads and 50+ repositories.
 
-    • Removed redundant pipeline runs and fixed cache and artefact use across all repositories, which cut build times and CI compute.
+    • Removed redundant pipeline runs and fixed cache and artefact use across all repositories. CI uses less compute, and builds are slightly faster.
     • Introduced shared pipeline templates, so squads maintain one definition instead of many copies.
     • Rolled out Renovate on every repository. Dependency updates are now automatic.
     • Replaced a shared development environment with on-demand environments per feature, so teams no longer block each other.
@@ -133,7 +114,7 @@ linkedin:
   fr: |-
     Modernisation de la plateforme de livraison de 3 squads produit et de plus de 50 dépôts.
 
-    • Suppression des exécutions de pipeline redondantes et correction de l’usage du cache et des artefacts dans tous les dépôts, ce qui a réduit les temps de build et les ressources de CI.
+    • Suppression des exécutions de pipeline redondantes et correction de l’usage du cache et des artefacts dans tous les dépôts. La CI consomme moins de ressources, et les builds sont un peu plus rapides.
     • Mise en place de modèles de pipeline partagés : les squads maintiennent une seule définition au lieu de nombreuses copies.
     • Déploiement de Renovate sur tous les dépôts. Les mises à jour de dépendances sont maintenant automatiques.
     • Remplacement d’un environnement de développement partagé par des environnements à la demande, un par fonctionnalité : les équipes ne se bloquent plus.

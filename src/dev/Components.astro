@@ -19,13 +19,12 @@ import Example from './Example.astro';
 export const getStaticPaths = everyLanguage;
 
 const { language } = Astro.props;
-const { jobs, projects, skills, summary, title } = readProfile(language);
+const { jobs, skills, summary, title } = readProfile(language);
 const { downloadCv, tools } = readInterface(language);
 const layers = jobs
   .slice(0, 5)
   .map((job) => ({ name: job.title, detail: job.place, icon: job.icon }));
 const links = layers.map((layer) => ({ ...layer, href: '#Stack' }));
-const planned = projects.find((project) => project.planned)?.parts ?? [];
 const portraits = import.meta.glob('/content/images/portrait.{jpg,jpeg,png,webp}');
 const icons = Object.keys(import.meta.glob('../components/icons/*.svg')).map((file) =>
   file.replace(/.*\/|\.svg$/g, ''),
@@ -116,7 +115,6 @@ const names = [
     <div class="columns">
       <div><h3>pyramid, with links</h3><Stack layers={links} caption={title} pyramid /></div>
       <div><h3>caption</h3><Stack {layers} caption={title} /></div>
-      <div><h3>planned</h3><Stack layers={planned} caption={title} planned /></div>
     </div>
   </Example>
 

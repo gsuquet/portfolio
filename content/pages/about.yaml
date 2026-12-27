@@ -1,5 +1,5 @@
 ---
-frenchReviewed: true
+frenchReviewed: false
 title:
   en: About
   fr: À propos
@@ -7,15 +7,13 @@ description:
   en: Who Gabriel Suquet is, what he works with, and his education, certifications and languages.
   fr: Qui est Gabriel Suquet, ses outils, sa formation, ses certifications et ses langues.
 heading:
-  en: I start with the people who use the platform
-  fr: Je pars des besoins de ceux qui utilisent la plateforme
+  en: I’m Gabriel Suquet
+  fr: Je m’appelle Gabriel Suquet
 paragraphs:
-  - en: >-
-      I’m Gabriel Suquet, a platform engineer in France. I work for Ippon Technologies, currently on Norauto’s platform
-      team.
+  - en: I’m a platform engineer in France. I work for Ippon Technologies, currently on Norauto’s platform team.
     fr: >-
-      Je m’appelle Gabriel Suquet et je suis platform engineer en France. Je travaille pour Ippon Technologies,
-      actuellement dans l’équipe plateforme de Norauto.
+      Je suis platform engineer en France. Je travaille pour Ippon Technologies, actuellement dans l’équipe plateforme
+      de Norauto.
   - en: >-
       I trained as an engineer at HEI in Lille, then joined Ippon as an intern in 2023. Since then I’ve built
       self-service platforms on AWS, GCP and Azure, for clients and for Ippon itself.

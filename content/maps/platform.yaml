@@ -1,12 +1,12 @@
 ---
-frenchReviewed: true
+frenchReviewed: false
 planes:
   - title:
       en: Developer control plane
       fr: Plan de contrôle des développeurs
     note:
-      en: Where a change starts
-      fr: Là où commence un changement
+      en: Repositories, reviews and commands
+      fr: Dépôts, revues et commandes
     boxes:
       - icon: folder-git-2
         name:
@@ -41,8 +41,8 @@ planes:
           en: Pull requests
           fr: Pull requests
         detail:
-          en: The only way in
-          fr: La seule entrée
+          en: Required for every change
+          fr: Obligatoires pour tout changement
         text:
           en: >-
             Every change is reviewed as a pull request. Merging to main is the deployment, and nothing is changed by
@@ -56,8 +56,8 @@ planes:
           en: mise tasks
           fr: Tâches mise
         detail:
-          en: One command per job
-          fr: Une commande par tâche
+          en: For laptop and CI
+          fr: Sur portable et en CI
         text:
           en: >-
             The same pinned tools and tasks run on a laptop and in CI, from creating a cluster to promoting a
@@ -70,8 +70,8 @@ planes:
       en: Integration and delivery plane
       fr: Plan d’intégration et de livraison
     note:
-      en: Turns a merged change into running software
-      fr: Transforme un changement mergé en logiciel qui tourne
+      en: From a merged change to the cluster
+      fr: Du changement mergé au cluster
     boxes:
       - name:
           en: GitHub Actions
@@ -125,8 +125,8 @@ planes:
           en: Renovate
           fr: Renovate
         detail:
-          en: Keeps versions fresh
-          fr: Garde les versions à jour
+          en: Dependency updates
+          fr: Mises à jour des dépendances
         text:
           en: A self-hosted Renovate opens dependency updates across the repositories.
           fr: Un Renovate auto-hébergé propose les mises à jour de dépendances dans tous les dépôts.
@@ -153,8 +153,8 @@ planes:
       en: Resource plane
       fr: Plan des ressources
     note:
-      en: What everything runs on
-      fr: Ce sur quoi tout repose
+      en: Clusters, network and cloud
+      fr: Clusters, réseau et cloud
     boxes:
       - icon: container
         name:
@@ -214,8 +214,8 @@ planes:
           en: Gateway API
           fr: Gateway API
         detail:
-          en: Ways in
-          fr: Points d’entrée
+          en: Traffic routing
+          fr: Routage du trafic
         text:
           en: The standard way to route traffic to applications, served by Cilium.
           fr: L’API standard pour acheminer le trafic vers les applications, mise en œuvre par Cilium.
@@ -238,8 +238,8 @@ planes:
       en: Security plane
       fr: Plan de sécurité
     note:
-      en: Who and what is allowed
-      fr: Ce qui est autorisé, et à qui
+      en: Access, certificates and secrets
+      fr: Accès, certificats et secrets
     aside: true
     boxes:
       - icon: shield-check
@@ -297,8 +297,8 @@ planes:
       en: Observability plane
       fr: Plan d’observabilité
     note:
-      en: How I know it works
-      fr: Comment je sais que tout fonctionne
+      en: Deployments, network and metrics
+      fr: Déploiements, réseau et métriques
     aside: true
     boxes:
       - icon: circle-check

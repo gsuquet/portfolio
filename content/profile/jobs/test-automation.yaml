@@ -1,5 +1,5 @@
 ---
-frenchReviewed: true
+frenchReviewed: false
 start: 2022-04
 end: 2022-08
 role:
@@ -21,55 +21,22 @@ page:
     en: End-to-end tests for an e-commerce platform
     fr: Des tests de bout en bout pour une plateforme e-commerce
   lead:
-    en: The full 12-step purchase journey is tested automatically, replacing manual regression testing.
-    fr: >-
-      Le parcours d’achat complet, en 12 étapes, est testé automatiquement, en remplacement des tests de régression manuels.
-  context:
-    en: >-
-      The e-commerce platform ran on AWS, and each regression test of the purchase journey was done by hand.
-    fr: >-
-      La plateforme e-commerce tournait sur AWS, et chaque test de régression du parcours d’achat se faisait à la main.
-  built:
-    - en: Automated the full 12-step purchase journey with Selenium and Java.
-      fr: Automatisation du parcours d’achat complet, en 12 étapes, avec Selenium et Java.
-    - en: Ran the suite in GitLab CI, on a schedule per environment and on demand.
-      fr: Exécution de la suite dans GitLab CI, planifiée pour chaque environnement et à la demande.
-    - en: Published the results to Grafana dashboards.
-      fr: Publication des résultats dans des tableaux de bord Grafana.
-  result:
-    en: >-
-      The team can run the whole journey whenever it needs to, and follow the results on a dashboard.
-    fr: >-
-      L’équipe peut lancer le parcours entier quand elle en a besoin, et suivre les résultats sur un tableau de bord.
-  parts:
-    caption:
-      en: From the dashboard to the platform under test
-      fr: Du tableau de bord à la plateforme testée
-    items:
-      - name:
-          en: Results
-          fr: Résultats
-        detail:
-          en: Grafana
-          fr: Grafana
-      - name:
-          en: Test runs
-          fr: Exécution des tests
-        detail:
-          en: GitLab CI
-          fr: GitLab CI
-      - name:
-          en: Purchase journey
-          fr: Parcours d’achat
-        detail:
-          en: Selenium, Java
-          fr: Selenium, Java
-      - name:
-          en: Platform under test
-          fr: Plateforme testée
-        detail:
-          en: EKS, CloudFront
-          fr: EKS, CloudFront
+    en: Every regression test of the purchase journey was done by hand. I automated all 12 steps.
+    fr: Chaque test de régression du parcours d’achat se faisait à la main. J’en ai automatisé les 12 étapes.
+  story:
+    - paragraphs:
+        - en: >-
+            The platform ran on AWS, with EKS and CloudFront. I wrote the tests with Selenium and Java, and ran them
+            in GitLab CI, on a schedule for each environment and on demand.
+          fr: >-
+            La plateforme tournait sur AWS, avec EKS et CloudFront. J’ai écrit les tests avec Selenium et Java, et
+            je les ai fait tourner dans GitLab CI, à heures fixes pour chaque environnement et à la demande.
+        - en: >-
+            The team can now run the whole journey whenever it needs to, and follow the results on Grafana
+            dashboards.
+          fr: >-
+            L’équipe peut maintenant lancer le parcours entier quand elle en a besoin, et suivre les résultats dans
+            des tableaux de bord Grafana.
 logo: worldline
 cvLines: 1
 cv:
