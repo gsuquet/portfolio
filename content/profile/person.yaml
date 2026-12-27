@@ -14,11 +14,12 @@ contact:
 summary:
   en: >-
     I’m in the small team that runs Norauto’s developer platform. I joined Ippon Technologies in 2023, and since then
-    I’ve built self-service platforms on AWS, GCP and Azure, for clients and for Ippon itself.
+    I’ve built self-service platforms on AWS, GCP and Azure, for clients and for Ippon itself. My main
+    languages are Go, Python and TypeScript.
   fr: >-
     Je fais partie de la petite équipe qui gère la plateforme développeurs de Norauto. J’ai rejoint Ippon Technologies
     en 2023, et depuis, j’ai construit des plateformes en libre-service sur AWS, GCP et Azure, pour des clients et
-    pour Ippon.
+    pour Ippon. Mes langages principaux sont Go, Python et TypeScript.
 skills:
   - name:
       en: Platforms
@@ -29,23 +30,23 @@ skills:
       fr: Cloud
     tools: [AWS, Azure, GCP]
   - name:
+      en: Code
+      fr: Code
+    tools: [Go, Python, TypeScript]
+  - name:
       en: Infrastructure as code
       fr: Infrastructure as code
     tools: [Terraform, Cloud Foundation Toolkit]
     cvOnlyTools: [CDK for Terraform]
   - name:
-      en: Delivery
-      fr: Livraison
-    tools: [GitLab CI, GitHub Actions, Renovate]
-    cvOnlyTools: [Dagger]
-  - name:
       en: Observability
       fr: Observabilité
     tools: [Datadog, Grafana]
   - name:
-      en: Code
-      fr: Code
-    tools: [Python, Java]
+      en: Delivery
+      fr: Livraison
+    tools: [GitLab CI, GitHub Actions, Renovate]
+    cvOnlyTools: [Dagger]
 education:
   - title:
       en: Master’s degree in engineering
@@ -123,8 +124,8 @@ languages:
       fr: Niveau professionnel limité
 linkedin:
   headline:
-    en: Platform Engineer | Internal developer platforms · Kubernetes · AWS · Azure · GCP · GitOps
-    fr: Platform Engineer | Plateformes internes pour développeurs · Kubernetes · AWS · Azure · GCP · GitOps
+    en: Platform Engineer | Internal developer platforms · Go · Python · TypeScript · Kubernetes · AWS · Azure · GCP · GitOps
+    fr: Platform Engineer | Plateformes internes pour développeurs · Go · Python · TypeScript · Kubernetes · AWS · Azure · GCP · GitOps
   about:
     en: |-
       I’m a platform engineer at Norauto, through Ippon Technologies. I’m in the small team that runs its developer platform, on Kubernetes and Azure, used by 100+ developers every day. I moved its GitLab runners to Kubernetes and its deployments to GitOps. Now we’re replacing the tickets with self-service.
@@ -136,6 +137,7 @@ linkedin:
 
       Outside work, I run a homelab (Kubernetes, Argo CD, Terraform) where I test tools before I recommend them. Next, I want to find out how to run AI agents on it safely.
 
+      Languages: Go, Python, TypeScript.
       Stack: Terraform, Kubernetes, Argo CD, GitLab CI, Azure, AWS, GCP, Datadog.
       GitHub: https://github.com/gsuquet
     fr: |-
@@ -148,5 +150,6 @@ linkedin:
 
       En dehors du travail, je fais tourner un homelab (Kubernetes, Argo CD, Terraform) où je teste les outils avant de les recommander. Ensuite, je veux voir comment y faire tourner des agents IA en toute sécurité.
 
+      Langages : Go, Python, TypeScript.
       Stack : Terraform, Kubernetes, Argo CD, GitLab CI, Azure, AWS, GCP, Datadog.
       GitHub : https://github.com/gsuquet
