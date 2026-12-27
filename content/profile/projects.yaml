@@ -4,16 +4,27 @@ projects:
     title:
       en: Homelab
       fr: Homelab
-    description:
-      en: >-
-        Two local Kubernetes clusters, and a Raspberry Pi running Talos that I’m setting up. Terraform creates them,
-        and Argo CD deploys everything from Git.
-      fr: >-
-        Deux clusters Kubernetes locaux et un Raspberry Pi sous Talos, en cours d’installation. Terraform les crée, et
-        Argo CD déploie tout depuis Git.
-    next:
-      en: Next, I want to find out how to run AI agents on it safely.
-      fr: Ensuite, je veux voir comment y faire tourner des agents IA en toute sécurité.
+    story:
+      - en: >-
+          This is my main project. Terraform creates the Kubernetes clusters, and Argo CD deploys everything on them
+          from Git. Two run locally, and I’m setting up a third at home, on a Raspberry Pi running Talos.
+        fr: >-
+          C’est mon projet principal. Terraform crée les clusters Kubernetes, et Argo CD y déploie tout depuis Git.
+          Deux tournent en local, et j’en installe un troisième à la maison, sur un Raspberry Pi sous Talos.
+      - en: >-
+          I describe each component once, in a shared catalogue. One command opens a pull request for one cluster, CI
+          renders the exact manifests, and Argo CD applies them after the merge. Applications deploy from their own
+          repository, without access to the whole cluster.
+        fr: >-
+          Je décris chaque composant une seule fois, dans un catalogue commun. Une commande ouvre une pull request pour
+          un cluster, la CI génère les manifestes exacts, et Argo CD les applique après le merge. Les applications se
+          déploient depuis leur propre dépôt, sans accès à l’ensemble du cluster.
+      - en: >-
+          Next, I want to move my smart home onto it, with backups that I know I can restore. I also want to find out
+          how to run AI agents on it safely.
+        fr: >-
+          Ensuite, je veux y installer ma domotique, avec des sauvegardes que je sais restaurer. Je veux aussi voir
+          comment y faire tourner des agents IA en toute sécurité.
     code: https://github.com/gsuquet/infra
     map: platform
     icon: house
@@ -27,3 +38,45 @@ projects:
       fr: >-
         Des clusters Kubernetes que je crée avec Terraform et sur lesquels je déploie avec Argo CD. J’y teste les
         outils avant de les recommander.
+  - slug: fertility-tracker
+    title:
+      en: Fertility Tracker
+      fr: Fertility Tracker
+    story:
+      - en: >-
+          My wife is a midwife and wrote her dissertation on this subject, so I built an app for it. You record what
+          you observe each day with the codes of the Creighton Model, a standard charting method. The app draws the
+          chart, finds the Peak Day and calculates the cycle statistics.
+        fr: >-
+          Ma femme est sage-femme et a fait son mémoire sur le sujet, alors j’en ai fait une application. On y note
+          ses observations chaque jour avec les codes du modèle Creighton, une méthode de suivi standardisée.
+          L’application dessine le tableau, trouve le jour Sommet et calcule les statistiques des cycles.
+      - en: >-
+          The data stays in the browser, and the app works offline. You can sync your devices or share a read-only
+          chart with a partner. The data is then encrypted before it leaves the device, and the server can’t read it.
+        fr: >-
+          Les données restent dans le navigateur, et l’application fonctionne hors ligne. On peut synchroniser ses
+          appareils ou partager un tableau en lecture seule avec son partenaire. Les données sont alors chiffrées
+          avant de quitter l’appareil, et le serveur ne peut pas les lire.
+      - en: >-
+          It’s written in TypeScript with SolidJS, and a Cloudflare Worker handles the sync. The charting rules are
+          kept apart from the interface, and CI requires tests on every line. It’s for personal records and isn’t a
+          medical device.
+        fr: >-
+          Elle est écrite en TypeScript avec SolidJS, et un Worker Cloudflare gère la synchronisation. Les règles de
+          la méthode sont séparées de l’interface, et la CI exige des tests sur chaque ligne. Elle sert au suivi
+          personnel et n’est pas un dispositif médical.
+    code: https://github.com/gsuquet/fertility-tracker
+  - slug: portfolio
+    title:
+      en: This site
+      fr: Ce site
+    story:
+      - en: >-
+          I write my career once, in English and French. The same files make this site, my CV and my LinkedIn text, and
+          a missing translation stops the build.
+        fr: >-
+          J’écris mon parcours une seule fois, en français et en anglais. Les mêmes fichiers produisent ce site, mon CV
+          et mon texte LinkedIn, et une traduction manquante arrête le build.
+    code: https://github.com/gsuquet/portfolio
+    map: site

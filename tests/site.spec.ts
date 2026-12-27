@@ -147,6 +147,24 @@ test('the home page leads with the latest job and ends with the homelab', async 
   await expect(page.locator('#homelab')).toBeInViewport();
 });
 
+test('the projects page leads with the homelab and its map', async ({ page }) => {
+  for (const language of languages) {
+    await page.goto(addressOf('projects', language));
+    const projects = page.locator('.project');
+    await expect(projects.first()).toHaveAttribute('id', 'homelab');
+    await expect(projects.first().locator('.planes')).toBeVisible();
+    for (const [slug, map] of [
+      ['homelab', 'platform'],
+      ['portfolio', 'site'],
+    ] as const) {
+      await expect(page.locator(`#${slug} .button`)).toHaveAttribute(
+        'href',
+        addressOf(map, language),
+      );
+    }
+  }
+});
+
 test('the whole map preview on the home page leads to the map', async ({ page }) => {
   for (const language of languages) {
     await page.goto(addressOf('home', language));
