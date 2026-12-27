@@ -139,6 +139,8 @@ const names = [
 
   <Example name="EmployerLogo" file="src/components/EmployerLogo.astro">
     <div class="row">{employers.map((job) => <EmployerLogo {job} />)}</div>
+    <h3>href</h3>
+    <div class="row">{employers.map((job) => <EmployerLogo {job} href="#EmployerLogo" />)}</div>
   </Example>
 
   <Example name="InfrastructureMap" file="src/map/InfrastructureMap.astro">

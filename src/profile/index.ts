@@ -19,6 +19,7 @@ const describeJob = ({ icon, text, orGap }: Vocabulary) =>
     role: text,
     client: z.string().min(1).optional(),
     employer: text,
+    website: z.url().optional(),
     title: text,
     summary: text,
     tools: names,

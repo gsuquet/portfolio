@@ -10,7 +10,7 @@ export interface Gap {
   gap: string;
 }
 
-export interface OpenItem {
+export interface MissingText {
   file: string;
   field: string;
   question: string;
@@ -72,14 +72,12 @@ export const readText = <Schema extends z.ZodObject>(
   language: Language,
   describe: (vocabulary: Vocabulary) => Schema,
   folder: string = contentFolder,
-): Omit<z.output<Schema>, 'frenchReviewed'> => {
-  const schema = describe(createVocabulary(language)).extend({ frenchReviewed: z.boolean() });
-  const result = schema.safeParse(readYaml(folder, file));
+): z.output<Schema> => {
+  const result = describe(createVocabulary(language)).safeParse(readYaml(folder, file));
   if (!result.success) {
     throw new Error([file, ...describeIssues(result.error)].join('\n  '));
   }
-  const { frenchReviewed, ...text } = result.data;
-  return text as unknown as Omit<z.output<Schema>, 'frenchReviewed'>;
+  return result.data;
 };
 
 const findGaps = (value: unknown, path: string[] = []): { field: string; question: string }[] => {
@@ -88,15 +86,9 @@ const findGaps = (value: unknown, path: string[] = []): { field: string; questio
   return Object.entries(value).flatMap(([key, child]) => findGaps(child, [...path, key]));
 };
 
-export const listOpenItems = (folder: string = contentFolder): OpenItem[] =>
+export const listMissingTexts = (folder: string = contentFolder): MissingText[] =>
   readdirSync(folder, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile() && entry.name.endsWith('.yaml'))
     .map((entry) => relative(folder, join(entry.parentPath, entry.name)))
     .sort()
-    .flatMap((file) => {
-      const content = readYaml(folder, file);
-      const review = content.frenchReviewed
-        ? []
-        : [{ field: 'frenchReviewed', question: 'Is the French text right?' }];
-      return [...findGaps(content), ...review].map((item) => ({ file, ...item }));
-    });
+    .flatMap((file) => findGaps(readYaml(folder, file)).map((gap) => ({ file, ...gap })));
