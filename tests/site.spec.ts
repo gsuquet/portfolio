@@ -252,6 +252,32 @@ test('employer logos have a name, tool logos are silent, and all of them load', 
   await expect(terraform.first().locator('img')).toHaveAttribute('alt', '');
 });
 
+test('an employer logo opens the page of the job, then the website of the company', async ({
+  page,
+}) => {
+  for (const language of languages) {
+    const { jobs } = readProfile(language);
+    await page.goto(addressOf('work', language));
+    for (const { company, logo, page: jobPage, slug, title } of jobs) {
+      const job = page.getByRole('listitem').filter({
+        has: page.getByRole('heading', { name: title, exact: true }),
+      });
+      const link = job.getByRole('link', { name: company, exact: true });
+      if (logo && jobPage) {
+        await expect(link).toHaveAttribute('href', addressOf({ job: slug }, language));
+      } else {
+        await expect(link).toHaveCount(0);
+      }
+    }
+    for (const { company, page: jobPage, slug, website } of jobs) {
+      if (!jobPage || !website) continue;
+      await page.goto(addressOf({ job: slug }, language));
+      const link = page.getByRole('main').getByRole('link', { name: company, exact: true });
+      await expect(link).toHaveAttribute('href', website);
+    }
+  }
+});
+
 test('the development page is not in the built site', async ({ request }) => {
   for (const address of ['/dev/', '/fr/dev/']) {
     expect((await request.get(address)).status()).toBe(404);

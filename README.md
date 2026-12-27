@@ -81,7 +81,9 @@ Get started with portfolio by installing the pinned tools.
     * stars mark a result in a highlight, such as `for *50+ repositories*`. Tools are marked by themselves;
     * `logo` names a file in `content/logos/employers/`, for the site and the CV. To change a logo, replace the SVG
       file. Without a logo, the CV shows the name. Set `logoFilled: true` for a logo with its own background, and
-      stretch that background past the `viewBox` in the file: the site shows the logo on a tile of 136 by 48.
+      stretch that background past the `viewBox` in the file: the site shows the logo on a tile of 136 by 48;
+    * `website` is the address that the logo opens on the page of the job. On the Work page, the logo opens the page of the
+      job.
 
     The logo of a tool is in `content/logos/tools/`, under the name of the tool: `argo-cd.svg` for Argo CD. A logo in
     `content/logos/services/` shows on the site but not on the CV, which has no room for each cloud service. A tool

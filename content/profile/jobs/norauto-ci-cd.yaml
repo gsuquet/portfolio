@@ -9,6 +9,7 @@ client: Norauto
 employer:
   en: Ippon Technologies
   fr: Ippon Technologies
+website: https://www.norauto.fr/
 title:
   en: CI/CD for 50+ repositories
   fr: CI/CD pour plus de 50 dépôts
