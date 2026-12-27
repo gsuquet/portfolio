@@ -8,6 +8,7 @@ role:
 employer:
   en: Worldline
   fr: Worldline
+website: https://worldline.com/
 title:
   en: End-to-end test automation
   fr: Automatisation de tests de bout en bout

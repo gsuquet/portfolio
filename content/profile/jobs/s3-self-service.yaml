@@ -9,6 +9,7 @@ client: Decathlon
 employer:
   en: Ippon Technologies
   fr: Ippon Technologies
+website: https://www.decathlon.fr/
 title:
   en: Self-service S3 access
   fr: Accès S3 en libre-service

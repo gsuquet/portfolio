@@ -50,7 +50,7 @@ const neighbours = [
     <header class="band">
       <div>
         <a class="tap" href={addressOf('work', language)}><Icon name="arrow-left" />{labels.allWork}</a>
-        <EmployerLogo {job} />
+        <EmployerLogo {job} href={job.website} />
         <h1>{heading}</h1>
         <p class="lead">{lead}</p>
         <dl class="facts">
