@@ -18,7 +18,7 @@ summary:
   fr: >-
     La plateforme que plus de 100 développeurs utilisent chaque jour. Dans une petite équipe, je la fais tourner, je
     l’ai fait passer à GitOps, et nous la rendons maintenant accessible en libre-service.
-tools: [Kubernetes, Azure, GitOps, GitLab CI, Go]
+tools: [Kubernetes, Azure, GitOps, GitLab CI, TypeScript, Go]
 icon: layers
 layer:
   en: Norauto, now
@@ -37,11 +37,11 @@ page:
   story:
     - paragraphs:
         - en: >-
-            I work in the small team that runs the platform, on Kubernetes and Azure. I’ve also started writing Go
-            there.
+            I work in the small team that runs the platform, on Kubernetes and Azure. I’ve used TypeScript
+            there, and I’ve started writing Go.
           fr: >-
-            Je travaille dans la petite équipe qui gère la plateforme, sur Kubernetes et Azure. J’ai aussi commencé à
-            y écrire du Go.
+            Je travaille dans la petite équipe qui gère la plateforme, sur Kubernetes et Azure. J’y ai utilisé
+            TypeScript, et j’ai commencé à écrire du Go.
     - heading:
         en: GitLab runners
         fr: Les runners GitLab
@@ -107,7 +107,7 @@ cv:
       fr: "En cours : une plateforme ouverte, en libre-service et gérée comme un produit, sur Kubernetes et Azure."
 linkedin:
   en: |-
-    In a small team, I run the developer platform that 100+ developers use every day, on Kubernetes and Azure. I’ve also started writing Go there.
+    In a small team, I run the developer platform that 100+ developers use every day, on Kubernetes and Azure. I’ve used TypeScript there, and I’ve started writing Go.
 
     • Migrated the GitLab runners from virtual machines to Kubernetes. CI jobs no longer wait in a queue: capacity went from a fixed limit of 40 concurrent jobs to virtually unlimited.
     • Moved deployments from push scripts to a pull-based GitOps model.
@@ -118,7 +118,7 @@ linkedin:
     • One integrated strategy across several platforms, such as development, data and AI.
     • Several interfaces, including a website, an API, a CLI and MCP.
   fr: |-
-    Dans une petite équipe, je fais tourner la plateforme que plus de 100 développeurs utilisent chaque jour, sur Kubernetes et Azure. J’ai aussi commencé à y écrire du Go.
+    Dans une petite équipe, je fais tourner la plateforme que plus de 100 développeurs utilisent chaque jour, sur Kubernetes et Azure. J’y ai utilisé TypeScript, et j’ai commencé à écrire du Go.
 
     • Migration des runners GitLab de machines virtuelles vers Kubernetes. Les jobs de CI n’attendent plus dans une file : d’une limite fixe de 40 jobs simultanés, la capacité est devenue quasi illimitée.
     • Passage de déploiements poussés par des scripts à un modèle GitOps en mode pull.
