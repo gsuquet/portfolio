@@ -1,5 +1,5 @@
 ---
-frenchReviewed: true
+frenchReviewed: false
 planes:
   - title:
       en: Content
@@ -13,8 +13,8 @@ planes:
           en: Career profile
           fr: Profil
         detail:
-          en: One source of truth
-          fr: Une seule source de vérité
+          en: One file per job
+          fr: Un fichier par poste
         text:
           en: >-
             Each job is one file, in both languages. The site, the CV and the LinkedIn text all read it, and a missing
@@ -82,8 +82,8 @@ planes:
       en: Hosting
       fr: Hébergement
     note:
-      en: Where visitors land
-      fr: Là où arrivent les visiteurs
+      en: Where the pages are served
+      fr: Là où les pages sont servies
     boxes:
       - name:
           en: Cloudflare Workers
@@ -100,8 +100,8 @@ planes:
           en: Security headers
           fr: En-têtes de sécurité
         detail:
-          en: Nothing from elsewhere
-          fr: Rien ne vient d’ailleurs
+          en: No third-party content
+          fr: Aucun contenu tiers
         text:
           en: The browser is told to load nothing from another site. There are no trackers and no cookies.
           fr: Le navigateur a pour consigne de ne rien charger depuis un autre site. Il n’y a ni traceur ni cookie.
@@ -110,15 +110,15 @@ planes:
       en: Upkeep
       fr: Entretien
     note:
-      en: What keeps it healthy
-      fr: Ce qui le garde en bonne santé
+      en: Updates and monitoring
+      fr: Mises à jour et suivi
     boxes:
       - name:
           en: Renovate
           fr: Renovate
         detail:
-          en: Fresh dependencies
-          fr: Dépendances à jour
+          en: Dependency updates
+          fr: Mises à jour des dépendances
         text:
           en: Will update the dependencies here, as it does in my other repositories.
           fr: Mettra à jour les dépendances ici, comme dans mes autres dépôts.
