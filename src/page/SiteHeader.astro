@@ -16,13 +16,7 @@ const other = language === 'en' ? 'fr' : 'en';
 
 <header class="band">
   <div>
-    <a class="name tap" href={addressOf('home', language)}>Gabriel Suquet</a>
-    <button type="button" data-theme-button data-to-light={theme.light} data-to-dark={theme.dark} hidden>
-      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20">
-        <path class="sun" d="M10 6.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7M10 1.8v1.4M10 16.8v1.4M1.8 10h1.4M16.8 10h1.4M4.2 4.2l1 1M14.8 14.8l1 1M4.2 15.8l1-1M14.8 5.2l1-1"/>
-        <path class="moon" d="M16.8 11.8A7.2 7.2 0 0 1 8.2 3.2a7.2 7.2 0 1 0 8.6 8.6z"/>
-      </svg>
-    </button>
+    <a class="side name tap" href={addressOf('home', language)}>Gabriel Suquet</a>
     <nav aria-label={navigation.label}>
       {(['work', 'projects', 'about'] as const).map((section) => (
         <a
@@ -32,12 +26,21 @@ const other = language === 'en' ? 'fr' : 'en';
         >{navigation[section]}</a>
       ))}
     </nav>
-    <div class="actions">
-      <a class="tap" href={cvAddress(language)} download>{navigation.cv}</a>
+    <div class="side actions">
+      <button type="button" data-theme-button data-to-light={theme.light} data-to-dark={theme.dark} hidden>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20">
+          <path class="sun" d="M10 6.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7M10 1.8v1.4M10 16.8v1.4M1.8 10h1.4M16.8 10h1.4M4.2 4.2l1 1M14.8 14.8l1 1M4.2 15.8l1-1M14.8 5.2l1-1"/>
+          <path class="moon" d="M16.8 11.8A7.2 7.2 0 0 1 8.2 3.2a7.2 7.2 0 1 0 8.6 8.6z"/>
+        </svg>
+      </button>
+      <a class="tap" href={cvAddress(language)} download>
+        <Icon name="arrow-down-to-line" />
+        <span class="short" aria-hidden="true">CV</span>
+        <span class="full">{navigation.cv}</span>
+      </a>
       <a class="tap" href={addressOf(destination ?? 'home', other)} hreflang={other} lang={other}>
-        <Icon name="languages" />
-        <span class="code" aria-hidden="true">{other.toUpperCase()}</span>
-        <span class="language">{other === 'fr' ? 'Français' : 'English'}</span>
+        <span aria-hidden="true">{other.toUpperCase()}</span>
+        <span class="unseen">{other === 'fr' ? 'Français' : 'English'}</span>
       </a>
     </div>
   </div>
@@ -45,47 +48,84 @@ const other = language === 'en' ? 'fr' : 'en';
 
 <style>
   .band {
-    padding-block: var(--space-3);
+    padding-block: 12px;
+    background: var(--ground);
   }
 
   .band > div {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-1) var(--space-4);
+    gap: var(--space-1) var(--space-3);
   }
 
   a {
     color: var(--text);
     text-decoration: none;
-  }
-
-  .name {
-    margin-right: auto;
-    color: var(--heading);
-    font-size: var(--size-intro);
-    font-weight: 600;
     white-space: nowrap;
   }
 
-  nav,
+  .side {
+    flex: 1 0 0;
+  }
+
+  .name {
+    color: var(--heading);
+    font-size: var(--size-intro);
+    font-weight: 600;
+  }
+
+  nav {
+    display: flex;
+    gap: var(--space-1);
+    padding: var(--space-1);
+    border-radius: 26px;
+    background: var(--raised);
+  }
+
+  nav a {
+    padding-inline: 22px;
+    border-radius: 22px;
+    font-weight: 500;
+  }
+
+  nav a:hover {
+    background: var(--ground);
+    color: var(--heading);
+  }
+
+  nav a[aria-current] {
+    background: var(--sky);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
   .actions {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--space-4);
+    justify-content: flex-end;
+    gap: var(--space-1);
+    margin-right: -12px;
   }
 
-  :is(nav, .actions) a {
-    border-block: 3px solid transparent;
+  .actions a {
+    justify-content: center;
+    min-width: 44px;
+    padding-inline: 12px;
+    border-radius: 22px;
+    font-weight: 500;
   }
 
-  :is(nav, .actions) a:hover,
-  nav a[aria-current] {
-    border-bottom-color: var(--link);
+  .actions a:hover,
+  button:hover {
+    background: var(--raised);
   }
 
-  .code {
-    display: none;
+  .full {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
   }
 
   button {
@@ -95,8 +135,8 @@ const other = language === 'en' ? 'fr' : 'en';
     width: 44px;
     height: 44px;
     padding: 0;
-    border: 1px solid var(--control);
-    border-radius: var(--radius-layer);
+    border: 1px solid transparent;
+    border-radius: 50%;
     background: transparent;
     color: var(--heading);
     cursor: pointer;
@@ -107,11 +147,7 @@ const other = language === 'en' ? 'fr' : 'en';
     visibility: hidden;
   }
 
-  button:hover {
-    background: var(--raised);
-  }
-
-  path {
+  button path {
     fill: none;
     stroke: currentColor;
     stroke-width: 1.67;
@@ -119,21 +155,31 @@ const other = language === 'en' ? 'fr' : 'en';
     stroke-linejoin: round;
   }
 
-  .sun {
+  button .sun {
     stroke: light-dark(transparent, currentColor);
   }
 
-  .moon {
+  button .moon {
     stroke: light-dark(currentColor, transparent);
   }
 
   @media (forced-colors: active) {
-    :is(nav, .actions) a {
-      border-color: Canvas;
-    }
-
     nav a[aria-current] {
-      border-bottom-color: LinkText;
+      border: 2px solid LinkText;
+    }
+  }
+
+  @media screen and (width >= 48rem) {
+    nav a[aria-current] {
+      view-transition-name: current-section;
+    }
+  }
+
+  @media screen and (width >= 48rem) and (height >= 30rem) {
+    .band {
+      position: sticky;
+      z-index: 1;
+      top: 0;
     }
   }
 
@@ -148,48 +194,40 @@ const other = language === 'en' ? 'fr' : 'en';
     }
 
     nav,
-    .actions :global(svg) {
+    .short,
+    .actions a :global(svg) {
       display: none;
     }
 
+    .side {
+      flex: none;
+    }
+
     .name {
+      margin-right: auto;
       font-size: min(var(--size-intro), 5vw);
     }
 
     .actions {
-      gap: var(--space-1);
+      flex-wrap: wrap;
+      margin-right: 0;
     }
 
     .actions a {
-      justify-content: center;
-      min-width: 44px;
       padding-inline: var(--space-1);
-      border: 0;
-      border-radius: 22px;
       font-size: var(--size-small);
-      font-weight: 500;
     }
 
-    button {
-      border-color: transparent;
-      border-radius: 50%;
+    .full {
+      position: static;
+      width: auto;
+      height: auto;
+      clip-path: none;
     }
 
     .actions a:active,
     button:active {
       background: var(--raised);
-    }
-
-    .code {
-      display: inline;
-    }
-
-    .language {
-      position: absolute;
-      overflow: hidden;
-      width: 1px;
-      height: 1px;
-      clip-path: inset(50%);
     }
   }
 </style>
