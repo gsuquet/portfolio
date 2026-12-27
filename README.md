@@ -70,7 +70,6 @@ Get started with portfolio by installing the pinned tools.
     ```
 
     Each text has an `en` and an `fr` version. Where an answer is missing, write `gap: <question>` in place of the text.
-    Set `frenchReviewed: true` in a file once its French is right.
 
     For the portrait, save `content/images/portrait.jpg`, then replace the gap under `photo` in
     `content/pages/about.yaml` with an `alt` text in both languages.
@@ -142,7 +141,7 @@ Get started with portfolio by installing the pinned tools.
     mise run image:serve
     ```
 
-6. List what is left to write or review before the site can go live.
+6. List what is left to write before the site can go live.
 
     ```sh
     mise run release:check
@@ -186,7 +185,7 @@ seccompProfile:
 Put it behind a proxy or a gateway that handles HTTPS and compression. `/` answers health checks.
 
 To publish the image to `ghcr.io/gsuquet/portfolio` for amd64 and arm64 on each merge to `main`, set the repository
-variable `PUBLISH_IMAGE` to `true`. Like the deployment, publishing also waits until nothing is left to write or review.
+variable `PUBLISH_IMAGE` to `true`. Like the deployment, publishing also waits until nothing is left to write.
 The visibility of the image is in the settings of the package.
 
 ### Troubleshoot portfolio
@@ -197,7 +196,7 @@ The visibility of the image is in the settings of the package.
 | `The CV in en takes 2 pages, and the limit is 1` | Shorten the summary, the title or the longest highlights, or lower `cvLines` in a job. |
 | `cv:tailor` refuses to run | The tailoring is inside a Git repository, or the command runs in CI. Move the file elsewhere. |
 | A style works in `dev` but not in `preview` | The security policy blocks inline `style` attributes: use a class. |
-| `release` fails | `mise run release:check` lists what is left to write or review. |
+| `release` fails | `mise run release:check` lists what is left to write. |
 
 ## Contributing guidelines
 
@@ -206,7 +205,7 @@ Work on a branch: a hook refuses commits to `main`.
 The code is a few modules, each with a small interface and its tests beside it:
 
 ```text
-src/text/       both languages, gaps and open items: the only reader of the texts in content/
+src/text/       both languages and gaps: the only reader of the texts in content/
 src/profile/    the career in one language
 src/cv/         the standard and tailored CVs
 src/linkedin/   the LinkedIn text
