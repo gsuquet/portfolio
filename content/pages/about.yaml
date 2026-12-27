@@ -30,6 +30,18 @@ paragraphs:
       contribué à des composants de supervision Datadog réutilisables.
   - en: Outside work, I’m a husband and a father of two.
     fr: En dehors du travail, je suis marié et papa de deux enfants.
+  - en: >-
+      I read a lot, about my job and about everything else. Right now it’s Thinking in Platforms, by Kaspar von
+      Grünberg and Luca Galante. I cycle to work.
+    fr: >-
+      Je lis beaucoup, sur mon métier comme sur tout le reste. En ce moment, c’est Thinking in Platforms, de Kaspar von
+      Grünberg et Luca Galante. Je vais au travail à vélo.
+  - en: >-
+      I also have a homelab. It mostly runs my smart home, along with useful apps: some are open source, others were
+      built by AI agents.
+    fr: >-
+      J’ai aussi un homelab. Il fait surtout tourner ma domotique, avec des applications utiles : certaines sont open
+      source, d’autres ont été développées par des agents IA.
 photo:
   alt:
     en: Gabriel Suquet, in a suit, with a broad smile
