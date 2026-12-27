@@ -43,7 +43,7 @@ jobs:
       - name: Install the packages
         run: npm ci
 
-      - name: Check that nothing is left to write or review
+      - name: Check that nothing is left to write
         run: mise run release:check
 
   site:

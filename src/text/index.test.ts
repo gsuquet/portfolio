@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, expect, test } from 'vitest';
 import { z } from 'zod';
-import { type Language, listOpenItems, readText } from './index.ts';
+import { type Language, listMissingTexts, readText } from './index.ts';
 
 let folder: string;
 
@@ -14,7 +14,7 @@ beforeEach(() => {
 afterEach(() => rmSync(folder, { recursive: true }));
 
 const read = (content: string, language: Language = 'en') => {
-  writeFileSync(join(folder, 'page.yaml'), `frenchReviewed: true\n${content}`);
+  writeFileSync(join(folder, 'page.yaml'), content);
   return readText(
     'page.yaml',
     language,
@@ -53,11 +53,10 @@ test('returns a gap where one is allowed, and refuses it elsewhere', () => {
   expect(() => read(`${title}\nstory: [{ en: One }]`)).toThrow(/story\.0\.fr: /);
 });
 
-test('lists every gap and every French text to review', () => {
-  writeFileSync(join(folder, 'a.yaml'), 'frenchReviewed: true\nstory: [{ gap: What happened? }]');
-  writeFileSync(join(folder, 'b.yaml'), 'frenchReviewed: false\ntitle: { en: Work, fr: Parcours }');
-  expect(listOpenItems(folder)).toEqual([
+test('lists every gap with its file', () => {
+  writeFileSync(join(folder, 'a.yaml'), 'story: [{ gap: What happened? }]');
+  writeFileSync(join(folder, 'b.yaml'), 'title: { en: Work, fr: Parcours }');
+  expect(listMissingTexts(folder)).toEqual([
     { file: 'a.yaml', field: 'story.0', question: 'What happened?' },
-    { file: 'b.yaml', field: 'frenchReviewed', question: 'Is the French text right?' },
   ]);
 });
