@@ -71,7 +71,7 @@ description = "Look for known vulnerabilities in the container image: run image 
 run = "trivy image --exit-code 1 --ignore-unfixed --no-progress --scanners vuln,secret portfolio"
 
 [tasks."release:check"]
-description = "List what is left to write or review, and fail if anything is"
+description = "List what is left to write, and fail if anything is"
 run = "node src/commands/check-release.ts"
 
 [tasks.linkedin]

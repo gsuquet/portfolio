@@ -1,5 +1,4 @@
 ---
-frenchReviewed: false
 start: 2025-04
 role:
   en: Platform Engineer
@@ -8,6 +7,7 @@ client: Norauto
 employer:
   en: Ippon Technologies
   fr: Ippon Technologies
+website: https://www.norauto.fr/
 title:
   en: Developer platform
   fr: Plateforme développeurs

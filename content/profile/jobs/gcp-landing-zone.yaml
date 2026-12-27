@@ -1,5 +1,4 @@
 ---
-frenchReviewed: false
 start: 2025-02
 end: 2025-03
 role:
@@ -8,6 +7,7 @@ role:
 employer:
   en: Ippon Technologies
   fr: Ippon Technologies
+website: https://fr.ippon.tech/
 title:
   en: GCP landing zone
   fr: Landing zone GCP

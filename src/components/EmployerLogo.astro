@@ -3,22 +3,36 @@ import { employerLogo } from './logos.ts';
 
 interface Props {
   job: { logo?: string | undefined; logoFilled: boolean; company: string };
+  href?: string | undefined;
 }
 
-const { company, logo, logoFilled } = Astro.props.job;
+const { href, job } = Astro.props;
+const { company, logo, logoFilled } = job;
+const Container = href ? 'a' : 'div';
 ---
 
 {logo && (
-  <img class:list={{ filled: logoFilled }} src={employerLogo(logo)} alt={company} width="136" height="48">
+  <Container class="employer" {href}>
+    <img class:list={{ filled: logoFilled }} src={employerLogo(logo)} alt={company} width="136" height="48">
+  </Container>
 )}
 
 <style>
+  .employer {
+    align-self: flex-start;
+    border-radius: var(--radius-layer);
+  }
+
   img {
     display: block;
     padding: 6px 12px;
     border: 1px solid var(--line);
     border-radius: var(--radius-layer);
     background: #ffffff;
+  }
+
+  a:hover img {
+    border-color: var(--link);
   }
 
   .filled {

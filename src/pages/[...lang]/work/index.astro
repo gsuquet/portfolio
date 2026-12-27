@@ -29,7 +29,10 @@ const work = readText('pages/work.yaml', language, ({ text }) =>
     <ul role="list">
       {jobs.map((job) => (
         <li>
-          <div class="when"><p class="period">{job.period.short}</p><EmployerLogo {job} /></div>
+          <div class="when">
+            <p class="period">{job.period.short}</p>
+            <EmployerLogo {job} href={job.page && addressOf({ job: job.slug }, language)} />
+          </div>
           <div class="what">
             <h2>{job.page ? <a href={addressOf({ job: job.slug }, language)}>{job.title}</a> : job.title}</h2>
             <p class="position">{job.position}</p>
