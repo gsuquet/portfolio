@@ -74,8 +74,8 @@ planes:
           en: On merge
           fr: À chaque merge
         text:
-          en: Puts the checked files online, unchanged, when a pull request is merged.
-          fr: Met en ligne les fichiers vérifiés, sans les modifier, quand une pull request est mergée.
+          en: Builds the site again from the merged code and puts it online.
+          fr: Reconstruit le site à partir du code mergé et le met en ligne.
         repository: portfolio
   - title:
       en: Hosting
