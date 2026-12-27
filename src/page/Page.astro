@@ -7,7 +7,7 @@ import semibold from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-no
 import { type Language, languages } from '../text/index.ts';
 import { addressOf, type Destination, socialAddress } from './address.ts';
 import { readInterface } from './interface.ts';
-import SectionBar from './SectionBar.astro';
+import Sections from './Sections.astro';
 import SiteFooter from './SiteFooter.astro';
 import SiteHeader from './SiteHeader.astro';
 
@@ -65,7 +65,7 @@ const fullTitle = destination === 'home' ? title : `${title} | Gabriel Suquet`;
   <body>
     <a class="skip" href="#content">{skip}</a>
     <SiteHeader {destination} {language} />
-    <SectionBar {destination} {language} />
+    <Sections {destination} {language} place="bottom" />
     <main id="content">
       <slot />
     </main>

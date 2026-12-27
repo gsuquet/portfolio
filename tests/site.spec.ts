@@ -329,11 +329,14 @@ test('on a phone, the sections stay at the bottom of the screen', async ({ page 
       await expect(link).toHaveAttribute('aria-current', 'page');
       await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
       await expect(link).toBeInViewport({ ratio: 1 });
-      const [footer, top] = await Promise.all([
-        page.locator('footer').evaluate((element) => element.getBoundingClientRect().bottom),
+      const [content, top] = await Promise.all([
+        page
+          .locator('footer a')
+          .last()
+          .evaluate((element) => element.getBoundingClientRect().bottom),
         bar.evaluate((element) => element.getBoundingClientRect().top),
       ]);
-      expect(footer).toBeLessThanOrEqual(top + 1);
+      expect(content).toBeLessThanOrEqual(top + 1);
     }
   }
   await page.goto('/work/s3-self-service/');
@@ -351,6 +354,10 @@ test('on a wide screen, the sections are in the header', async ({ page }, { proj
   await expect(current).toBeInViewport({ ratio: 1 });
   await page.setViewportSize({ width: 1280, height: 400 });
   await expect(current).not.toBeInViewport();
+  await page.goto('/work/');
+  await page.getByRole('navigation', { name: label }).getByRole('link', { name: 'Home' }).click();
+  await expect(page).toHaveURL('/');
+  await expect(current).toHaveText('Home');
 });
 
 test('the header never covers what the keyboard reaches', async ({ page }) => {

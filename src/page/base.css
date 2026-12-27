@@ -19,7 +19,6 @@ body {
   flex-direction: column;
   min-height: 100dvh;
   margin: 0;
-  padding-bottom: var(--section-bar);
   background: var(--ground);
   color: var(--text);
   font:
