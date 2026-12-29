@@ -1,0 +1,6 @@
+apiVersion: atrium.gsuquet.com/v1alpha1
+kind: Repository
+metadata:
+  name: portfolio
+spec:
+  projects: [portfolio]
