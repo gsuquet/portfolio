@@ -162,6 +162,9 @@ Every check runs on pull requests. A merge to `main` runs [`deploy.yml`](.github
 
 Until `CLOUDFLARE_DEPLOY` is `true`, nothing is deployed.
 
+Each version of the Worker carries the commit that it was built from as its tag, so Cloudflare can tell which commit is
+live.
+
 ### Host portfolio elsewhere
 
 The container image serves the same pages, security headers and not found pages as Cloudflare. It holds one static
