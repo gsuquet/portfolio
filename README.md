@@ -152,7 +152,8 @@ Get started with portfolio by installing the pinned tools.
 ### Deploy portfolio
 
 Every check runs on pull requests. A merge to `main` runs [`deploy.yml`](.github/workflows/deploy.yml), which repeats only
-`release:check`, then builds the site again and deploys it, once these steps are done by hand:
+`release:check`, then builds the site again and deploys it with
+[Cloudflare's own action](https://github.com/cloudflare/wrangler-action), once these steps are done by hand:
 
 1. Create an empty Worker named `portfolio` in the Cloudflare dashboard.
 2. Create a `production` environment in the repository settings, limited to `main`, with the secret

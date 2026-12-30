@@ -36,6 +36,7 @@
         "!actions/checkout",
         "!actions/download-artifact",
         "!actions/upload-artifact",
+        "!cloudflare/wrangler-action",
         "!jdx/mise-action"
       ],
       "matchUpdateTypes": ["patch", "minor"],
