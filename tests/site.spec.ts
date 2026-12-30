@@ -487,12 +487,12 @@ test.describe('without JavaScript', () => {
 
   test('a map box opens from the keyboard, and closes again', async ({ page }) => {
     await page.goto('/projects/platform/');
-    const box = page.locator('details').filter({ hasText: 'Kargo' });
+    const box = page.locator('details').filter({ hasText: 'Syncs from Git' });
     await box.locator('summary').focus();
     await page.keyboard.press('Enter');
-    await expect(box.getByText('Will promote components')).toBeVisible();
+    await expect(box.getByText('One per cluster')).toBeVisible();
     await page.keyboard.press('Enter');
-    await expect(box.getByText('Will promote components')).toBeHidden();
+    await expect(box.getByText('One per cluster')).toBeHidden();
   });
 
   test('the theme button stays out of the way', async ({ page }) => {
