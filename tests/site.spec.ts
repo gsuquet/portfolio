@@ -147,11 +147,16 @@ test('the home page leads with the latest job and ends with the homelab', async 
   await expect(page.locator('#homelab')).toBeInViewport();
 });
 
-test('the projects page leads with the homelab and its map', async ({ page }) => {
+test('the projects page leads with the homelab and its map, then Atrium', async ({ page }) => {
   for (const language of languages) {
     await page.goto(addressOf('projects', language));
     const projects = page.locator('.project');
-    await expect(projects.first()).toHaveAttribute('id', 'homelab');
+    expect(await projects.evaluateAll((sections) => sections.map(({ id }) => id))).toEqual([
+      'homelab',
+      'atrium',
+      'fertility-tracker',
+      'portfolio',
+    ]);
     await expect(projects.first().locator('.planes')).toBeVisible();
     for (const [slug, map] of [
       ['homelab', 'platform'],
