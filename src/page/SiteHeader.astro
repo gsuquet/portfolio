@@ -1,8 +1,9 @@
 ---
 import Icon from '../components/Icon.astro';
 import type { Language } from '../text/index.ts';
-import { addressOf, currentIn, cvAddress, type Destination } from './address.ts';
+import { addressOf, cvAddress, type Destination } from './address.ts';
 import { readInterface } from './interface.ts';
+import Sections from './Sections.astro';
 
 interface Props {
   destination: Destination | undefined;
@@ -17,15 +18,7 @@ const other = language === 'en' ? 'fr' : 'en';
 <header class="band">
   <div>
     <a class="side name tap" href={addressOf('home', language)}>Gabriel Suquet</a>
-    <nav aria-label={navigation.label}>
-      {(['work', 'projects', 'about'] as const).map((section) => (
-        <a
-          class="tap"
-          href={addressOf(section, language)}
-          aria-current={currentIn(section, destination)}
-        >{navigation[section]}</a>
-      ))}
-    </nav>
+    <Sections {destination} {language} place="top" />
     <div class="side actions">
       <button type="button" data-theme-button data-to-light={theme.light} data-to-dark={theme.dark} hidden>
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20">
@@ -35,8 +28,8 @@ const other = language === 'en' ? 'fr' : 'en';
       </button>
       <a class="tap" href={cvAddress(language)} download>
         <Icon name="arrow-down-to-line" />
-        <span class="short" aria-hidden="true">CV</span>
-        <span class="full">{navigation.cv}</span>
+        <span aria-hidden="true">CV</span>
+        <span class="unseen">{navigation.cv}</span>
       </a>
       <a class="tap" href={addressOf(destination ?? 'home', other)} hreflang={other} lang={other}>
         <span aria-hidden="true">{other.toUpperCase()}</span>
@@ -75,31 +68,6 @@ const other = language === 'en' ? 'fr' : 'en';
     font-weight: 600;
   }
 
-  nav {
-    display: flex;
-    gap: var(--space-1);
-    padding: var(--space-1);
-    border-radius: 26px;
-    background: var(--raised);
-  }
-
-  nav a {
-    padding-inline: 22px;
-    border-radius: 22px;
-    font-weight: 500;
-  }
-
-  nav a:hover {
-    background: var(--ground);
-    color: var(--heading);
-  }
-
-  nav a[aria-current] {
-    background: var(--sky);
-    color: var(--ink);
-    font-weight: 600;
-  }
-
   .actions {
     display: flex;
     justify-content: flex-end;
@@ -118,14 +86,6 @@ const other = language === 'en' ? 'fr' : 'en';
   .actions a:hover,
   button:hover {
     background: var(--raised);
-  }
-
-  .full {
-    position: absolute;
-    overflow: hidden;
-    width: 1px;
-    height: 1px;
-    clip-path: inset(50%);
   }
 
   button {
@@ -163,18 +123,6 @@ const other = language === 'en' ? 'fr' : 'en';
     stroke: light-dark(currentColor, transparent);
   }
 
-  @media (forced-colors: active) {
-    nav a[aria-current] {
-      border: 2px solid LinkText;
-    }
-  }
-
-  @media screen and (width >= 48rem) {
-    nav a[aria-current] {
-      view-transition-name: current-section;
-    }
-  }
-
   @media screen and (width >= 48rem) and (height >= 30rem) {
     .band {
       position: sticky;
@@ -193,12 +141,6 @@ const other = language === 'en' ? 'fr' : 'en';
       column-gap: var(--space-1);
     }
 
-    nav,
-    .short,
-    .actions a :global(svg) {
-      display: none;
-    }
-
     .side {
       flex: none;
     }
@@ -215,14 +157,7 @@ const other = language === 'en' ? 'fr' : 'en';
 
     .actions a {
       padding-inline: var(--space-1);
-      font-size: var(--size-small);
-    }
-
-    .full {
-      position: static;
-      width: auto;
-      height: auto;
-      clip-path: none;
+      font-size: 0.9375rem;
     }
 
     .actions a:active,

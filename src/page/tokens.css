@@ -73,7 +73,7 @@
 
 @media screen and (width < 48rem) {
   :root {
-    --section-bar: calc(56px + 1rem + var(--inset-bottom));
+    --section-bar: calc(72px + 1rem + var(--inset-bottom));
   }
 }
 
