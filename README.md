@@ -1,3 +1,8 @@
+<picture>
+  <source srcset="assets/logo/portfolio-dark.svg" media="(prefers-color-scheme: dark)">
+  <img src="assets/logo/portfolio-light.svg" alt="The portfolio logo: three stacked bars, the top one lit" width="96" height="96">
+</picture>
+
 # portfolio
 
 <https://gsuquet.com>, owned by [Gabriel Suquet](https://github.com/gsuquet).
@@ -222,6 +227,7 @@ src/commands/   what the mise tasks run
 tests/          browser tests and Lighthouse on the built site
 image/          the container image and its web server
 deploy/         Wrangler and its configuration, with their own lockfile
+assets/         the logo at the top of this page
 ```
 
 Run the checks that [`ci.yml`](.github/workflows/ci.yml) runs on each pull request:
