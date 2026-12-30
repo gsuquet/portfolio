@@ -3,4 +3,4 @@ kind: Repository
 metadata:
   name: portfolio
 spec:
-  projects: [portfolio]
+  projects: [public-presence]
