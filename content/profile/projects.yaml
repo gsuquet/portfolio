@@ -32,11 +32,11 @@ projects:
           Cloudflare avec son stockage et son adresse, ou ce qu’un cluster doit exécuter. OpenTofu remplacera aussi
           Terraform, car il sait chiffrer son état.
       - en: >-
-          Next, I want to move my smart home to the new cluster, with backups that I know I can restore. I also want
-          to find out how to run AI agents on the platform safely.
+          Next, my smart home will move to the new cluster. I also want to find out how to run AI agents on the platform
+          safely.
         fr: >-
-          Ensuite, je veux déplacer ma domotique sur le nouveau cluster, avec des sauvegardes que je sais restaurer.
-          Je veux aussi voir comment faire tourner des agents IA sur la plateforme en toute sécurité.
+          Ensuite, ma domotique passera sur le nouveau cluster. Je veux aussi voir comment faire tourner des agents IA
+          sur la plateforme en toute sécurité.
     code: https://github.com/gsuquet/infra
     map: platform
     icon: house
@@ -78,6 +78,27 @@ projects:
           site et dans un terminal, avec des outils simulés, et l’API peut enregistrer un vrai commit sur GitHub. Il
           est écrit en TypeScript, avec une ligne de commande en Go.
     code: https://github.com/gsuquet/atrium
+  - slug: smart-home
+    title:
+      en: Smart home
+      fr: Domotique
+    story:
+      - en: >-
+          My smart home runs on Kubernetes today, on an older cluster of my homelab that Argo CD keeps in line with Git.
+          Home Assistant runs the automations, Zigbee2MQTT talks to the Zigbee devices, and Mosquitto carries the
+          messages between the two.
+        fr: >-
+          Ma domotique tourne aujourd’hui sur Kubernetes, sur un ancien cluster de mon homelab qu’Argo CD garde
+          synchronisé avec Git. Home Assistant exécute les automatisations, Zigbee2MQTT communique avec les appareils
+          Zigbee, et Mosquitto transmet les messages entre les deux.
+      - en: >-
+          Next, it moves to the new Talos cluster. The house has to keep working through the move, so I’ll first
+          rehearse it on a local cluster with a copy of the data. Each app will then have its own namespace, and its
+          data will be backed up every night.
+        fr: >-
+          Prochaine étape : le nouveau cluster Talos. La maison doit continuer de fonctionner pendant la migration, donc
+          je la répéterai d’abord sur un cluster local, avec une copie des données. Chaque application aura ensuite son
+          propre namespace, et ses données seront sauvegardées chaque nuit.
   - slug: fertility-tracker
     title:
       en: Fertility Tracker

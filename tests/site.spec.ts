@@ -154,6 +154,7 @@ test('the projects page leads with the homelab and its map, then Atrium', async 
     expect(await projects.evaluateAll((sections) => sections.map(({ id }) => id))).toEqual([
       'homelab',
       'atrium',
+      'smart-home',
       'fertility-tracker',
       'portfolio',
     ]);
