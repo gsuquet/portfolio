@@ -3,6 +3,7 @@ import { z } from 'zod';
 import Button from '../../../components/Button.astro';
 import Icon from '../../../components/Icon.astro';
 import PageHead from '../../../components/PageHead.astro';
+import MapPreview from '../../../map/MapPreview.astro';
 import { addressOf, everyLanguage } from '../../../page/address.ts';
 import Page from '../../../page/Page.astro';
 import { readProfile } from '../../../profile/index.ts';
@@ -13,24 +14,31 @@ export const getStaticPaths = everyLanguage;
 const { language } = Astro.props;
 const { projects } = readProfile(language);
 const copy = readText('pages/projects.yaml', language, ({ text }) =>
-  z.strictObject({ title: text, introduction: text, exploreMap: text, code: text }),
+  z.strictObject({
+    title: text,
+    introduction: text,
+    exploreMap: z.strictObject({ platform: text, site: text }),
+    code: text,
+  }),
 );
 ---
 
 <Page destination="projects" {language} title={copy.title} description={copy.introduction}>
   <PageHead heading={copy.title} introduction={copy.introduction} />
-  {projects.map(({ code, description, map, next, slug, title }) => (
+  {projects.map(({ code, map, slug, story, title }, index) => (
     <section class="band project" id={slug}>
-      <div class="text">
+      <div class:list={{ lead: index === 0 && map }}>
+        <div class="text">
           <h2>{title}</h2>
-          <p class="soft">{description}</p>
-          {next && <p class="soft">{next}</p>}
+          {story.map((paragraph) => <p class="soft">{paragraph}</p>)}
           {(map || code) && (
             <div class="links">
-              {map && <Button href={addressOf(map, language)} icon="arrow">{copy.exploreMap}</Button>}
+              {map && <Button href={addressOf(map, language)} icon="arrow">{copy.exploreMap[map]}</Button>}
               {code && <a class="tap" href={code}><Icon name="github" />{copy.code}</a>}
             </div>
           )}
+        </div>
+        {index === 0 && map && <MapPreview {map} {language} />}
       </div>
     </section>
   ))}
@@ -39,6 +47,12 @@ const copy = readText('pages/projects.yaml', language, ({ text }) =>
 <style>
   .project:nth-of-type(even) {
     background: var(--raised);
+  }
+
+  .lead {
+    display: grid;
+    gap: var(--space-5) var(--space-6);
+    align-items: center;
   }
 
   .text {
@@ -58,5 +72,11 @@ const copy = readText('pages/projects.yaml', language, ({ text }) =>
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-2) var(--space-4);
+  }
+
+  @media (min-width: 62.5rem) {
+    .lead {
+      grid-template-columns: 1fr 1.1fr;
+    }
   }
 </style>

@@ -147,6 +147,30 @@ test('the home page leads with the latest job and ends with the homelab', async 
   await expect(page.locator('#homelab')).toBeInViewport();
 });
 
+test('the projects page leads with the homelab and its map, then Atrium', async ({ page }) => {
+  for (const language of languages) {
+    await page.goto(addressOf('projects', language));
+    const projects = page.locator('.project');
+    expect(await projects.evaluateAll((sections) => sections.map(({ id }) => id))).toEqual([
+      'homelab',
+      'atrium',
+      'smart-home',
+      'fertility-tracker',
+      'portfolio',
+    ]);
+    await expect(projects.first().locator('.planes')).toBeVisible();
+    for (const [slug, map] of [
+      ['homelab', 'platform'],
+      ['portfolio', 'site'],
+    ] as const) {
+      await expect(page.locator(`#${slug} .button`)).toHaveAttribute(
+        'href',
+        addressOf(map, language),
+      );
+    }
+  }
+});
+
 test('the whole map preview on the home page leads to the map', async ({ page }) => {
   for (const language of languages) {
     await page.goto(addressOf('home', language));
@@ -464,12 +488,12 @@ test.describe('without JavaScript', () => {
 
   test('a map box opens from the keyboard, and closes again', async ({ page }) => {
     await page.goto('/projects/platform/');
-    const box = page.locator('details').filter({ hasText: 'Kargo' });
+    const box = page.locator('details').filter({ hasText: 'Syncs from Git' });
     await box.locator('summary').focus();
     await page.keyboard.press('Enter');
-    await expect(box.getByText('Will promote components')).toBeVisible();
+    await expect(box.getByText('One per cluster')).toBeVisible();
     await page.keyboard.press('Enter');
-    await expect(box.getByText('Will promote components')).toBeHidden();
+    await expect(box.getByText('One per cluster')).toBeHidden();
   });
 
   test('the theme button stays out of the way', async ({ page }) => {

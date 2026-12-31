@@ -63,10 +63,9 @@ const describeProjects = ({ icon, text }: Vocabulary) =>
       z.strictObject({
         slug: identifier,
         title: text,
-        description: text,
-        next: text.optional(),
+        story: z.array(text).min(1),
         code: z.url().optional(),
-        map: z.literal('platform').optional(),
+        map: z.enum(['platform', 'site']).optional(),
         icon: icon.optional(),
         layer: text.optional(),
         cv: text.optional(),

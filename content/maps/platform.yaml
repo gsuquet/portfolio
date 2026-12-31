@@ -27,13 +27,15 @@ planes:
           en: Tenant repository
           fr: Dépôt des tenants
         detail:
-          en: Applications
-          fr: Applications
+          en: Applications and projects
+          fr: Applications et projets
         text:
-          en: Each application team, or tenant, deploys from its own folder here, without cluster-wide access.
+          en: >-
+            Each application team, or tenant, deploys from its own folder here, without cluster-wide access. Other
+            files describe the projects, for the job that will set them up.
           fr: >-
             Chaque équipe applicative, ou tenant, déploie depuis son propre dossier, sans accès à l’ensemble du
-            cluster.
+            cluster. D’autres fichiers décrivent les projets, pour le job qui les mettra en place.
         repository: gitops-tenants
       - icon: git-pull-request
         name:
@@ -65,6 +67,24 @@ planes:
             Les mêmes outils et tâches, aux versions figées, tournent sur un portable et en CI, de la création d’un
             cluster à la promotion d’un composant.
         repository: infra
+      - icon: house
+        name:
+          en: Atrium
+          fr: Atrium
+        detail:
+          en: Portal
+          fr: Portail
+        text:
+          en: >-
+            A website, an API and a command line to start and change a project. Atrium will only write to Git, and the
+            platform works without it.
+          fr: >-
+            Un site web, une API et une ligne de commande pour démarrer et modifier un projet. Atrium n’écrira que dans
+            Git, et la plateforme fonctionne sans lui.
+        repository: atrium
+        planned:
+          en: Next, not running yet
+          fr: Prochaine étape, pas encore en service
   - title:
       en: Integration and delivery plane
       fr: Plan d’intégration et de livraison
@@ -130,21 +150,21 @@ planes:
           en: A self-hosted Renovate opens dependency updates across the repositories.
           fr: Un Renovate auto-hébergé propose les mises à jour de dépendances dans tous les dépôts.
         repository: renovate-bot
-      - icon: package
+      - icon: workflow
         name:
-          en: Kargo
-          fr: Kargo
+          en: Project job
+          fr: Job des projets
         detail:
-          en: Automatic promotion
-          fr: Promotion automatique
+          en: From files to apps
+          fr: Des fichiers aux applications
         text:
           en: >-
-            Will promote components from cluster to cluster without a person at the keyboard. It is written, and
-            tested offline only.
+            Will read the project files and make what they ask for: an app on Cloudflare with its storage, sign-in and
+            address, or the manifests that Argo CD applies on a cluster.
           fr: >-
-            Fera passer les composants de cluster en cluster sans intervention humaine. Le code est écrit, mais testé
-            hors ligne seulement.
-        repository: infra
+            Lira les fichiers des projets et créera ce qu’ils demandent : une application sur Cloudflare avec son
+            stockage, sa connexion et son adresse, ou les manifestes qu’Argo CD applique sur un cluster.
+        repository: gitops-tenants
         planned:
           en: Next, not running yet
           fr: Prochaine étape, pas encore en service
@@ -178,22 +198,25 @@ planes:
           fr: Cluster à la maison
         text:
           en: >-
-            The home cluster: one Raspberry Pi running Talos, created with Terraform.
+            The next home cluster: one Raspberry Pi running Talos. My smart home will move to it, behind a Cloudflare
+            Tunnel.
           fr: >-
-            Le cluster à la maison : un Raspberry Pi sous Talos, créé avec Terraform.
+            Le prochain cluster à la maison : un Raspberry Pi sous Talos. Ma domotique y sera déplacée, derrière un
+            tunnel Cloudflare.
         repository: infra
         planned:
-          en: Being set up
-          fr: En cours d’installation
-      - name:
-          en: GKE
-          fr: GKE
+          en: Next, not running yet
+          fr: Prochaine étape, pas encore en service
+      - icon: hammer
+        name:
+          en: OpenTofu
+          fr: OpenTofu
         detail:
-          en: Cloud cluster
-          fr: Cluster dans le cloud
+          en: Replaces Terraform
+          fr: Remplace Terraform
         text:
-          en: A cluster on Google Cloud, built from the same catalogue.
-          fr: Un cluster sur Google Cloud, construit à partir du même catalogue.
+          en: Will manage the clusters and the Cloudflare account in place of Terraform, and encrypt its state itself.
+          fr: Gérera les clusters et le compte Cloudflare à la place de Terraform, et chiffrera lui-même son état.
         repository: infra
         planned:
           en: Next, not running yet
@@ -254,6 +277,20 @@ planes:
             Les namespaces de la plateforme et des tenants imposent le niveau restricted. Celui de Cilium est la seule
             exception.
         repository: infra
+      - icon: layers
+        name:
+          en: Namespaces
+          fr: Namespaces
+        detail:
+          en: One per component
+          fr: Un par composant
+        text:
+          en: Each component of a project will get a namespace of its own, closed to the others by default.
+          fr: Chaque composant d’un projet aura son propre namespace, fermé aux autres par défaut.
+        repository: gitops-tenants
+        planned:
+          en: Next, not running yet
+          fr: Prochaine étape, pas encore en service
       - icon: badge-check
         name:
           en: cert-manager

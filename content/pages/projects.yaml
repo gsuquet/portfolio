@@ -3,11 +3,15 @@ title:
   en: Projects
   fr: Projets
 introduction:
-  en: What I build for myself. I try tools on my homelab before I recommend them at work.
-  fr: Ce que je construis pour moi. J’essaie les outils sur mon homelab avant de les recommander au travail.
+  en: What I build outside work, starting with my homelab, where I try tools before I recommend them.
+  fr: Ce que je construis en dehors du travail, à commencer par mon homelab, où j’essaie les outils avant de les recommander.
 exploreMap:
-  en: Explore the map
-  fr: Explorer la carte
+  platform:
+    en: Explore the map
+    fr: Explorer la carte
+  site:
+    en: How this site is built
+    fr: Comment ce site est construit
 code:
   en: Code on GitHub
   fr: Code sur GitHub
